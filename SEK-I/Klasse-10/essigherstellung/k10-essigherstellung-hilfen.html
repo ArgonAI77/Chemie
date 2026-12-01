@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Herstellung von Essig – Vertiefung und Hilfen</title>
+<!-- Chemie Klasse 10 · Herstellung von Essig · Niveau Standard und Plus. Erzeugt von quellen/web/bauen.py. Ohne Lösungen (Repo öffentlich). URL und Anker stehen in den QR-Codes: nicht umbenennen. -->
+<style>
+:root{
+  --gruen:#2e7d4f; --gruen-d:#1f5e3a; --gruen-hell:#e6f3eb; --blau:#2a7ab8; --tblau:#156e9d; --blau-hell:#e6f0f8;
+  --orange:#d9822b; --orange-hell:#fdf1e4; --violett:#6c2a8c; --violett-hell:#f1e8f6;
+  --grau:#6f7a85; --linie:#d5dde5; --bg:#f6f8fa; --karte:#fff; --text:#222; --betroffen:#0f4c6e;
+  --sans:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.5}
+a{color:var(--tblau)}
+button,select{font:inherit;cursor:pointer}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(135deg,#1f5e3a 0%,#2e7d4f 55%,#3f9a63 100%);color:#fff;padding:28px 0 22px}
+header .kurs{font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+header h1{margin:4px 0 6px;font-size:clamp(24px,4.5vw,34px);font-weight:600;line-height:1.2}
+header p{margin:0;opacity:.92;max-width:680px}
+nav{position:sticky;top:0;z-index:10;background:rgba(246,248,250,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--linie)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav a{flex:none;text-decoration:none;color:var(--gruen-d);border:1px solid var(--linie);background:#fff;border-radius:16px;padding:3px 12px;font-size:14px;font-weight:600}
+nav a.v{color:var(--orange)}
+h2{font-size:21px;color:var(--gruen-d);margin:32px 0 4px;scroll-margin-top:56px}
+h3.teil{font-size:16px;color:var(--grau);text-transform:uppercase;letter-spacing:.05em;margin:22px 0 8px}
+.hinweis{color:var(--grau);font-size:14px;margin:0 0 14px}
+.hilfen{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.hk{background:var(--karte);border:1.5px dashed #b9c4cf;border-radius:10px;padding:14px 16px}
+.hk h4{margin:0 0 2px;font-size:16px;color:var(--gruen)}
+.hk .zu{font-size:13px;color:var(--grau);margin-bottom:8px}
+.stufe{display:none;margin:8px 0 0;padding:8px 10px;background:var(--gruen-hell);border-radius:6px;font-size:15px}
+.stufe.offen{display:block;animation:auf .25s ease}
+@keyframes auf{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.hk button{margin-top:10px;border:1px solid var(--gruen);background:#fff;color:var(--gruen);border-radius:6px;padding:4px 12px;font-size:14px}
+.hk button:hover{background:var(--gruen-hell)}
+.hk button[disabled]{opacity:.4;cursor:default}
+.hk .zaehler{font-size:12px;color:var(--grau);margin-left:8px}
+.v-karte{background:var(--karte);border:1px solid var(--linie);border-radius:12px;margin:14px 0;overflow:hidden;scroll-margin-top:56px}
+.v-kopf{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--linie);background:#fbfcfd}
+.v-nr{flex:none;width:42px;height:42px;border-radius:50%;background:var(--orange);color:#fff;font-weight:700;display:grid;place-items:center}
+.v-kopf h3{margin:0;font-size:18px}
+.v-inhalt{padding:14px 16px 16px}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media (max-width:720px){.zwei{grid-template-columns:1fr}}
+svg{max-width:100%;height:auto;display:block}
+.knopf{border:1px solid var(--linie);background:#fff;border-radius:6px;padding:4px 12px;font-size:14px}
+.knopf.haupt{border-color:var(--gruen);color:var(--gruen);font-weight:600}
+.knopf.an{background:var(--gruen);border-color:var(--gruen);color:#fff}
+.knoepfe{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.rueck{font-size:14px;border-radius:6px;padding:8px 10px;margin-top:8px;display:none}
+.rueck.gut{display:block;background:#e3f4ea;border-left:3px solid var(--gruen)}
+.rueck.nein{display:block;background:#fbe6e3;border-left:3px solid #d0574a}
+.fall{font-size:13px;color:var(--grau)}
+.punkte{font-size:14px;color:var(--grau);margin-left:auto}
+.pedi{background:#fff;border:1px solid var(--linie);border-radius:8px;padding:8px}
+.wahl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-size:15px;margin:6px 0 10px}
+.wahl select{border:1px solid var(--linie);border-radius:6px;padding:3px 8px;background:#fff}
+table.ps{border-collapse:collapse;margin:8px 0}
+table.ps td,table.ps th{border:1px solid var(--linie);width:76px;height:52px;text-align:center;font-size:18px}
+table.ps th{background:var(--blau-hell);color:var(--betroffen)}
+table.ps td.betr{background:var(--orange-hell);color:var(--orange);font-weight:700}
+table.ps .ecke{background:#f4f6f8;font-size:12px;color:var(--grau);font-weight:400}
+.ausgabe{font-variant-numeric:tabular-nums;font-size:15px;background:#f2f5f8;border-radius:6px;padding:8px 12px;margin-top:6px}
+.leiste{display:grid;grid-template-columns:120px 1fr 56px;gap:6px 10px;align-items:center;font-size:14px;margin-top:4px}
+.leiste .spur{background:#eef2f6;border-radius:4px;height:16px;overflow:hidden}
+.leiste .fuell{height:100%;background:var(--orange);width:0;transition:width .5s ease}
+canvas{max-width:100%;height:auto;border-radius:50%;display:block;margin:0 auto}
+.sim{filter:url(#deutan)}
+.klein{font-size:13px;color:var(--grau)}
+footer{margin:36px 0 0;border-top:1px solid var(--linie);padding:16px 0 28px;font-size:12.5px;color:var(--grau)}
+sup{font-size:.7em}
+.schritte{counter-reset:s;list-style:none;padding:0;margin:8px 0}
+.schritte li{counter-increment:s;position:relative;padding:6px 0 6px 40px}
+.schritte li::before{content:counter(s);position:absolute;left:0;top:4px;width:28px;height:28px;border-radius:50%;background:var(--gruen);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="kurs">Chemie · Klasse 10 · Niveau Standard und Plus</div>
+    <h1>Herstellung von Essig: Vertiefung und Hilfen</h1>
+    <p>Hilfen zu allen Aufgaben, nur bei Bedarf und stufenweise aufdecken. Dazu zwei Übungen mit sofortiger Rückmeldung.</p>
+  </div>
+</header>
+<nav><div class="wrap"><a href="#standard">Hilfen Standard</a><a href="#plus">Hilfen Plus</a><a class="v" href="#uebung1">Übung 1: Gruppen</a><a class="v" href="#uebung2">Übung 2: Essig oder nicht?</a></div></nav>
+<main class="wrap">
+<h2 id="standard">Hilfen zu Essigherstellung Standard</h2>
+<p class="hinweis">Erst selbst probieren. Jede Karte hat drei Stufen: <b>Denkanstoß</b>, <b>Fachbegriffe</b> (Wörter und Wendungen für deine Antwort) und <b>Lösungsgerüst</b> (deine Antwort mit Lücken). Decke so wenig wie möglich auf. Die Karten H1, H2 … entsprechen den Papierkarten am Pult.</p>
+<div class="hilfen">
+  <div class="hk"><h4>Hilfe zum Experiment</h4><div class="zu">Beobachtungen notieren</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Beschreibe nur, was du wahrnimmst. „Es ist Essig entstanden“ ist schon eine Deutung.<br>Vergleiche bei beiden Untersuchungen gleich viel Flüssigkeit und gleich große Marmorstücke.</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Wörter für Geruch:</b> fruchtig · weinartig · stechend · säuerlich<br><b>Wörter für Aussehen:</b> klar · trüb · farblos · gelblich · Haut auf der Oberfläche<br><b>Wörter für Marmor:</b> keine · wenige · viele Gasblasen · langsam · schnell</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>„Der frische Ansatz riecht …… und sieht …… aus. Der pH-Wert beträgt …… . Mit Marmor entstehen …… Gasblasen. Nach …… Tagen …… .“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H1</h4><div class="zu">Aufgabe 1a</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Zähle die Bindungen: Ein C-Atom hat vier, ein O-Atom zwei, ein H-Atom eine.<br>Wie viele Striche führen zu jedem Kästchen? Welches Atom passt dazu?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Einfachbindung · Doppelbindung · Hydroxygruppe (–OH) · Aldehydgruppe (–CHO) · Carboxygruppe (–COOH)<br><b>Fachwendungen:</b> „Das Atom ist durch eine Doppelbindung gebunden.“ · „Das Atom bildet … Bindungen aus.“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br><b>Ethanal (–CHO):</b> Das rechte C-Atom ist mit einem H-Atom und über eine ……bindung mit einem ……-Atom verbunden.<br><b>Ethansäure (–COOH):</b> Das rechte C-Atom ist über eine Doppelbindung mit einem ……-Atom verbunden und über eine Einfachbindung mit einem ……-Atom, an dem noch ein H-Atom hängt.</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H2</h4><div class="zu">Aufgabe 1b, 1c</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Lies in der Einführung nach: Was entsteht nacheinander aus Ethanol? Was entsteht im ersten Schritt noch?<br>In jedem Schritt wird ein [O] aufgenommen. Wie heißt eine Reaktion, bei der ein Stoff Sauerstoff aufnimmt?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Formeln:</b> Ethanol C<sub>2</sub>H<sub>5</sub>OH · Ethanal CH<sub>3</sub>CHO · Ethansäure CH<sub>3</sub>COOH · Wasser H<sub>2</sub>O<br><b>Fachwendungen:</b> „… wird zu … oxidiert.“ · „Der Stoff nimmt Sauerstoff auf.“ · „Auf beiden Seiten stehen gleich viele Atome.“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>1. Schritt: C<sub>2</sub>H<sub>5</sub>OH + [O] → …… + H<sub>2</sub>O<br>2. Schritt: …… + [O] → ……<br><b>Prüfe:</b> Stehen auf beiden Seiten gleich viele C-, H- und O-Atome?<br><b>1c:</b> „Ethanol und Ethanal nehmen Sauerstoff auf. Diesen Reaktionstyp nennt man Oxi…… .“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H3</h4><div class="zu">Aufgabe 2a</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Was brauchen die Essigsäurebakterien aus der Luft?<br>Wo treffen Flüssigkeit und Luft aufeinander? Wofür ist dort eine große Oberfläche gut?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Essigsäurebakterien · Sauerstoff · Oberfläche · besiedeln · Luftzufuhr · Oxidation<br><b>Fachwendungen:</b> „Der Kork vergrößert …“ · „Die Bakterien siedeln sich auf … an.“ · „Ohne Luftzufuhr fehlt …“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>„Die Bakterien brauchen …… aus der Luft, um Ethanol zu …… . Deshalb darf die Schale nicht …… werden. Das Tuch lässt …… hinein, hält aber …… ab. Die Korkstreifen schwimmen und vergrößern die …… . Dort können sich mehr …… ansiedeln.“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H4</h4><div class="zu">Aufgabe 2b</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Was passiert mit Wein, wenn viel Sauerstoff in die Flasche kommt?<br>Vergleiche in M2 Zeile für Zeile. Welche zwei Punkte sind dir am wichtigsten?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Sauerstoffdurchlässigkeit · nachwachsender Rohstoff · biologisch abbaubar · Korkton · gleichmäßige Qualität<br><b>Fachwendungen:</b> „Ein Vorteil von … ist …“ · „Dagegen spricht, dass …“ · „Für mich ist … wichtiger, weil …“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>„Ich halte …… für besser geeignet. Erstens …… (M2, Zeile „……“). Das ist wichtig, weil …… . Zweitens …… . Ein Nachteil ist zwar, dass …… . Trotzdem überwiegt für mich ……, weil …… .“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H5</h4><div class="zu">Aufgabe 3a, 3b</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br><b>3a:</b> Vergleiche beide Spalten deiner Tabelle. Was hat sich bei Geruch, pH-Wert und Marmor verändert?<br><b>3b:</b> Es entstehen drei Stoffe. Einer ist ein Gas. Welches Gas bildet sich, wenn Säure auf Kalk trifft?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Geruchsprobe (zufächeln) · pH-Papier · Marmor (CaCO<sub>3</sub>) · Gasblasen · Calciumacetat (CH<sub>3</sub>COO)<sub>2</sub>Ca · Kohlenstoffdioxid<br><b>Fachwendungen:</b> „Im Vergleich zum frischen Ansatz …“ · „Der pH-Wert ist gesunken. Das zeigt, dass …“ · „Es entwickelt sich ein Gas.“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br><b>3a:</b> „Nach 1–2 Wochen riecht der Ansatz …… . Der pH-Wert ist …… als vorher. Mit Marmor entstehen …… Gasblasen.“ (Wähle zwei Nachweise.)<br><b>3b:</b> …… CH<sub>3</sub>COOH + CaCO<sub>3</sub> → (CH<sub>3</sub>COO)<sub>2</sub>Ca + H<sub>2</sub>O + ……<br>Zähle die CH<sub>3</sub>COO-Gruppen rechts: Wie viele Essigsäure-Moleküle brauchst du links?</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H6</h4><div class="zu">Aufgabe 4</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Suche das C-Atom, das mit zwei O-Atomen verbunden ist. Es gehört zur funktionellen Gruppe.<br>Welche Atome hängen rechts und oben daran?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> funktionelle Gruppe · Hydroxygruppe (–OH) · Aldehydgruppe (–CHO) · Carboxygruppe (–COOH)<br><b>Fachwendung:</b> „Die funktionelle Gruppe der Ethansäure besteht aus …“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>Kreise ein: das …… C-Atom, das doppelt gebundene ……-Atom und die Gruppe O–…… .<br>„Die Gruppe heißt ……gruppe. Kurz schreibt man sie –C…… .“ Vergleiche mit der Einführung.</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H7</h4><div class="zu">Aufgabe 5</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br><b>Suchbegriffe:</b> „Schnellessigverfahren“, „Essigherstellung Buchenholzspäne“<br>Zeichnet zuerst eine Skizze: Wo ist oben und unten? Tragt die Wege von Flüssigkeit und Luft mit zwei verschiedenen Pfeilen ein.</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Buchenholzspäne · berieseln · Gegenstrom · Oberfläche · Sauerstoffzufuhr · Fesselverfahren (die Bakterien sitzen fest)<br><b>Fachwendungen:</b> „Die Flüssigkeit rieselt über …“ · „Im Gegenstrom heißt: …“ · „Ein Vorteil gegenüber der Schale ist …“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br><b>Folie 1 – Idee:</b> „Beim Schnellessigverfahren leben die Bakterien auf …… . Dadurch ist die Oberfläche …… .“<br><b>Folie 2 – Ablauf (Skizze):</b> „Die Flüssigkeit fließt von …… nach …… . Die Luft strömt von …… nach …… .“<br><b>Folie 3 – Bewertung:</b> „Vorteil: …… . Nachteil: …… .“ Dazu zwei Quellen.</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+</div>
+<h2 id="plus">Hilfen zu Essigherstellung Plus</h2>
+<p class="hinweis">Erst selbst probieren. Jede Karte hat drei Stufen: <b>Denkanstoß</b>, <b>Fachbegriffe</b> (Wörter und Wendungen für deine Antwort) und <b>Lösungsgerüst</b> (deine Antwort mit Lücken). Decke so wenig wie möglich auf. Die Karten H1, H2 … entsprechen den Papierkarten am Pult.</p>
+<div class="hilfen">
+  <div class="hk"><h4>Hilfe zum Experiment</h4><div class="zu">Hypothese aufstellen</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Eine Hypothese ist eine begründete Vermutung, die du mit dem Experiment prüfen kannst. Was entsteht aus dem Ethanol?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Essigsäure · Geruch · pH-Wert · Reaktion mit Marmor<br><b>Fachwendungen:</b> „Wenn …, dann …“ · „Ich vermute, dass …, weil …“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>„Wenn im Ansatz …… entsteht, dann riecht er …… . Der pH-Wert wird …… . Mit Marmor bilden sich …… Gasblasen. Ich vermute das, weil …… .“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe zum Experiment</h4><div class="zu">Beobachtungen notieren</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Beschreibe nur, was du wahrnimmst. „Es ist Essig entstanden“ ist schon eine Deutung.<br>Vergleiche bei beiden Untersuchungen gleich viel Flüssigkeit und gleich große Marmorstücke.</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Wörter für Geruch:</b> fruchtig · weinartig · stechend · säuerlich<br><b>Wörter für Aussehen:</b> klar · trüb · farblos · gelblich · Haut auf der Oberfläche<br><b>Wörter für Marmor:</b> keine · wenige · viele Gasblasen · langsam · schnell</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>„Der frische Ansatz riecht …… und sieht …… aus. Der pH-Wert beträgt …… . Mit Marmor entstehen …… Gasblasen. Nach …… Tagen …… .“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H1</h4><div class="zu">Aufgabe 1a</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Ein C-Atom hat vier Bindungen, ein O-Atom zwei, ein H-Atom eine. Wie viele Striche führen zu jedem Kästchen?<br>Lies für die Gleichungen nach, was nacheinander aus Ethanol entsteht. In welchem Schritt entsteht auch Wasser?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Formeln:</b> Ethanol C<sub>2</sub>H<sub>5</sub>OH · Ethanal CH<sub>3</sub>CHO · Ethansäure CH<sub>3</sub>COOH · Wasser H<sub>2</sub>O<br><b>Fachbegriffe:</b> Doppelbindung · Hydroxygruppe (–OH) · Aldehydgruppe (–CHO) · Carboxygruppe (–COOH) · Oxidation<br><b>Fachwendung:</b> „… wird zu … oxidiert.“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br><b>Kästchen:</b> Ein Atom mit zwei Bindungsstrichen ist hier ein ……-Atom.<br><b>Gleichungen:</b> C<sub>2</sub>H<sub>5</sub>OH + [O] → …… + ……<br>…… + [O] → ……<br><b>Prüfe:</b> Stehen auf beiden Seiten gleich viele C-, H- und O-Atome?</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H2</h4><div class="zu">Aufgabe 1b</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Betrachte in allen drei Formeln nur das rechte C-Atom.<br>Zähle jeweils: Wie viele H-Atome hängen direkt daran? Wie viele Bindungsstriche führen zu O-Atomen?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Oxidationsschritt · Bindung zu Sauerstoff · Bindung zu Wasserstoff · schrittweise Oxidation<br><b>Fachwendungen:</b> „Die Zahl der … nimmt von … auf … ab.“ · „Die Zahl der … nimmt zu.“ · „Das H-Atom der O–H-Gruppe zählt nicht mit, weil es am O-Atom hängt.“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br><b>Bindungen des rechten C-Atoms:</b><br>Ethanol: …… zu H, …… zu O<br>Ethanal: …… zu H, …… zu O<br>Ethansäure: …… zu H, …… zu O<br>„In jedem Schritt wird die Zahl der H-Atome um …… kleiner und die Zahl der Bindungen zu Sauerstoff um …… größer. Das nennt man schrittweise …… .“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H3</h4><div class="zu">Aufgabe 2a</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Die Bakterien nehmen Sauerstoff auf, der über die Grenzfläche zwischen Luft und Flüssigkeit in den Ansatz gelangt. Wie groß ist diese Fläche in der Schale, wie groß in der Flasche?<br>Woher kommt in der verschlossenen Flasche neuer Sauerstoff?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Grenzfläche Luft/Flüssigkeit · Sauerstoffzufuhr · Sauerstoffmangel · Oxidation · Geschwindigkeit<br><b>Fachwendungen:</b> „Je größer die Grenzfläche, desto …“ · „In der verschlossenen Flasche wird der Sauerstoff verbraucht und …“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>„In der flachen Schale ist die Grenzfläche zwischen …… und …… groß. Deshalb gelangt …… Sauerstoff in den Ansatz. Die verbrauchte Luft wird ständig …… . In der Flasche ist die Grenzfläche …… . Weil sie verschlossen ist, kommt kein …… nach. Die Bakterien können das Ethanol dann nicht mehr …… .“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H4</h4><div class="zu">Aufgabe 2b</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Im Ansatz ist Sauerstoff erwünscht. Gilt das auch für die Weinflasche?<br>Sammle aus M2 Argumente zu Sauerstoff, Essigbildung und Umwelt. Welcher Aspekt ist dir am wichtigsten?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Sauerstoffdurchlässigkeit · Essigbildung · nachwachsender Rohstoff · biologisch abbaubar · gleichmäßige Qualität<br><b>Fachwendungen:</b> „Im Hinblick auf … ist … günstiger.“ · „Dem steht gegenüber, dass …“ · „Ich gewichte … stärker, weil …“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>„<b>Sauerstoff:</b> Naturkork lässt …… durch, Kunststoffkorken …… . <b>Essigbildung:</b> Gelangt mehr Sauerstoff in den Wein, können …… das Ethanol zu …… oxidieren. <b>Umwelt:</b> Für …… spricht ……, dagegen …… . Insgesamt halte ich …… für besser geeignet. Am stärksten gewichte ich ……, weil …… .“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H5</h4><div class="zu">Aufgabe 3a</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Ist die Weinsäure nur im frischen Ansatz enthalten oder in beiden?<br>Was muss zusätzlich entstanden sein, wenn der pH-Wert sinkt?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Ausgangswert · Vergleich vorher/nachher · Veränderung · zusätzliche Säure · Weinsäure<br><b>Fachwendungen:</b> „Der Ausgangswert berücksichtigt bereits …“ · „Aussagekräftig ist nicht der einzelne Wert, sondern …“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>„Die Weinsäure ist in …… Ansätzen enthalten. Sie beeinflusst daher schon den …… pH-Wert. Sinkt der pH-Wert nach 1–2 Wochen, muss …… Säure entstanden sein. Aussagekräftig ist also die …… .“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H6</h4><div class="zu">Aufgabe 3b</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Prüfe jeden Nachweis (Geruch, pH-Papier, Marmor): Würde er auch bei Weinsäure gelingen? Tipp: Weinsäure ist geruchlos.<br>Welche Stoffe entstehen aus einer Säure und Kalk? Einer davon ist ein Gas.</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> spezifischer Nachweis (zeigt einen bestimmten Stoff) · unspezifischer Nachweis (zeigt eine Stoffgruppe, z. B. Säuren) · Calciumacetat (CH<sub>3</sub>COO)<sub>2</sub>Ca · Kohlenstoffdioxid<br><b>Fachwendungen:</b> „… gelingt mit jeder ausreichend starken Säure.“ · „Nur … unterscheidet …“ · „Überzeugender ist eine Kombination aus …“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>„pH-Papier und Marmor zeigen nur, dass eine …… vorliegt. Sie reagieren auch mit …… . Der …… ist dagegen typisch für Essigsäure. Am besten kombiniert man …… .“<br>…… CH<sub>3</sub>COOH + CaCO<sub>3</sub> → (CH<sub>3</sub>COO)<sub>2</sub>Ca + …… + ……<br>Zähle die CH<sub>3</sub>COO-Gruppen auf beiden Seiten.</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H7</h4><div class="zu">Aufgabe 4</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Suche das C-Atom mit zwei O-Atomen und kreise es mit allen Atomen der Gruppe ein.<br>Sauer reagieren Stoffe, die H<sup>+</sup>-Ionen (Protonen) abgeben. Welches H-Atom kommt dafür infrage?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Carboxygruppe (–COOH) · polare O–H-Bindung · Proton (H<sup>+</sup>) · Acetat-Ion (CH<sub>3</sub>COO<sup>−</sup>) · Oxonium-Ion (H<sub>3</sub>O<sup>+</sup>)<br><b>Fachwendungen:</b> „… gibt ein Proton an ein Wassermolekül ab.“ · „Das benachbarte C=O verstärkt …“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>„Die funktionelle Gruppe heißt …… (kurz: ……). Die Bindung zwischen O und H ist …… . Das benachbarte C=O verstärkt das. Deshalb kann das H-Atom der ……-Gruppe als …… an ein Wassermolekül abgegeben werden. Dabei entstehen ……-Ionen, die die Lösung …… machen. Die H-Atome der CH<sub>3</sub>-Gruppe werden …… abgegeben.“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H8</h4><div class="zu">Aufgabe 5</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br><b>Suchbegriffe:</b> „Submersverfahren Essig“, „Acetator“ und „Schnellessigverfahren“<br>Achtung: Das Rundpumpverfahren arbeitet mit Holzspänen. Es gehört zum Schnellessigverfahren, nicht zum Submersverfahren.<br>Wo sitzen die Bakterien jeweils, und wie kommt die Luft zu ihnen?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> submers (untergetaucht) · frei schwimmende Bakterien · Trägermaterial (Späne) · Belüftung · feine Luftbläschen · Essigsäuregehalt<br><b>Fachwendungen:</b> „Im Unterschied zu … leben die Bakterien …“ · „Bei der Dauer ist … im Vorteil.“ · „Entscheidend für eine große Fabrik ist …“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br><b>Tabelle:</b> Spalten: Schnellessigverfahren | Submersverfahren. Zeilen: Aufbau · Ort der Bakterien · Sauerstoffzufuhr · Dauer · maximaler Essigsäuregehalt<br><b>Urteil:</b> „Für eine große Essigfabrik ist …… besser geeignet. Dafür sprechen …… und …… . Ein Nachteil ist …… . Er fällt weniger ins Gewicht, weil …… .“ Dazu zwei Quellen.</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+</div>
+
+<h2>Übungen</h2>
+<section class="v-karte" id="uebung1">
+  <div class="v-kopf"><div class="v-nr">1</div><h3>Funktionelle Gruppen erkennen</h3><span class="punkte" id="u1-punkte"></span></div>
+  <div class="v-inhalt">
+    <p>Welche funktionelle Gruppe hat der Stoff? Die Stoffe stehen nicht auf deinem Arbeitsblatt.</p>
+    <p id="u1-frage" style="font-size:19px;font-weight:600;margin:10px 0"></p>
+    <div class="knoepfe" id="u1-wahl"></div>
+    <div class="rueck" id="u1-rueck" aria-live="polite"></div>
+    <div class="knoepfe"><button type="button" class="knopf haupt" id="u1-weiter">Nächste Frage →</button></div>
+  </div>
+</section><section class="v-karte" id="uebung2">
+  <div class="v-kopf"><div class="v-nr">2</div><h3>Bildet sich schnell Essigsäure?</h3><span class="punkte" id="u2-punkte"></span></div>
+  <div class="v-inhalt">
+    <p>Prüfe jedes Beispiel: Sind Ethanol, Sauerstoff, Essigsäurebakterien und Wärme vorhanden?</p>
+    <p id="u2-frage" style="font-size:19px;font-weight:600;margin:10px 0"></p>
+    <div class="knoepfe" id="u2-wahl"></div>
+    <div class="rueck" id="u2-rueck" aria-live="polite"></div>
+    <div class="knoepfe"><button type="button" class="knopf haupt" id="u2-weiter">Nächste Frage →</button></div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">Chemie · Klasse 10 · Herstellung von Essig · Noto La Diega · Hilfen ohne Lösungen</div></footer>
+<script>
+document.querySelectorAll('.hk').forEach(function(k){
+  var st = k.querySelectorAll('.stufe'), btn = k.querySelector('button'), z = k.querySelector('.zaehler'), n = 0;
+  z.textContent = '0 / ' + st.length;
+  btn.addEventListener('click', function(){
+    if (n < st.length) { st[n].classList.add('offen'); n++; }
+    z.textContent = n + ' / ' + st.length;
+    if (n >= st.length) { btn.textContent = 'alle Stufen offen'; btn.disabled = true; } else btn.textContent = 'Stufe ' + (n + 1) + ' aufdecken';
+  });
+});
+
+function uebung(nr, optionen, fragen){
+  var $ = function(x){ return document.getElementById('u' + nr + '-' + x); };
+  var i = 0, gut = 0, versuche = 0, fertig = false;
+  optionen.forEach(function(o, k){
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'knopf'; b.textContent = o;
+    b.onclick = function(){
+      if (fertig) return;
+      versuche++;
+      var r = $('rueck'), f = fragen[i];
+      if (k === f[1]) { gut++; fertig = true; r.className = 'rueck gut'; r.textContent = 'Richtig. ' + f[2]; }
+      else { r.className = 'rueck nein'; r.textContent = 'Noch nicht. ' + f[3]; }
+      $('punkte').textContent = gut + ' richtig bei ' + versuche + ' Versuchen';
+    };
+    $('wahl').appendChild(b);
+  });
+  function zeige(){ $('frage').innerHTML = (i + 1) + '/' + fragen.length + ': ' + fragen[i][0]; $('rueck').className = 'rueck'; fertig = false; }
+  $('weiter').onclick = function(){ i = (i + 1) % fragen.length; zeige(); };
+  zeige();
+}
+uebung(1, ['Hydroxygruppe', 'Aldehydgruppe', 'Carboxygruppe'], [
+  ['Methanol, CH<sub>3</sub>–OH', 0, '–OH ist die Hydroxygruppe.', 'Gibt es eine C=O-Doppelbindung?'],
+  ['Butansäure, CH<sub>3</sub>–CH<sub>2</sub>–CH<sub>2</sub>–COOH', 2, '–COOH ist die Carboxygruppe.', 'Wie viele O-Atome sind mit dem letzten C-Atom verbunden?'],
+  ['Methanal, H–CHO', 1, '–CHO ist die Aldehydgruppe.', 'Das C-Atom ist mit einem O-Atom doppelt verbunden. Gibt es auch eine O–H-Gruppe?'],
+  ['Butan-1-ol, CH<sub>3</sub>–CH<sub>2</sub>–CH<sub>2</sub>–CH<sub>2</sub>–OH', 0, '–OH ist die Hydroxygruppe.', 'Achte auf das Ende der Formel und auf die Endung -ol.'],
+  ['Methansäure, H–COOH', 2, '–COOH ist die Carboxygruppe. Methansäure heißt auch Ameisensäure.', 'Achte auf die Endung des Namens und zähle die O-Atome.'],
+  ['Butanal, CH<sub>3</sub>–CH<sub>2</sub>–CH<sub>2</sub>–CHO', 1, '–CHO ist die Aldehydgruppe.', 'Vergleiche –CHO und –COOH: Wie viele O-Atome siehst du?']
+]);
+uebung(2, ['ja, gute Bedingungen', 'nein, etwas fehlt'], [
+  ['Naturtrüber Apfelwein mit lebenden Essigsäurebakterien steht offen bei 28 °C.', 0, 'Alle vier Bedingungen sind erfüllt.', 'Prüfe alle vier Bedingungen einzeln. Fehlt wirklich eine?'],
+  ['Frisch gepresster Apfelsaft, in dem noch kein Alkohol entstanden ist, steht mit Essigsäurebakterien offen bei 28 °C.', 1, 'Es fehlt Ethanol. Erst müssten Hefen den Zucker zu Ethanol vergären.', 'Welcher Ausgangsstoff wird oxidiert? Ist er im Saft schon enthalten?'],
+  ['Bier mit Essigsäurebakterien steht luftdicht verschlossen und ohne Luft im Gefäß bei 28 °C.', 1, 'Es fehlt Sauerstoff.', 'Woher sollen die Bakterien den Sauerstoff bekommen?'],
+  ['Ein Gemisch aus Wasser und Ethanol steht keimfrei und mit einem Bakterienfilter abgedeckt an der warmen Luft.', 1, 'Es fehlen Essigsäurebakterien.', 'Wer führt die Oxidation durch?'],
+  ['Reiswein mit lebenden Essigsäurebakterien steht offen im Kühlschrank bei 4 °C.', 1, 'Es fehlt Wärme. Bei 4 °C arbeiten die Bakterien nur sehr langsam.', 'Achte auf die Temperatur und auf das Wort „schnell“.']
+]);
+
+</script>
+</body>
+</html>
