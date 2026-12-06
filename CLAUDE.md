@@ -4,6 +4,7 @@
 - Web-Fassungen „Vertiefung und Hilfen“ zu den Aufgabenblättern, als einzelne HTML-Dateien,
   offline lauffähig, ohne CDN. Veröffentlicht über GitHub Pages (https://argonai77.github.io/Chemie/).
 - SEK-II/Leistungskurs/Q3/q3-NN-vertiefung-*.html + q3-vertiefung-und-hilfen.html (Übersicht).
+- SEK-II/Leistungskurs/Q2/q2-td-NN-vertiefung-*.html (Thermodynamik, erzeugt von Schule/Chemie/Sek II/LK/Q2/Thermodynamik/quellen/web/bauen.py), verlinkt in der Q3-Übersicht unter „Thermodynamik (Q2)“.
 - Fachseminar/bm*.html: Hilfenseiten zu Arbeitsblättern des Fachseminars Chemie (Typst-Quelle in iCloud:
   Schule/Fachseminar/Chemie/Sitzungen/<Sitzung>/Arbeitsblatt.typ).
   Verlinkt per QR-Code unten rechts auf den Aufgabenblättern (Typst-Quelle in iCloud:

@@ -1,0 +1,222 @@
+<!doctype html>
+    <html lang="de">
+    <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chemisches Potenzial und Gleichgewicht – Vertiefung und Hilfen</title>
+    <!-- Chemie · Leistungskurs · Q2 · Thermodynamik · Stunde 02. Erzeugt von quellen/web/bauen.py. Ohne Lösungen (Repo öffentlich). URL steht in den QR-Codes: nicht umbenennen. -->
+    <style>
+:root{
+  --gruen:#2e7d4f; --gruen-d:#1f5e3a; --gruen-hell:#e6f3eb; --blau:#2a7ab8; --tblau:#156e9d; --blau-hell:#e6f0f8;
+  --orange:#d9822b; --orange-hell:#fdf1e4; --violett:#6c2a8c; --violett-hell:#f1e8f6;
+  --grau:#6f7a85; --linie:#d5dde5; --bg:#f6f8fa; --karte:#fff; --text:#222; --betroffen:#0f4c6e;
+  --sans:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.5}
+a{color:var(--tblau)}
+button,select{font:inherit;cursor:pointer}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(135deg,#1f5e3a 0%,#2e7d4f 55%,#3f9a63 100%);color:#fff;padding:28px 0 22px}
+header .kurs{font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+header h1{margin:4px 0 6px;font-size:clamp(24px,4.5vw,34px);font-weight:600;line-height:1.2}
+header p{margin:0;opacity:.92;max-width:680px}
+nav{position:sticky;top:0;z-index:10;background:rgba(246,248,250,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--linie)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav a{flex:none;text-decoration:none;color:var(--gruen-d);border:1px solid var(--linie);background:#fff;border-radius:16px;padding:3px 12px;font-size:14px;font-weight:600}
+nav a.v{color:var(--orange)}
+h2{font-size:21px;color:var(--gruen-d);margin:32px 0 4px;scroll-margin-top:56px}
+h3.teil{font-size:16px;color:var(--grau);text-transform:uppercase;letter-spacing:.05em;margin:22px 0 8px}
+.hinweis{color:var(--grau);font-size:14px;margin:0 0 14px}
+.hilfen{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.hk{background:var(--karte);border:1.5px dashed #b9c4cf;border-radius:10px;padding:14px 16px}
+.hk h4{margin:0 0 2px;font-size:16px;color:var(--gruen)}
+.hk .zu{font-size:13px;color:var(--grau);margin-bottom:8px}
+.stufe{display:none;margin:8px 0 0;padding:8px 10px;background:var(--gruen-hell);border-radius:6px;font-size:15px}
+.stufe.offen{display:block;animation:auf .25s ease}
+@keyframes auf{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.hk button{margin-top:10px;border:1px solid var(--gruen);background:#fff;color:var(--gruen);border-radius:6px;padding:4px 12px;font-size:14px}
+.hk button:hover{background:var(--gruen-hell)}
+.hk button[disabled]{opacity:.4;cursor:default}
+.hk .zaehler{font-size:12px;color:var(--grau);margin-left:8px}
+.v-karte{background:var(--karte);border:1px solid var(--linie);border-radius:12px;margin:14px 0;overflow:hidden;scroll-margin-top:56px}
+.v-kopf{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--linie);background:#fbfcfd}
+.v-nr{flex:none;width:42px;height:42px;border-radius:50%;background:var(--orange);color:#fff;font-weight:700;display:grid;place-items:center}
+.v-kopf h3{margin:0;font-size:18px}
+.v-inhalt{padding:14px 16px 16px}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media (max-width:720px){.zwei{grid-template-columns:1fr}}
+svg{max-width:100%;height:auto;display:block}
+.knopf{border:1px solid var(--linie);background:#fff;border-radius:6px;padding:4px 12px;font-size:14px}
+.knopf.haupt{border-color:var(--gruen);color:var(--gruen);font-weight:600}
+.knopf.an{background:var(--gruen);border-color:var(--gruen);color:#fff}
+.knoepfe{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.rueck{font-size:14px;border-radius:6px;padding:8px 10px;margin-top:8px;display:none}
+.rueck.gut{display:block;background:#e3f4ea;border-left:3px solid var(--gruen)}
+.rueck.nein{display:block;background:#fbe6e3;border-left:3px solid #d0574a}
+.fall{font-size:13px;color:var(--grau)}
+.punkte{font-size:14px;color:var(--grau);margin-left:auto}
+.pedi{background:#fff;border:1px solid var(--linie);border-radius:8px;padding:8px}
+.wahl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-size:15px;margin:6px 0 10px}
+.wahl select{border:1px solid var(--linie);border-radius:6px;padding:3px 8px;background:#fff}
+table.ps{border-collapse:collapse;margin:8px 0}
+table.ps td,table.ps th{border:1px solid var(--linie);width:76px;height:52px;text-align:center;font-size:18px}
+table.ps th{background:var(--blau-hell);color:var(--betroffen)}
+table.ps td.betr{background:var(--orange-hell);color:var(--orange);font-weight:700}
+table.ps .ecke{background:#f4f6f8;font-size:12px;color:var(--grau);font-weight:400}
+.ausgabe{font-variant-numeric:tabular-nums;font-size:15px;background:#f2f5f8;border-radius:6px;padding:8px 12px;margin-top:6px}
+.leiste{display:grid;grid-template-columns:120px 1fr 56px;gap:6px 10px;align-items:center;font-size:14px;margin-top:4px}
+.leiste .spur{background:#eef2f6;border-radius:4px;height:16px;overflow:hidden}
+.leiste .fuell{height:100%;background:var(--orange);width:0;transition:width .5s ease}
+canvas{max-width:100%;height:auto;border-radius:50%;display:block;margin:0 auto}
+.sim{filter:url(#deutan)}
+.klein{font-size:13px;color:var(--grau)}
+footer{margin:36px 0 0;border-top:1px solid var(--linie);padding:16px 0 28px;font-size:12.5px;color:var(--grau)}
+sup{font-size:.7em}
+.schritte{counter-reset:s;list-style:none;padding:0;margin:8px 0}
+.schritte li{counter-increment:s;position:relative;padding:6px 0 6px 40px}
+.schritte li::before{content:counter(s);position:absolute;left:0;top:4px;width:28px;height:28px;border-radius:50%;background:var(--gruen);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+</style>
+    </head>
+    <body>
+    <header>
+      <div class="wrap">
+        <div class="kurs">Chemie · Leistungskurs · Q2 · Thermodynamik · Stunde 02</div>
+        <h1>Chemisches Potenzial und Gleichgewicht: Vertiefung und Hilfen</h1>
+        <p>Hilfen zu allen Aufgaben, nur bei Bedarf und stufenweise aufdecken. Zum Üben mit anderen Beispielen als auf dem Blatt: die Größenordnung von K abschätzen und mit einem Schieberegler sehen, wie μ von der Konzentration abhängt.</p>
+      </div>
+    </header>
+    <nav><div class="wrap"><a href="#td02">Hilfen Stunde 02</a><a class="v" href="#v1">V1 Größenordnung von K</a><a class="v" href="#v2">V2 μ und Konzentration</a></div></nav>
+    <main class="wrap">
+    <h2 id="td02">Hilfen zu Thermodynamik 02</h2>
+<p class="hinweis">Erst selbst probieren. Jede Karte hat drei Stufen: <b>Denkanstoß</b>, <b>Fachbegriffe</b> (Wörter und Wendungen für Ihre Antwort) und <b>Lösungsgerüst</b> (Ihre Antwort mit Lücken). Decken Sie so wenig wie möglich auf. Die Karten H1, H2 … entsprechen den Papierkarten am Pult.</p>
+<div class="hilfen">
+  <div class="hk"><h4>Hilfe zu 1a</h4><div class="zu">μ(CO₂) in der Luft</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Für Gase gilt μ = μ° + R · T · ln(p / p°) mit p° = 1 bar. Setzen Sie R · T = 2,48 kJ/mol und p / p° = 0,00042 ein. Ist ln(0,00042) positiv oder negativ?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Partialdruck · Standarddruck · natürlicher Logarithmus · Verdünnung · chemisches Standardpotenzial<br><b>Fachwendung:</b> „Weil CO<sub>2</sub> in der Luft stark verdünnt ist, liegt sein Potenzial … unter dem Standardwert.“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>μ = −394,4 kJ/mol + 2,48 kJ/mol · ln(……) = −394,4 + (……) = …… kJ/mol<br>„Das Potenzial liegt …… kJ/mol …… dem Standardwert, weil CO<sub>2</sub> in der Luft …… ist.“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H1</h4><div class="zu">Aufgabe 1b</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Verfolgen Sie in Abb. 1 die Kurve nach links: Was passiert mit μ, wenn die Konzentration immer kleiner wird? Wie verändert sich während der Reaktion die Konzentration der Edukte und der Produkte?<br>Welchen Wert hat der Antrieb A, wenn die Reaktion zum Stillstand kommt?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Konzentrationsabhängigkeit · Logarithmus · minus unendlich · Antrieb A · Gleichgewicht · Edukte · Produkte<br><b>Fachwendungen:</b> „Mit abnehmender Konzentration sinkt das Potenzial der Edukte.“ · „Der Antrieb wird null, bevor …“ · „Ein Stoff, der fehlt, hat ein beliebig tiefes Potenzial.“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>„Je weiter die Reaktion abläuft, desto …… wird die Konzentration der Edukte; ihr Potenzial …… und strebt für c → 0 gegen …… . Gleichzeitig …… das Potenzial der Produkte. Deshalb wird A ……, bevor die Edukte verbraucht sind. Umgekehrt hat ein Produkt, das noch nicht vorhanden ist, ein …… Potenzial. Darum bildet sich auch bei A° &lt; 0 ein wenig ……, bis A = …… ist.“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe zu 1c ★</h4><div class="zu">Kalkbrennen an der Luft</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Setzen Sie A° = −130,4 kJ/mol und Δ<sub>r</sub>S° = 0,1607 kJ/(mol · K) ein und schreiben Sie alles als Gleichung in T. Achtung: R · T · ln(p/p°) enthält ebenfalls T; rechnen Sie R in kJ/(mol · K).</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Grenztemperatur · Partialdruck · Produkt entfernen · Prinzip von Le Chatelier<br><b>Fachwendung:</b> „Wird ein Produkt ständig entfernt, verschiebt sich das Gleichgewicht …“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>0 = −130,4 + 0,1607 · (T − 298) − 0,008314 · T · ln(……)<br>0 = −178,3 + 0,1607 · T + …… · T → T = …… K (…… °C)<br>„Die Grenztemperatur liegt …… K …… als bei 1 bar. Nach Le Chatelier ……“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H2</h4><div class="zu">Aufgabe 2a</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Schreiben Sie A = μ(N<sub>2</sub>O<sub>4</sub>) − 2 · μ(NO<sub>2</sub>) und setzen Sie für jedes μ die Druckabhängigkeit ein. Sammeln Sie die μ°-Glieder (das ist A°) und die Logarithmus-Glieder getrennt.<br>Rechenregeln: n · ln a = ln a<sup>n</sup> und ln a − ln b = ln(a / b).</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Partialdruck · Standarddruck p° · Logarithmusregeln · Gleichgewichtsbedingung A = 0 · Gleichgewichtskonstante · Exponentialfunktion als Umkehrfunktion des ln<br><b>Fachwendungen:</b> „Im Gleichgewicht ist der Antrieb null; daraus folgt …“ · „Fasst man die Logarithmen zusammen, erhält man …“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>A = μ°(N<sub>2</sub>O<sub>4</sub>) + R · T · ln(p(N<sub>2</sub>O<sub>4</sub>)/p°) − 2 · [μ°(NO<sub>2</sub>) + R · T · ln(……)]<br>= [μ°(N<sub>2</sub>O<sub>4</sub>) − 2 μ°(NO<sub>2</sub>)] − R · T · [2 · ln(……) − ln(……)]<br>= A° − R · T · ln[ (……)<sup>2</sup> / (……) ]<br>A = 0 ⇒ R · T · ln K = …… ⇒ K = e<sup>……</sup></div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe zu 2b</h4><div class="zu">K berechnen und prüfen</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>A° = μ°(N<sub>2</sub>O<sub>4</sub>) − 2 · μ°(NO<sub>2</sub>). Danach K = e<sup>A°/(R·T)</sup> mit A° in kJ/mol und R · T = 2,48 kJ/mol. Für die Prüfung setzen Sie die gemessenen Partialdrücke (in bar) in den Term für K ein.</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Antrieb · Gleichgewichtskonstante · Exponentialfunktion · Partialdruck · Messwert<br><b>Fachwendung:</b> „Rechnung und Messung stimmen überein.“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>A° = 97,9 − 2 · …… = …… kJ/mol<br>K = e<sup>(…… / 2,48)</sup> = e<sup>……</sup> ≈ ……<br>Messung: (……)<sup>2</sup> / …… = ……</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H3</h4><div class="zu">Aufgabe 2c</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Erinnern Sie sich an die kinetische Herleitung: Welche zwei Geschwindigkeiten werden gleichgesetzt? Welche Größen stehen am Ende im Quotienten k(hin) / k(rück)?<br>Fragen Sie für beide Wege: Woher bekomme ich den Zahlenwert von K? Was muss ich über den Ablauf (Mechanismus) der Reaktion annehmen?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Geschwindigkeitsgesetz · Geschwindigkeitskonstante · Elementarreaktion · dynamisches Gleichgewicht · Reaktionsmechanismus · Antrieb · chemisches Standardpotenzial · ideales Gas<br><b>Fachwendungen:</b> „Die kinetische Herleitung setzt voraus, dass …“ · „Die Thermodynamik liefert den Zahlenwert von K, sagt aber nichts über …“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>Ausgangspunkt: kinetisch v(……) = v(……); thermodynamisch A = …… .<br>Voraussetzung: kinetisch: Das Geschwindigkeitsgesetz folgt aus der …… (Elementarreaktion); thermodynamisch: …… Lösungen bzw. …… Gase.<br>Zahlenwert von K: kinetisch K = …… / ……, nur durch ……; thermodynamisch aus …… .<br>Zeit bis zum Gleichgewicht: kinetisch …… ; thermodynamisch …… .</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H4</h4><div class="zu">Aufgabe 3a</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Zuerst Δ<sub>r</sub>S° berechnen (Produkte minus Edukte, Faktor 2 beachten), dann in kJ/(mol · K) umrechnen. A(350 K) = A° + Δ<sub>r</sub>S° · ΔT mit ΔT = 52 K.<br>Für K: Setzen Sie A in J/mol ein, R = 8,314 J/(mol · K) und T = 350 K (nicht 298 K).</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Standardreaktionsentropie · Temperaturabhängigkeit des Antriebs · Gleichgewichtskonstante · Exponentialfunktion<br><b>Fachwendungen:</b> „Bei 350 K ist der Antrieb positiv, K ist größer als 1.“ · „K steigt um den Faktor …“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>Δ<sub>r</sub>S° = 2 · …… − …… = …… J/(mol · K) = …… kJ/(mol · K)<br>A(350 K) = −4,7 kJ/mol + …… kJ/(mol · K) · 52 K = …… kJ/mol<br>K = e<sup>(…… J/mol / (8,314 J/(mol · K) · …… K))</sup> = e<sup>……</sup> ≈ ……</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H5</h4><div class="zu">Aufgabe 3b</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Welche Seite der Reaktion enthält mehr Entropie: 1 mol N<sub>2</sub>O<sub>4</sub> oder 2 mol NO<sub>2</sub>? Was folgt daraus für das Potenzial der beiden Seiten beim Erwärmen?<br>Le Chatelier: Ist die Hinreaktion exotherm oder endotherm (Tab. 1)? Welche Richtung begünstigt eine Temperaturerhöhung?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Standardreaktionsentropie · Antrieb · Gleichgewichtskonstante · endotherm · Prinzip von Le Chatelier (Prinzip des kleinsten Zwangs) · Lage des Gleichgewichts<br><b>Fachwendungen:</b> „Beim Erwärmen sinkt das Potenzial der Seite mit der größeren Entropie stärker.“ · „Das Gleichgewicht verschiebt sich auf die Seite …“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>„2 mol NO<sub>2</sub> enthalten …… Entropie als 1 mol N<sub>2</sub>O<sub>4</sub>, Δ<sub>r</sub>S° ist …… . Beim Erwärmen sinkt das Potenzial der …… stärker; der Antrieb und K ……, es bildet sich mehr …… NO<sub>2</sub>. Beim Abkühlen ……<br>Le Chatelier: Die Hinreaktion ist …… (Δ<sub>r</sub>H° = …… kJ/mol); eine Temperaturerhöhung begünstigt die …… Richtung. Weil K immer …… ist, liegen stets …… Stoffe vor.“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe zu 3c ★</h4><div class="zu">Ammoniaksynthese</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>A° = 0 − 2 · μ°(NH<sub>3</sub>). Δ<sub>r</sub>S° = 2 · S°(NH<sub>3</sub>) − S°(N<sub>2</sub>) − 3 · S°(H<sub>2</sub>): Das Ergebnis ist negativ. Was bedeutet das für A bei 700 K? Für die Beurteilung: Was sagt K über die Lage, was über die Geschwindigkeit?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Ausbeute · Reaktionsgeschwindigkeit · Katalysator · Druckerhöhung · Teilchenzahl · Kreislaufführung · Kompromiss<br><b>Fachwendung:</b> „Die Bedingungen sind ein Kompromiss zwischen …“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>A° = …… kJ/mol; K(298 K) = e<sup>(……/2,48)</sup> ≈ ……<br>Δ<sub>r</sub>S° = …… J/(mol · K); A(700 K) = …… + Δ<sub>r</sub>S° · 402 K = …… kJ/mol; K(700 K) = e<sup>(……)</sup> ≈ ……<br>„Bei Raumtemperatur liegt das Gleichgewicht ……, die Reaktion ist aber …… . Bei 700 K …… . Hoher Druck ……; Ammoniak wird ……“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+</div>
+
+    <h2>Vertiefungen für Schnelle</h2>
+    
+<section class="v-karte" id="v1">
+  <div class="v-kopf"><div class="v-nr">V1</div><h3>Größenordnung von K</h3><span class="punkte" id="v1-punkte"></span></div>
+  <div class="v-inhalt">
+    <p>Schätzen Sie mit ln K = A° / (R · T) und R · T = 2,48 kJ/mol bei 25 °C: Ist die Gleichgewichtskonstante größer als 1?</p>
+    <p class="fall" id="v1-fall" style="font-size:17px;color:var(--text)"></p>
+    <div class="knoepfe"><button class="knopf" data-a="j">K > 1</button><button class="knopf" data-a="n">K ≤ 1</button></div>
+    <div class="rueck" id="v1-rueck"></div>
+    <div class="knoepfe"><button class="knopf haupt" id="v1-weiter">Nächstes Gleichgewicht →</button></div>
+  </div>
+</section>
+
+<section class="v-karte" id="v2">
+  <div class="v-kopf"><div class="v-nr">V2</div><h3>μ und Konzentration</h3></div>
+  <div class="v-inhalt">
+    <p>Glucose in Wasser hat μ° = −917 kJ/mol (c° = 1 mol/L, 25 °C). Verschieben Sie den Regler und beobachten Sie: Um wie viel ändert sich μ, wenn sich die Konzentration verzehnfacht? Was passiert bei sehr kleinen Konzentrationen?</p>
+    <div class="wahl"><label>Konzentration: <input type="range" id="v2-c" min="-8" max="1" step="0.1" value="0" style="width:260px"> <b id="v2-cz"></b></label></div>
+    <p class="fall" id="v2-aus" style="font-size:17px;color:var(--text)"></p>
+    <p class="klein">Rechnung: μ = μ° + R · T · ln(c / c°) mit R · T = 2,479 kJ/mol. Reale Lösungen weichen bei hohen Konzentrationen davon ab.</p>
+  </div>
+</section>
+
+    </main>
+    <footer><div class="wrap">Chemie · Leistungskurs · Q2 · Thermodynamik · Hilfen zu Stunde 02. Ohne Lösungen.</div></footer>
+    <script>
+    // Gestufte Hilfekarten
+    (function(){
+      document.querySelectorAll('.hk').forEach(function(k){
+        var st = k.querySelectorAll('.stufe'), btn = k.querySelector('button'), z = k.querySelector('.zaehler'), n = 0;
+        z.textContent = '0 / ' + st.length;
+        btn.addEventListener('click', function(){
+          if (n < st.length) { st[n].classList.add('offen'); n++; }
+          z.textContent = n + ' / ' + st.length;
+          if (n >= st.length) { btn.textContent = 'alle Stufen offen'; btn.disabled = true; } else btn.textContent = 'Stufe ' + (n + 1) + ' aufdecken';
+        });
+      });
+    })();
+    
+function quiz(id, F){
+  var $ = function(x){ return document.getElementById(x); };
+  var reihe = F.map(function(_, i){ return i; }).sort(function(){ return Math.random() - .5; });
+  var i = 0, gut = 0, versuche = 0, fertig = false;
+  function zeige(){ $(id + '-fall').textContent = F[reihe[i % F.length]][0]; $(id + '-rueck').className = 'rueck'; fertig = false; }
+  document.querySelectorAll('#' + id + ' [data-a]').forEach(function(b){
+    b.onclick = function(){
+      if (fertig) return; fertig = true; versuche++;
+      var f = F[reihe[i % F.length]], r = $(id + '-rueck');
+      if (b.dataset.a === f[1]) { gut++; r.className = 'rueck gut'; r.textContent = 'Richtig. ' + f[2]; }
+      else { r.className = 'rueck nein'; r.textContent = 'Noch nicht. ' + f[2]; }
+      $(id + '-punkte').textContent = gut + ' von ' + versuche + ' richtig';
+    };
+  });
+  $(id + '-weiter').onclick = function(){ i++; zeige(); };
+  zeige();
+}
+
+quiz('v1', [
+  ['Autoprotolyse: H₂O (l) ⇌ H⁺ (aq) + OH⁻ (aq); A° = −79,9 kJ/mol', 'n', 'ln K = −79,9 / 2,48 = −32,2; K ≈ 10⁻¹⁴ (Ionenprodukt des Wassers).'],
+  ['Silberchlorid lösen: AgCl (s) ⇌ Ag⁺ (aq) + Cl⁻ (aq); A° = −55,7 kJ/mol', 'n', 'ln K = −22,5; K ≈ 1,7 · 10⁻¹⁰ (Löslichkeitsprodukt).'],
+  ['Zn (s) + Cu²⁺ (aq) ⇌ Zn²⁺ (aq) + Cu (s); A° = +212 kJ/mol', 'j', 'ln K = 85; K ≈ 10³⁷: Die Reaktion läuft praktisch vollständig ab.'],
+  ['Essigsäure: CH₃COOH (aq) ⇌ CH₃COO⁻ (aq) + H⁺ (aq); A° = −27,1 kJ/mol', 'n', 'ln K = −10,9; K ≈ 1,8 · 10⁻⁵ (Säurekonstante, pKS = 4,76).'],
+  ['Eine Reaktion mit A° = 0', 'n', 'ln K = 0, also K = 1: weder größer noch kleiner als 1.'],
+  ['Kalk lösen: CaCO₃ (s) ⇌ Ca²⁺ (aq) + CO₃²⁻ (aq); A° = −48,2 kJ/mol', 'n', 'ln K = −19,4; K ≈ 4 · 10⁻⁹: Kalk ist schwer löslich.'],
+  ['Knallgas: 2 H₂ (g) + O₂ (g) ⇌ 2 H₂O (l); A° = +474,2 kJ/mol', 'j', 'ln K = 191; K ≈ 10⁸³. Trotzdem reagiert ein Gemisch ohne Zündung nicht (Hemmung).'],
+]);
+(function(){
+  var $ = function(x){ return document.getElementById(x); };
+  function fmt(x, n){ return x.toFixed(n).replace('.', ','); }
+  function neu(){
+    var lg = parseFloat($('v2-c').value), c = Math.pow(10, lg);
+    var d = 2.479 * Math.log(c), mu = -917 + d;
+    $('v2-cz').textContent = (c >= 0.01 ? fmt(c, c < 1 ? 3 : 1) : c.toExponential(1).replace('.', ',')) + ' mol/L';
+    $('v2-aus').textContent = 'μ = ' + fmt(mu, 1) + ' kJ/mol   (μ − μ° = ' + fmt(d, 1) + ' kJ/mol)';
+  }
+  $('v2-c').oninput = neu; neu();
+})();
+
+    </script>
+    </body>
+    </html>
+    

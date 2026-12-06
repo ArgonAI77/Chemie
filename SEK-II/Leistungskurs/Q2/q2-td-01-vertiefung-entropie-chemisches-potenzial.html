@@ -1,0 +1,225 @@
+<!doctype html>
+    <html lang="de">
+    <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Entropie und chemisches Potenzial – Vertiefung und Hilfen</title>
+    <!-- Chemie · Leistungskurs · Q2 · Thermodynamik · Stunde 01. Erzeugt von quellen/web/bauen.py. Ohne Lösungen (Repo öffentlich). URL steht in den QR-Codes: nicht umbenennen. -->
+    <style>
+:root{
+  --gruen:#2e7d4f; --gruen-d:#1f5e3a; --gruen-hell:#e6f3eb; --blau:#2a7ab8; --tblau:#156e9d; --blau-hell:#e6f0f8;
+  --orange:#d9822b; --orange-hell:#fdf1e4; --violett:#6c2a8c; --violett-hell:#f1e8f6;
+  --grau:#6f7a85; --linie:#d5dde5; --bg:#f6f8fa; --karte:#fff; --text:#222; --betroffen:#0f4c6e;
+  --sans:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.5}
+a{color:var(--tblau)}
+button,select{font:inherit;cursor:pointer}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(135deg,#1f5e3a 0%,#2e7d4f 55%,#3f9a63 100%);color:#fff;padding:28px 0 22px}
+header .kurs{font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+header h1{margin:4px 0 6px;font-size:clamp(24px,4.5vw,34px);font-weight:600;line-height:1.2}
+header p{margin:0;opacity:.92;max-width:680px}
+nav{position:sticky;top:0;z-index:10;background:rgba(246,248,250,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--linie)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav a{flex:none;text-decoration:none;color:var(--gruen-d);border:1px solid var(--linie);background:#fff;border-radius:16px;padding:3px 12px;font-size:14px;font-weight:600}
+nav a.v{color:var(--orange)}
+h2{font-size:21px;color:var(--gruen-d);margin:32px 0 4px;scroll-margin-top:56px}
+h3.teil{font-size:16px;color:var(--grau);text-transform:uppercase;letter-spacing:.05em;margin:22px 0 8px}
+.hinweis{color:var(--grau);font-size:14px;margin:0 0 14px}
+.hilfen{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.hk{background:var(--karte);border:1.5px dashed #b9c4cf;border-radius:10px;padding:14px 16px}
+.hk h4{margin:0 0 2px;font-size:16px;color:var(--gruen)}
+.hk .zu{font-size:13px;color:var(--grau);margin-bottom:8px}
+.stufe{display:none;margin:8px 0 0;padding:8px 10px;background:var(--gruen-hell);border-radius:6px;font-size:15px}
+.stufe.offen{display:block;animation:auf .25s ease}
+@keyframes auf{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.hk button{margin-top:10px;border:1px solid var(--gruen);background:#fff;color:var(--gruen);border-radius:6px;padding:4px 12px;font-size:14px}
+.hk button:hover{background:var(--gruen-hell)}
+.hk button[disabled]{opacity:.4;cursor:default}
+.hk .zaehler{font-size:12px;color:var(--grau);margin-left:8px}
+.v-karte{background:var(--karte);border:1px solid var(--linie);border-radius:12px;margin:14px 0;overflow:hidden;scroll-margin-top:56px}
+.v-kopf{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--linie);background:#fbfcfd}
+.v-nr{flex:none;width:42px;height:42px;border-radius:50%;background:var(--orange);color:#fff;font-weight:700;display:grid;place-items:center}
+.v-kopf h3{margin:0;font-size:18px}
+.v-inhalt{padding:14px 16px 16px}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media (max-width:720px){.zwei{grid-template-columns:1fr}}
+svg{max-width:100%;height:auto;display:block}
+.knopf{border:1px solid var(--linie);background:#fff;border-radius:6px;padding:4px 12px;font-size:14px}
+.knopf.haupt{border-color:var(--gruen);color:var(--gruen);font-weight:600}
+.knopf.an{background:var(--gruen);border-color:var(--gruen);color:#fff}
+.knoepfe{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.rueck{font-size:14px;border-radius:6px;padding:8px 10px;margin-top:8px;display:none}
+.rueck.gut{display:block;background:#e3f4ea;border-left:3px solid var(--gruen)}
+.rueck.nein{display:block;background:#fbe6e3;border-left:3px solid #d0574a}
+.fall{font-size:13px;color:var(--grau)}
+.punkte{font-size:14px;color:var(--grau);margin-left:auto}
+.pedi{background:#fff;border:1px solid var(--linie);border-radius:8px;padding:8px}
+.wahl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-size:15px;margin:6px 0 10px}
+.wahl select{border:1px solid var(--linie);border-radius:6px;padding:3px 8px;background:#fff}
+table.ps{border-collapse:collapse;margin:8px 0}
+table.ps td,table.ps th{border:1px solid var(--linie);width:76px;height:52px;text-align:center;font-size:18px}
+table.ps th{background:var(--blau-hell);color:var(--betroffen)}
+table.ps td.betr{background:var(--orange-hell);color:var(--orange);font-weight:700}
+table.ps .ecke{background:#f4f6f8;font-size:12px;color:var(--grau);font-weight:400}
+.ausgabe{font-variant-numeric:tabular-nums;font-size:15px;background:#f2f5f8;border-radius:6px;padding:8px 12px;margin-top:6px}
+.leiste{display:grid;grid-template-columns:120px 1fr 56px;gap:6px 10px;align-items:center;font-size:14px;margin-top:4px}
+.leiste .spur{background:#eef2f6;border-radius:4px;height:16px;overflow:hidden}
+.leiste .fuell{height:100%;background:var(--orange);width:0;transition:width .5s ease}
+canvas{max-width:100%;height:auto;border-radius:50%;display:block;margin:0 auto}
+.sim{filter:url(#deutan)}
+.klein{font-size:13px;color:var(--grau)}
+footer{margin:36px 0 0;border-top:1px solid var(--linie);padding:16px 0 28px;font-size:12.5px;color:var(--grau)}
+sup{font-size:.7em}
+.schritte{counter-reset:s;list-style:none;padding:0;margin:8px 0}
+.schritte li{counter-increment:s;position:relative;padding:6px 0 6px 40px}
+.schritte li::before{content:counter(s);position:absolute;left:0;top:4px;width:28px;height:28px;border-radius:50%;background:var(--gruen);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+</style>
+    </head>
+    <body>
+    <header>
+      <div class="wrap">
+        <div class="kurs">Chemie · Leistungskurs · Q2 · Thermodynamik · Stunde 01</div>
+        <h1>Entropie und chemisches Potenzial: Vertiefung und Hilfen</h1>
+        <p>Hilfen zu allen Aufgaben, nur bei Bedarf und stufenweise aufdecken. Zum Üben mit anderen Stoffen als auf dem Blatt: Läuft eine Reaktion freiwillig ab? Welches Potenzial sinkt beim Erwärmen stärker?</p>
+      </div>
+    </header>
+    <nav><div class="wrap"><a href="#td01">Hilfen Stunde 01</a><a class="v" href="#v1">V1 Freiwillig bei 25 °C?</a><a class="v" href="#v2">V2 Welches μ sinkt stärker?</a></div></nav>
+    <main class="wrap">
+    <h2 id="td01">Hilfen zu Thermodynamik 01</h2>
+<p class="hinweis">Erst selbst probieren. Jede Karte hat drei Stufen: <b>Denkanstoß</b>, <b>Fachbegriffe</b> (Wörter und Wendungen für Ihre Antwort) und <b>Lösungsgerüst</b> (Ihre Antwort mit Lücken). Decken Sie so wenig wie möglich auf. Die Karten H1, H2 … entsprechen den Papierkarten am Pult.</p>
+<div class="hilfen">
+  <div class="hk"><h4>Hilfe zu 1a</h4><div class="zu">Was im Eiskalorimeter geschieht</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Was passiert mit Eis, wenn man ihm bei 0 °C Entropie zuführt? Vergleichen Sie die molaren Volumina von Eis und Wasser in M1: Welches ist größer?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Schmelzen · Eis-Wasser-Gemisch · konstante Temperatur (0 °C) · molares Volumen · Volumenabnahme · Kapillare<br><b>Fachwendung:</b> „Der Wasserstand sinkt proportional zur geschmolzenen Eismenge.“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>„Die zugeführte Entropie …… Eis; die Temperatur bleibt bei …… °C, solange Eis vorhanden ist. Ein Mol Wasser nimmt …… cm<sup>3</sup> ein, ein Mol Eis …… cm<sup>3</sup>. Das Gesamtvolumen ……, der Wasserstand in der Kapillare ……, und zwar proportional zur aufgenommenen …… .“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H1</h4><div class="zu">Aufgabe 1b</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Beim Schmelzen bleibt T konstant; dann gilt Q = T · S, also S = Q / T. Welche Energie Q braucht 1 mol Eis, bei welcher Temperatur?<br>Um wie viel cm<sup>3</sup> ändert sich das Volumen, wenn 1 mol Eis schmilzt? Teilen Sie diese Volumenänderung durch die Entropie für 1 mol: Dann wissen Sie, wie viel cm<sup>3</sup> zu 1 J/K gehören.</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Schmelzenthalpie · Schmelzentropie (J/K je mol) · molares Volumen · Volumenänderung · Proportionalität · Kalorimetergleichung Q = m · c · ΔT · Energieerhaltung<br><b>Fachwendungen:</b> „Je J/K Entropie sinkt das Volumen um … cm<sup>3</sup>.“ · „Die aufgenommene Entropie beträgt …; die mit ihr übertragene Energie Q = T · S beträgt …“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>S(1 mol) = 6010 J / …… K = …… J/K.<br>ΔV(1 mol) = 18,02 cm<sup>3</sup> − …… cm<sup>3</sup> = …… cm<sup>3</sup>; je J/K: …… cm<sup>3</sup> / 22,0 = …… cm<sup>3</sup>.<br>Kupfer: S = 0,261 cm<sup>3</sup> / …… cm<sup>3</sup> je J/K = …… J/K; Q = 273,15 K · …… J/K = …… J.<br>Kalorimetergleichung: Q = 50,0 g · 0,385 J/(g · K) · …… K = …… J. „Beide Werte …… überein; die Energie bleibt ……“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H2</h4><div class="zu">Aufgabe 1c</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Wie viel Entropie hat das Kupfer abgegeben, wie viel hat das Kalorimeter aufgenommen? Woher kann das „Mehr“ stammen, wenn unterwegs nichts hinzugekommen ist?<br>Läuft der Wärmefluss von 50 °C nach 0 °C von selbst ab? Kann er von selbst rückwärts laufen?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Entropieerzeugung · freiwilliger (irreversibler) Vorgang · Wärmeleitung · Temperaturgefälle · 2. Hauptsatz · 1. Hauptsatz · Energieerhaltung<br><b>Fachwendungen:</b> „Entropie kann erzeugt, aber nicht vernichtet werden.“ · „Die Energie bleibt erhalten, die Entropie nimmt zu.“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>„Das Kalorimeter hat …… J/K aufgenommen, das Kupfer nur …… J/K abgegeben. Die Differenz von …… J/K ist beim Wärmefluss von …… °C nach …… °C entstanden. Dieser Vorgang läuft …… ab und ist nicht …… . Nach dem …… Hauptsatz wird bei jedem freiwilligen Vorgang Entropie ……; die Energie dagegen bleibt …… (beide Male …… J).“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe zu 2a</h4><div class="zu">Antrieb bei Raumtemperatur</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Schreiben Sie zuerst die Reaktionsgleichung mit (s) und (g). Setzen Sie dann in A = Σ μ(Edukte) − Σ μ(Produkte) die μ°-Werte aus Tab. 1 ein. Klammern um negative Zahlen setzen!</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Reaktionsgleichung · Zustandsangabe · Antrieb A° · chemisches Standardpotenzial · freiwillig · Rückreaktion<br><b>Fachwendung:</b> „Der Antrieb ist negativ; freiwillig liefe die Rückreaktion.“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>CaCO<sub>3</sub> (……) → CaO (……) + CO<sub>2</sub> (……)<br>A° = μ°(CaCO<sub>3</sub>) − [μ°(……) + μ°(……)] = −1128,8 − (…… + ……) = …… kJ/mol<br>„Weil A° …… null ist, zerfällt Kalkstein bei Raumtemperatur …… .“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H3</h4><div class="zu">Aufgabe 2b</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Δ<sub>r</sub>H° und Δ<sub>r</sub>S° berechnen Sie wie A, aber immer „Produkte minus Edukte“. Achten Sie auf die Einheiten: S in J/(mol · K), H in kJ/mol. Rechnen Sie S vor dem Einsetzen in kJ/(mol · K) um.<br>Vergleich: Welches Vorzeichen hat T · Δ<sub>r</sub>S, welches Δ<sub>r</sub>H? Welcher Betrag ist größer?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Standardreaktionsenthalpie · Standardreaktionsentropie · Gibbs-Helmholtz-Gleichung Δ<sub>r</sub>G = Δ<sub>r</sub>H − T · Δ<sub>r</sub>S · endotherm · endergonisch · Enthalpieeinfluss · Entropieeinfluss<br><b>Fachwendungen:</b> „Die Entropiezunahme begünstigt …, der Enthalpieeinfluss wirkt dagegen.“ · „Bei Raumtemperatur überwiegt …“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>Δ<sub>r</sub>H° = (−635,1) + (……) − (……) = …… kJ/mol<br>Δ<sub>r</sub>S° = 39,8 + …… − …… = …… J/(mol · K) = …… kJ/(mol · K)<br>Δ<sub>r</sub>G° = …… kJ/mol − 298 K · …… kJ/(mol · K) = …… kJ/mol<br>„Δ<sub>r</sub>G° ist gleich …… . Die Reaktion ist ……, weil ein Gas entsteht, nimmt die Entropie …… . Bei 298 K ist T · Δ<sub>r</sub>S° = …… kJ/mol aber kleiner als Δ<sub>r</sub>H°: Der ……einfluss überwiegt.“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H4</h4><div class="zu">Aufgabe 3a</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Rechnen Sie zuerst ΔT = 1200 K − 298 K aus. Für jeden Stoff gilt: μ(1200 K) = μ° − S°<sub>m</sub> · ΔT. S°<sub>m</sub> steht in J/(mol · K); teilen Sie durch 1000, damit das Ergebnis in kJ/mol herauskommt.<br>Danach wie in Aufgabe 2a: A = μ(Edukt) − Summe μ(Produkte).</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Temperaturabhängigkeit des chemischen Potenzials · lineare Näherung · molare Standardentropie · Antrieb · exergonisch<br><b>Fachwendungen:</b> „Das Potenzial von CO<sub>2</sub> sinkt am stärksten, weil …“ · „Bei 1200 K ist der Antrieb positiv, der Zerfall läuft freiwillig ab.“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>ΔT = …… K.<br>CaCO<sub>3</sub>: −1128,8 − 0,0929 · …… = …… kJ/mol<br>CaO: −604,0 − …… · 902 = …… kJ/mol<br>CO<sub>2</sub>: −394,4 − …… · 902 = …… kJ/mol<br>A(1200 K) = …… − (…… + ……) = …… kJ/mol → „Der Antrieb ist ……; Kalk zerfällt bei 1200 K ……“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe zu 3b</h4><div class="zu">Grenztemperatur</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Bei der Grenztemperatur ist der Antrieb gerade null. Sie kennen A° (Aufgabe 2a) und wissen, um wie viel A pro Kelvin wächst (Δ<sub>r</sub>S°). Wie viele Kelvin muss man erwärmen, damit A von A° auf null steigt?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Grenztemperatur · Antrieb A(T) · Standardreaktionsentropie · Temperaturdifferenz ΔT<br><b>Fachwendung:</b> „Der Antrieb wächst je Kelvin um Δ<sub>r</sub>S°.“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>A(T) = A° + Δ<sub>r</sub>S° · ΔT = 0 → ΔT = −A° / Δ<sub>r</sub>S° = …… kJ/mol / …… kJ/(mol · K) = …… K<br>T = 298 K + …… K = …… K (…… °C)</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H5</h4><div class="zu">Aufgabe 3c</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Schreiben Sie A(T) als Summe aus: Ersetzen Sie jedes μ durch μ° − S · ΔT. Sortieren Sie dann: alle μ°-Glieder zusammen (das ist A°), alle S-Glieder zusammen. Was ergibt „S der Produkte minus S der Edukte“?<br>Für den zweiten Teil: Setzen Sie A° = −Δ<sub>r</sub>G° = −(Δ<sub>r</sub>H° − 298 K · Δ<sub>r</sub>S°) ein und vereinfachen Sie.</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Summenschreibweise · Ausklammern · Standardreaktionsentropie Δ<sub>r</sub>S° · Gibbs-Helmholtz-Gleichung · Grenztemperatur · Näherung (Δ<sub>r</sub>H und Δ<sub>r</sub>S temperaturunabhängig)<br><b>Fachwendungen:</b> „Fasst man die Entropieglieder zusammen, erhält man …“ · „Beide Wege beruhen auf derselben Annahme, nämlich …“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>A(T) = Σ μ<sub>E</sub>(T) − Σ μ<sub>P</sub>(T) = [Σ μ°<sub>E</sub> − Σ S<sub>E</sub> · ΔT] − [Σ μ°<sub>P</sub> − …… · ΔT]<br>= (Σ μ°<sub>E</sub> − Σ μ°<sub>P</sub>) + (Σ S<sub>P</sub> − ……) · ΔT = …… + Δ<sub>r</sub>S° · ΔT<br>Mit A° = −Δ<sub>r</sub>H° + 298 K · Δ<sub>r</sub>S°: A(T) = −Δ<sub>r</sub>H° + …… · Δ<sub>r</sub>S° = −Δ<sub>r</sub>G(T).<br>A = 0 ⇔ T = …… / …… . „Beide Wege nehmen an, dass Δ<sub>r</sub>H und Δ<sub>r</sub>S …… sind.“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe zu 3d</h4><div class="zu">Gase und hohe Temperatur</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Vergleichen Sie S°<sub>m</sub> von CO<sub>2</sub> (g) mit CaO (s) und CaCO<sub>3</sub> (s). Was bedeutet ein großes S°<sub>m</sub> für den Abfall von μ beim Erwärmen?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> molare Standardentropie · Gas · Feststoff · Standardreaktionsentropie (positiv) · Antrieb · Temperaturabhängigkeit<br><b>Fachwendung:</b> „Das Potenzial der Produkte sinkt stärker als das der Edukte.“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>„Gase enthalten …… Entropie als Feststoffe. Entsteht ein Gas, ist Δ<sub>r</sub>S° …… . Beim Erwärmen sinkt das Potenzial der …… stärker als das der ……; der Antrieb A = A° + Δ<sub>r</sub>S° · ΔT …… mit der Temperatur.“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe zu 4 ★</h4><div class="zu">Kann man auf die Enthalpie verzichten?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Sammeln Sie zwei Listen: Welche Fragen haben Sie heute ganz ohne Δ<sub>r</sub>H beantwortet? Wofür brauchten Sie die Energieerhaltung bzw. Wärmemengen (Aufgabe 1b)? Denken Sie an den Brennstoff für den Kalkofen.</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Richtung einer Reaktion · Energiebilanz · Wärmebedarf · Kalorimetrie · 1. Hauptsatz (Energieerhaltung) · Δ<sub>f</sub>G aus Δ<sub>f</sub>H und S<br><b>Fachwendungen:</b> „Die Aussage trifft zu, soweit …“ · „Sie greift zu kurz, weil …“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>„Für die Frage, …… eine Reaktion abläuft, genügen μ° und …… (Aufgabe 3). Nicht verzichten kann man auf Δ<sub>r</sub>H, wenn man …… berechnen will, z. B. den …… des Kalkofens. Die Kalorimetrie beruht auf dem …… . Außerdem werden Δ<sub>f</sub>G-Werte meist aus …… berechnet. Insgesamt: ……“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+</div>
+
+    <h2>Vertiefungen für Schnelle</h2>
+    
+<section class="v-karte" id="v1">
+  <div class="v-kopf"><div class="v-nr">V1</div><h3>Freiwillig bei 25 °C?</h3><span class="punkte" id="v1-punkte"></span></div>
+  <div class="v-inhalt">
+    <p>Berechnen Sie im Kopf oder auf einem Zettel den Antrieb A = Σ μ(Edukte) − Σ μ(Produkte) unter Standardbedingungen. Elemente haben μ° = 0. Kann die Reaktion freiwillig ablaufen?</p>
+    <p class="fall" id="v1-fall" style="font-size:17px;color:var(--text)"></p>
+    <div class="knoepfe"><button class="knopf" data-a="j">kann freiwillig ablaufen</button><button class="knopf" data-a="n">läuft nicht freiwillig ab</button></div>
+    <div class="rueck" id="v1-rueck"></div>
+    <div class="knoepfe"><button class="knopf haupt" id="v1-weiter">Nächste Reaktion →</button></div>
+  </div>
+</section>
+
+<section class="v-karte" id="v2">
+  <div class="v-kopf"><div class="v-nr">V2</div><h3>Welches Potenzial sinkt beim Erwärmen stärker?</h3><span class="punkte" id="v2-punkte"></span></div>
+  <div class="v-inhalt">
+    <p>Nutzen Sie μ(T) ≈ μ° − S°<sub>m</sub> · ΔT. Stimmt die Aussage?</p>
+    <p class="fall" id="v2-fall" style="font-size:17px;color:var(--text)"></p>
+    <div class="knoepfe"><button class="knopf" data-a="j">stimmt</button><button class="knopf" data-a="n">stimmt nicht</button></div>
+    <div class="rueck" id="v2-rueck"></div>
+    <div class="knoepfe"><button class="knopf haupt" id="v2-weiter">Nächste Aussage →</button></div>
+  </div>
+</section>
+
+    </main>
+    <footer><div class="wrap">Chemie · Leistungskurs · Q2 · Thermodynamik · Hilfen zu Stunde 01. Ohne Lösungen.</div></footer>
+    <script>
+    // Gestufte Hilfekarten
+    (function(){
+      document.querySelectorAll('.hk').forEach(function(k){
+        var st = k.querySelectorAll('.stufe'), btn = k.querySelector('button'), z = k.querySelector('.zaehler'), n = 0;
+        z.textContent = '0 / ' + st.length;
+        btn.addEventListener('click', function(){
+          if (n < st.length) { st[n].classList.add('offen'); n++; }
+          z.textContent = n + ' / ' + st.length;
+          if (n >= st.length) { btn.textContent = 'alle Stufen offen'; btn.disabled = true; } else btn.textContent = 'Stufe ' + (n + 1) + ' aufdecken';
+        });
+      });
+    })();
+    
+function quiz(id, F){
+  var $ = function(x){ return document.getElementById(x); };
+  var reihe = F.map(function(_, i){ return i; }).sort(function(){ return Math.random() - .5; });
+  var i = 0, gut = 0, versuche = 0, fertig = false;
+  function zeige(){ $(id + '-fall').textContent = F[reihe[i % F.length]][0]; $(id + '-rueck').className = 'rueck'; fertig = false; }
+  document.querySelectorAll('#' + id + ' [data-a]').forEach(function(b){
+    b.onclick = function(){
+      if (fertig) return; fertig = true; versuche++;
+      var f = F[reihe[i % F.length]], r = $(id + '-rueck');
+      if (b.dataset.a === f[1]) { gut++; r.className = 'rueck gut'; r.textContent = 'Richtig. ' + f[2]; }
+      else { r.className = 'rueck nein'; r.textContent = 'Noch nicht. ' + f[2]; }
+      $(id + '-punkte').textContent = gut + ' von ' + versuche + ' richtig';
+    };
+  });
+  $(id + '-weiter').onclick = function(){ i++; zeige(); };
+  zeige();
+}
+
+quiz('v1', [
+  ['2 Ag₂O (s) → 4 Ag (s) + O₂ (g); μ°(Ag₂O) = −11,2 kJ/mol', 'n', 'A = 2 · (−11,2) − 0 = −22,4 kJ/mol. Silberoxid zerfällt erst beim Erhitzen (ab etwa 470 K), weil O₂ viel Entropie hat.'],
+  ['C (Diamant) → C (Graphit); μ°(Diamant) = +2,9 kJ/mol', 'j', 'A = +2,9 kJ/mol. Die Umwandlung ist aber stark gehemmt (Aktivierungsenergie): Diamant ist metastabil.'],
+  ['NH₄NO₃ (s) → NH₄⁺ (aq) + NO₃⁻ (aq); μ°: −183,9 → −79,3 und −111,3 kJ/mol', 'j', 'A = −183,9 − (−190,6) = +6,7 kJ/mol. Der Lösevorgang ist endotherm (Kältepack) und läuft trotzdem freiwillig ab.'],
+  ['Mg (s) + ½ O₂ (g) → MgO (s); μ°(MgO) = −569,4 kJ/mol', 'j', 'A = 0 − (−569,4) = +569,4 kJ/mol. Magnesium verbrennt nach dem Zünden heftig.'],
+  ['N₂ (g) + O₂ (g) → 2 NO (g); μ°(NO) = +86,6 kJ/mol', 'n', 'A = 0 − 2 · 86,6 = −173,2 kJ/mol. NO entsteht nur bei sehr hohen Temperaturen, z. B. im Motor oder im Blitz.'],
+  ['2 H₂O₂ (l) → 2 H₂O (l) + O₂ (g); μ°(H₂O₂, l) = −120,4; μ°(H₂O, l) = −237,1 kJ/mol', 'j', 'A = −240,8 − (−474,2) = +233,4 kJ/mol. Wasserstoffperoxid zerfällt langsam; Katalysatoren (Braunstein, Katalase) beschleunigen den Zerfall.'],
+  ['H₂O (l) → H₂O (g) bei 1 bar; μ°(l) = −237,1; μ°(g) = −228,6 kJ/mol', 'n', 'A = −8,5 kJ/mol: Bei 25 °C siedet Wasser unter 1 bar nicht. (Verdunsten in trockene Luft ist möglich, weil der Wasserdampf dort stark verdünnt ist.)'],
+]);
+quiz('v2', [
+  ['Beim Erwärmen sinkt μ von Wasserdampf (S°m = 188,8 J/(mol·K)) stärker als μ von flüssigem Wasser (69,9 J/(mol·K)).', 'j', 'Die Steigung von μ(T) ist −S°m; der Dampf enthält mehr Entropie.'],
+  ['μ von Graphit bleibt beim Erwärmen konstant, weil μ°(Graphit) = 0 ist.', 'n', 'μ° = 0 ist nur eine Festlegung bei 298 K. Graphit hat S°m = 5,7 J/(mol·K); sein μ sinkt beim Erwärmen um 5,7 J/mol je Kelvin.'],
+  ['Bei N₂ + 3 H₂ → 2 NH₃ (Δr S° = −198,7 J/(mol·K)) wächst der Antrieb mit steigender Temperatur.', 'n', 'Δr S° ist negativ: Der Antrieb sinkt mit steigender Temperatur (vier Gasteilchen werden zu zwei).'],
+  ['Iod sublimiert bei höherer Temperatur stärker, weil I₂ (g) (S°m = 260,7) beim Erwärmen schneller an Potenzial verliert als I₂ (s) (116,1).', 'j', 'Das Potenzial des Gases sinkt schneller; der Antrieb für die Sublimation wächst.'],
+  ['Ein Stoff mit großer Entropie hat immer ein niedriges chemisches Potenzial.', 'n', 'Die Entropie bestimmt nur, wie schnell μ beim Erwärmen sinkt, nicht wie hoch μ° liegt (CO₂: S groß, μ° = −394,4; NO₂: S groß, μ° = +51,3).'],
+  ['Beim Zerfall von Calciumcarbonat entsteht ein Gas; deshalb wird der Antrieb mit steigender Temperatur größer.', 'j', 'Δr S° ist stark positiv; A = A° + Δr S° · ΔT wächst.'],
+]);
+
+    </script>
+    </body>
+    </html>
+    
