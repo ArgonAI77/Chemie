@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ein eigenes Parfum – Vertiefung und Hilfen</title>
+<!-- Chemie Klasse 10 · Ein eigenes Parfum · Block 01 (AB 01, AB 02). Erzeugt von quellen/web/bauen.py. Ohne Lösungen (Repo öffentlich). URL und Anker stehen in den QR-Codes: nicht umbenennen. -->
+<style>
+:root{
+  --gruen:#2e7d4f; --gruen-d:#1f5e3a; --gruen-hell:#e6f3eb; --blau:#2a7ab8; --tblau:#156e9d; --blau-hell:#e6f0f8;
+  --orange:#d9822b; --orange-hell:#fdf1e4; --violett:#6c2a8c; --violett-hell:#f1e8f6;
+  --grau:#6f7a85; --linie:#d5dde5; --bg:#f6f8fa; --karte:#fff; --text:#222; --betroffen:#0f4c6e;
+  --sans:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.5}
+a{color:var(--tblau)}
+button,select{font:inherit;cursor:pointer}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(135deg,#1f5e3a 0%,#2e7d4f 55%,#3f9a63 100%);color:#fff;padding:28px 0 22px}
+header .kurs{font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+header h1{margin:4px 0 6px;font-size:clamp(24px,4.5vw,34px);font-weight:600;line-height:1.2}
+header p{margin:0;opacity:.92;max-width:680px}
+nav{position:sticky;top:0;z-index:10;background:rgba(246,248,250,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--linie)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav a{flex:none;text-decoration:none;color:var(--gruen-d);border:1px solid var(--linie);background:#fff;border-radius:16px;padding:3px 12px;font-size:14px;font-weight:600}
+nav a.v{color:var(--orange)}
+h2{font-size:21px;color:var(--gruen-d);margin:32px 0 4px;scroll-margin-top:56px}
+h3.teil{font-size:16px;color:var(--grau);text-transform:uppercase;letter-spacing:.05em;margin:22px 0 8px}
+.hinweis{color:var(--grau);font-size:14px;margin:0 0 14px}
+.hilfen{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.hk{background:var(--karte);border:1.5px dashed #b9c4cf;border-radius:10px;padding:14px 16px}
+.hk h4{margin:0 0 2px;font-size:16px;color:var(--gruen)}
+.hk .zu{font-size:13px;color:var(--grau);margin-bottom:8px}
+.stufe{display:none;margin:8px 0 0;padding:8px 10px;background:var(--gruen-hell);border-radius:6px;font-size:15px}
+.stufe.offen{display:block;animation:auf .25s ease}
+@keyframes auf{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.hk button{margin-top:10px;border:1px solid var(--gruen);background:#fff;color:var(--gruen);border-radius:6px;padding:4px 12px;font-size:14px}
+.hk button:hover{background:var(--gruen-hell)}
+.hk button[disabled]{opacity:.4;cursor:default}
+.hk .zaehler{font-size:12px;color:var(--grau);margin-left:8px}
+.v-karte{background:var(--karte);border:1px solid var(--linie);border-radius:12px;margin:14px 0;overflow:hidden;scroll-margin-top:56px}
+.v-kopf{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--linie);background:#fbfcfd}
+.v-nr{flex:none;width:42px;height:42px;border-radius:50%;background:var(--orange);color:#fff;font-weight:700;display:grid;place-items:center}
+.v-kopf h3{margin:0;font-size:18px}
+.v-inhalt{padding:14px 16px 16px}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media (max-width:720px){.zwei{grid-template-columns:1fr}}
+svg{max-width:100%;height:auto;display:block}
+.knopf{border:1px solid var(--linie);background:#fff;border-radius:6px;padding:4px 12px;font-size:14px}
+.knopf.haupt{border-color:var(--gruen);color:var(--gruen);font-weight:600}
+.knopf.an{background:var(--gruen);border-color:var(--gruen);color:#fff}
+.knoepfe{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.rueck{font-size:14px;border-radius:6px;padding:8px 10px;margin-top:8px;display:none}
+.rueck.gut{display:block;background:#e3f4ea;border-left:3px solid var(--gruen)}
+.rueck.nein{display:block;background:#fbe6e3;border-left:3px solid #d0574a}
+.fall{font-size:13px;color:var(--grau)}
+.punkte{font-size:14px;color:var(--grau);margin-left:auto}
+.pedi{background:#fff;border:1px solid var(--linie);border-radius:8px;padding:8px}
+.wahl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-size:15px;margin:6px 0 10px}
+.wahl select{border:1px solid var(--linie);border-radius:6px;padding:3px 8px;background:#fff}
+table.ps{border-collapse:collapse;margin:8px 0}
+table.ps td,table.ps th{border:1px solid var(--linie);width:76px;height:52px;text-align:center;font-size:18px}
+table.ps th{background:var(--blau-hell);color:var(--betroffen)}
+table.ps td.betr{background:var(--orange-hell);color:var(--orange);font-weight:700}
+table.ps .ecke{background:#f4f6f8;font-size:12px;color:var(--grau);font-weight:400}
+.ausgabe{font-variant-numeric:tabular-nums;font-size:15px;background:#f2f5f8;border-radius:6px;padding:8px 12px;margin-top:6px}
+.leiste{display:grid;grid-template-columns:120px 1fr 56px;gap:6px 10px;align-items:center;font-size:14px;margin-top:4px}
+.leiste .spur{background:#eef2f6;border-radius:4px;height:16px;overflow:hidden}
+.leiste .fuell{height:100%;background:var(--orange);width:0;transition:width .5s ease}
+canvas{max-width:100%;height:auto;border-radius:50%;display:block;margin:0 auto}
+.sim{filter:url(#deutan)}
+.klein{font-size:13px;color:var(--grau)}
+footer{margin:36px 0 0;border-top:1px solid var(--linie);padding:16px 0 28px;font-size:12.5px;color:var(--grau)}
+sup{font-size:.7em}
+.schritte{counter-reset:s;list-style:none;padding:0;margin:8px 0}
+.schritte li{counter-increment:s;position:relative;padding:6px 0 6px 40px}
+.schritte li::before{content:counter(s);position:absolute;left:0;top:4px;width:28px;height:28px;border-radius:50%;background:var(--gruen);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="kurs">Chemie · Klasse 10 · AB 01 und AB 02</div>
+    <h1>Ein Lösemittel für das Parfum: Vertiefung und Hilfen</h1>
+    <p>Hilfen zu allen Aufgaben, nur bei Bedarf und stufenweise aufdecken. Dazu zwei Übungen mit sofortiger Rückmeldung.</p>
+  </div>
+</header>
+<nav><div class="wrap"><a href="#ab01s">AB 01 Standard</a><a href="#ab01p">AB 01 Plus</a><a href="#ab01v">AB 01 Vertiefung</a><a href="#ab02">AB 02 Experiment</a><a class="v" href="#uebung1">Übung 1: polar?</a><a class="v" href="#uebung2">Übung 2: gute Hypothese?</a></div></nav>
+<main class="wrap">
+<h2 id="ab01s">Hilfen zu AB 01 Standard</h2>
+<p class="hinweis">Erst selbst probieren. Jede Karte hat drei Stufen: <b>Denkanstoß</b>, <b>Fachbegriffe</b> (Wörter und Wendungen für deine Antwort) und <b>Lösungsgerüst</b> (deine Antwort mit Lücken). Decke so wenig wie möglich auf. Die Karten H1, H2 … entsprechen den Papierkarten am Pult.</p>
+<div class="hilfen">
+  <div class="hk"><h4>Hilfe H1</h4><div class="zu">Aufgabe 1a</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>ΔEN ist der Unterschied der beiden EN-Werte: größerer Wert minus kleinerer Wert. Die Werte stehen in der Einführung.<br>Vergleiche das Ergebnis mit der Grenze 0,4.</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Elektronegativität (EN) · Elektronegativitätsdifferenz (ΔEN) · polare Bindung · unpolare Bindung · Teilladung (δ+, δ−)<br><b>Fachwendung:</b> „Die Bindung ist polar, weil ΔEN größer als 0,4 ist.“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>C–C: 2,6 − 2,6 = …… → ……<br>C–H: 2,6 − 2,2 = …… → ……<br>C–O: 3,4 − …… = …… → ……<br>O–H: …… − 2,2 = …… → ……</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H2</h4><div class="zu">Aufgabe 1b</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Suche in jeder Formel zuerst alle O-Atome. Welche Bindungen gehen von ihnen aus?<br>Alle anderen Bindungen verbinden nur C- und H-Atome.</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Einfachbindung · Doppelbindung · C–H-, C–C-, C=C-Bindung (unpolar) · O–H-, C–O-, C=O-Bindung (polar)<br><b>Fachwendung:</b> „Eine Doppelbindung beurteilt man wie eine Einfachbindung zwischen denselben Atomen.“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>Markiere in Farbe 1 (polar) jede Bindung, an der ein ……-Atom beteiligt ist.<br>Markiere in Farbe 2 (unpolar) alle Bindungen zwischen …… und …… und zwischen …… und …… .<br>Tipp: Limonen und Öl haben gar keine ……-Atome.</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H3</h4><div class="zu">Aufgabe 1c</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Schau dir deine Markierungen an: Hat das Molekül nur Farbe 1, nur Farbe 2 oder beide Farben?<br>Bei beiden Farben: Gibt es einen Bereich mit polaren Bindungen und einen Bereich nur aus C und H?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> polares Molekül · unpolares Molekül · polarer Teil · unpolarer Teil · Hydroxygruppe (–OH)<br><b>Fachwendung:</b> „Das Molekül besitzt einen polaren Teil (…) und einen unpolaren Teil (…).“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>Nur polare Bindungen → …… . Nur unpolare Bindungen → …… . Beide Arten in getrennten Bereichen → polarer und unpolarer Teil.<br>Wasser hat nur …… Bindungen. Limonen und Öl haben nur …… Bindungen. Ethanol und Vanillin haben …… .</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H4</h4><div class="zu">Aufgabe 1d</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Erinnere dich an Wasser und Heptan: Warum mischen sie sich nicht?<br>Lies das Beispiel in der Einführung.</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> polares Lösemittel · unpolares Lösemittel · „Gleiches löst sich in Gleichem“<br><b>Fachwendung:</b> „Ein Stoff löst sich gut in einem Lösemittel mit ähnlicher Polarität.“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>„Gleiches“ bedeutet hier: gleiche Polarität. Also lösen sich polare Stoffe in …… Lösemitteln und unpolare Stoffe in …… Lösemitteln.</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H5</h4><div class="zu">Aufgabe 1e</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Nimm deine Tabelle aus 1c: Wie polar sind Duftstoff und Lösemittel jeweils? Wende dann die Regel aus 1d an.<br>Hier ist die Antwort nicht immer eindeutig. Wichtig ist, dass du begründest.</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Limonen-Moleküle · Vanillin-Moleküle · polar · unpolar · polarer und unpolarer Teil · Gleiches löst sich in Gleichem<br><b>Fachwendungen:</b> „… löst sich (nicht) in …, weil … .“ · „Beide Moleküle sind … .“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br><b>Vorgemacht:</b> „Limonen löst sich nicht in Wasser, weil Limonen-Moleküle unpolar und Wasser-Moleküle polar sind.“<br><b>Für die übrigen Felder:</b> „…… löst sich (nicht) in ……, weil ……-Moleküle …… sind und ……-Moleküle …… .“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H6</h4><div class="zu">Aufgabe 2</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Welches Lösemittel löst nach deinen Hypothesen <b>beide</b> Duftstoffe? Was haben seine Moleküle, was die anderen nicht haben?<br>Denke an die drei Kriterien: Aussage, Teilchenebene, Wenn-dann.</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Gesamthypothese · polarer und unpolarer Teil · wechselwirken · klare Lösung · Bodensatz · zwei Schichten<br><b>Fachwendungen:</b> „… eignet sich, um …, weil … .“ · „Wenn …, dann … .“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>„…… eignet sich, um ein Orange-Vanille-Parfum herzustellen, weil ……-Moleküle einen …… und einen …… Teil haben. So können sie mit Limonen-Molekülen und mit Vanillin-Molekülen …… .<br>Wenn das stimmt, dann entsteht beim Lösen beider Duftstoffe eine …… Lösung ohne …… .“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H7</h4><div class="zu">Aufgabe 3</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Lies die Hypothese laut. Ist es ein Aussagesatz?<br>Kommen Moleküle, Bindungen oder Polarität vor? Steht da, was man im Experiment sehen müsste?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Kriterium · Aussage · Teilchenebene · Stoffebene · überprüfbar · Wenn-dann-Satz<br><b>Fachwendungen:</b> „Das Kriterium ist erfüllt, weil … .“ · „Ergänze noch … .“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>„Kriterium 1 ist ……, weil der Satz eine Aussage ist. Kriterium 2 ist ……, weil (nicht) mit …… begründet wird. Kriterium 3 ist ……, weil …… . Mein Tipp: Ergänze …… .“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+</div>
+<h2 id="ab01p">Hilfen zu AB 01 Plus</h2>
+<p class="hinweis">Erst selbst probieren. Jede Karte hat drei Stufen: <b>Denkanstoß</b>, <b>Fachbegriffe</b> (Wörter und Wendungen für deine Antwort) und <b>Lösungsgerüst</b> (deine Antwort mit Lücken). Decke so wenig wie möglich auf. Die Karten H1, H2 … entsprechen den Papierkarten am Pult.</p>
+<div class="hilfen">
+  <div class="hk"><h4>Hilfe H1</h4><div class="zu">Aufgabe 1 · Schritt 1: Bindungen</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Suche in M1 alle Bindungsarten. Berechne für jede die EN-Differenz (Werte in der Einführung).<br>Eine Bindung ist polar, wenn ΔEN größer als 0,4 ist.</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Elektronegativität · ΔEN · polare Bindung · unpolare Bindung · Doppelbindung<br><b>Merke:</b> C–H und C–C (auch C=C) sind unpolar; O–H und C–O (auch C=O) sind polar.</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>C–C: ΔEN = …… · C–H: ΔEN = …… · C–O: ΔEN = …… · O–H: ΔEN = ……<br>Markiere in M1 polare und unpolare Bindungen in zwei Farben.</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H2</h4><div class="zu">Aufgabe 1 · Schritt 2: Moleküle</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Ein Stoff, dessen Moleküle nur polare Bindungen enthalten, ist polar; nur unpolare Bindungen: unpolar.<br>Enthält ein Molekül beides in getrennten Bereichen, betrachtet man die Teile getrennt.</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> polares Molekül · unpolares Molekül · polarer Teil · unpolarer Teil · Hydroxygruppe<br><b>Fachwendung:</b> „…-Moleküle besitzen einen polaren Teil (…) und einen unpolaren Teil (…).“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>Ordne zu: polar: …… · unpolar: …… und …… · polarer und unpolarer Teil: …… und …… .</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H3</h4><div class="zu">Aufgabe 1 · Schritt 3: Hypothesen</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Wende die Regel „Gleiches löst sich in Gleichem“ auf jede der sechs Kombinationen an.<br>Nicht jede Antwort ist eindeutig. Wichtig ist, dass du mit der Polarität begründest.</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Gleiches löst sich in Gleichem · Teilchenebene · polar · unpolar<br><b>Fachwendungen:</b> „… löst sich (nicht) in …, weil … .“ · „Einerseits …, andererseits … .“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br><b>Vorgemacht:</b> „Limonen löst sich in Speiseöl, weil Limonen-Moleküle und Öl-Moleküle unpolar sind.“<br><b>Für die übrigen Felder:</b> „…… löst sich (nicht) in ……, weil ……-Moleküle …… sind und ……-Moleküle …… .“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H4</h4><div class="zu">Aufgabe 2</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Welches Lösemittel löst nach deinen Hypothesen beide Duftstoffe? Warum gerade dieses?<br>Was müsstest du im Experiment sehen, wenn du recht hast?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Gesamthypothese · polarer und unpolarer Teil · wechselwirken · klare Lösung · Bodensatz · zwei Schichten<br><b>Fachwendungen:</b> „… eignet sich, um …, weil … .“ · „Wenn …, dann … .“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>„…… eignet sich, um ein Orange-Vanille-Parfum herzustellen, weil …… . Wenn das stimmt, dann …… .“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H5</h4><div class="zu">Aufgabe 3</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Lies die Hypothese laut. Ist es ein Aussagesatz? Wird mit Molekülen begründet? Steht da, was man im Experiment sehen müsste?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Kriterium · Aussage · Teilchenebene · Stoffebene · überprüfbar · Wenn-dann-Satz<br><b>Fachwendungen:</b> „Das Kriterium ist erfüllt, weil … .“ · „Ergänze noch … .“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>„Kriterium 1 ist ……, weil …… . Kriterium 2 ist ……, weil …… . Kriterium 3 ist ……, weil …… . Mein Tipp: …… .“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+</div>
+<h2 id="ab01v">Hilfen zu AB 01 Vertiefung</h2>
+<p class="hinweis">Erst selbst probieren. Jede Karte hat drei Stufen: <b>Denkanstoß</b>, <b>Fachbegriffe</b> (Wörter und Wendungen für deine Antwort) und <b>Lösungsgerüst</b> (deine Antwort mit Lücken). Decke so wenig wie möglich auf. Die Karten H1, H2 … entsprechen den Papierkarten am Pult.</p>
+<div class="hilfen">
+  <div class="hk"><h4>Hilfe H1</h4><div class="zu">Aufgabe 1a</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Schau dir in jeder Formel an: Gibt es nur unpolare Bindungen? Gibt es polare Bindungen? Gibt es ein H-Atom, das an ein O-Atom gebunden ist?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Van-der-Waals-Kräfte · Dipol-Dipol-Kräfte · Wasserstoffbrücken · positiv polarisiertes H-Atom · freies Elektronenpaar<br><b>Fachwendung:</b> „Zwischen …-Molekülen wirken …, weil … .“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>Nur unpolare Bindungen → nur …… .<br>O–H-Gruppe vorhanden → zusätzlich …… .<br>Limonen und Öl: …… · Wasser: …… · Ethanol und Vanillin: …… und …… .</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H2</h4><div class="zu">Aufgabe 1b</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Zwischen zwei verschiedenen Molekülen wirken nur die Kräfte, die <b>beide</b> ausbilden können. Kann ein Limonen-Molekül eine Wasserstoffbrücke bilden?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Van-der-Waals-Kräfte · Wasserstoffbrücken<br><b>Fachwendung:</b> „Eines der Moleküle hat nur unpolare Bindungen, deshalb wirken nur … .“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>Limonen mit jedem Lösemittel: nur …… .<br>Vanillin mit Wasser oder Ethanol: …… und …… .<br>Vanillin mit Öl: nur …… .</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H3</h4><div class="zu">Aufgabe 1c</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Argumentiere wieder mit der Regel „Gleiches löst sich in Gleichem“, aber jetzt mit Kräften statt mit Polarität.</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> gleiche Art von Kräften · Reinstoff · Lösemittel · gelöster Stoff<br><b>Fachwendung:</b> „… löst sich in …, weil zwischen den Molekülen dieselben Kräfte wirken wie in den Reinstoffen.“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>„Limonen löst sich in Öl, weil zwischen Limonen- und Öl-Molekülen …… wirken. Das sind dieselben Kräfte wie …… .“ Formuliere eine zweite Begründung genauso.</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H4</h4><div class="zu">Aufgabe 2a</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Gehe die drei Schritte nacheinander durch. Frage dich jedes Mal: Welche Kräfte müssen überwunden werden oder entstehen? Sind sie schwach oder stark?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Energie wird benötigt · Energie wird frei · überwinden · Van-der-Waals-Kräfte (schwach) · Wasserstoffbrücken (stark)<br><b>Fachwendung:</b> „Um … zu trennen, müssen … überwunden werden; dafür wird viel/wenig Energie benötigt.“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br><b>Limonen in Wasser:</b> 1. Limonen-Moleküle trennen: …… überwinden, …… Energie. 2. Wasser-Moleküle trennen: …… überwinden, …… Energie. 3. Limonen und Wasser bilden nur ……, …… Energie wird frei.<br><b>Limonen in Öl:</b> genauso, aber in allen drei Schritten nur …… .</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H5</h4><div class="zu">Aufgabe 2b</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Vergleiche bei beiden Vorgängen: Wird ungefähr so viel Energie frei, wie benötigt wird, oder viel weniger?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Energiebilanz · benötigte Energie · frei werdende Energie<br><b>Fachwendung:</b> „Es wird viel mehr Energie benötigt als frei wird, deshalb … .“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>„In Wasser wird viel …… Energie benötigt als frei wird, weil die starken …… zwischen den Wasser-Molekülen gelöst werden müssen. Deshalb löst sich Limonen …… . In Öl wird etwa …… Energie frei, wie benötigt wird. Deshalb …… .“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+</div>
+<h2 id="ab02">Hilfen zu AB 02 Experiment</h2>
+<p class="hinweis">Erst selbst probieren. Jede Karte hat drei Stufen: <b>Denkanstoß</b>, <b>Fachbegriffe</b> (Wörter und Wendungen für deine Antwort) und <b>Lösungsgerüst</b> (deine Antwort mit Lücken). Decke so wenig wie möglich auf. Die Karten H1, H2 … entsprechen den Papierkarten am Pult.</p>
+<div class="hilfen">
+  <div class="hk"><h4>Hilfe H1</h4><div class="zu">Aufgabe 1a</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Lies beide Pläne Schritt für Schritt nebeneinander. Was ist gleich, was ist anders?<br>Achte auf: Wie viele Gläser? Was kommt in jedes Glas? Sind Mengen und Zeiten genannt?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Versuchsplan · Reagenzglas · Menge · Schütteldauer · Wartezeit · gleichzeitig · getrennt<br><b>Fachwendungen:</b> „Im Unterschied zu Plan A …“ · „Beide Pläne …“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>„In Plan A kommen beide Duftstoffe in …… Glas. In Plan B bekommt jeder Duftstoff …… . Plan B nennt außerdem …… . Dafür braucht Plan B …… Reagenzgläser.“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H2</h4><div class="zu">Aufgabe 1b</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Stell dir vor, in Plan A liegt am Ende ein Bodensatz im Wasser. Weißt du dann, ob er von Limonen oder von Vanillin stammt?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> eindeutig zuordnen · eine Größe verändern · Bedingungen gleich halten · aussagekräftig<br><b>Fachwendungen:</b> „Plan … ist geeigneter, weil … .“ · „Ein Nachteil ist zwar …, aber … .“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>„Plan …… ist besser geeignet. Bei Plan A kann man eine Beobachtung nicht eindeutig …… zuordnen. Bei Plan B wird nur …… verändert, alle anderen Bedingungen bleiben …… . Ein Nachteil von Plan B ist …… .“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H3</h4><div class="zu">Aufgabe 2</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Halte jedes Glas vor einen hellen Hintergrund: Siehst du eine Flüssigkeit oder zwei Schichten? Ist sie klar oder trüb? Liegen Kristalle am Boden?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Wörter zum Beobachten:</b> klar · trüb · eine Schicht · zwei Schichten · Tröpfchen oben/unten · Kristalle · Bodensatz · Kristalle verschwinden<br><b>Achtung:</b> „Löst sich“ ist schon eine Deutung.</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>„Im Glas mit …… und …… sehe ich ……. Die Kristalle …… .“ Beschreibe so jedes Glas, auch Glas 7.</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H4</h4><div class="zu">Aufgabe 3a</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Übersetze zuerst jede Beobachtung: eine klare Flüssigkeit → hat sich gelöst; zwei Schichten oder Bodensatz → hat sich nicht oder nur teilweise gelöst.<br>Vergleiche dann Feld für Feld mit deiner Tabelle aus AB 01.</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Hypothese · gestützt · widerlegt · Vorhersage · Beobachtung · Deutung<br><b>Fachwendung:</b> „Die Hypothese … ist gestützt / widerlegt, weil … .“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>„Meine Hypothese „…… löst sich in ……“ ist ……, denn ich habe …… beobachtet.“ Schreibe so für jede Kombination einen Satz.</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H5</h4><div class="zu">Aufgabe 3b</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Schau dir die Formel von Vanillin in M1 von AB 01 an. Welche Teile sind polar, welcher Teil ist unpolar? Welcher Teil ist größer?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> polare Gruppen · unpolarer Ring · großer unpolarer Teil · Gleiches löst sich in Gleichem · nur teilweise<br><b>Fachwendung:</b> „Der unpolare Teil passt nicht zum polaren Wasser.“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>„Vanillin-Moleküle haben zwar …… Gruppen, aber auch einen großen …… Ring aus C-Atomen. Dieser Teil passt nicht zum …… Wasser. Deshalb löst sich nur …… Vanillin in Wasser. In Ethanol löst es sich gut, weil Ethanol-Moleküle …… .“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H6</h4><div class="zu">Aufgabe 3c</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Welches Lösemittel hat in Glas 7 beide Duftstoffe gelöst? Was ist an seinen Molekülen besonders?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Lösemittel · polarer und unpolarer Teil · polare Stoffe · unpolare Stoffe<br><b>Fachwendung:</b> „Lösemittel, deren Moleküle …, lösen … .“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>„…… eignet sich, um ein Orange-Vanille-Parfum herzustellen, denn in Glas 7 entstand eine …… Lösung.<br>Ergänzung der Regel: Ein Lösemittel, dessen Moleküle einen …… und einen …… Teil besitzen, kann …… und …… Stoffe lösen.“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe zu 4 ★</h4><div class="zu">Was kann die Regel?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Überlege zwei Seiten: Was konnten wir mit der Regel schon vor dem Experiment richtig vorhersagen? Bei welchem Stoff war die Vorhersage unsicher oder falsch?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Vorhersage · Konzept · Regel · Grenze · eindeutig · Menge (wie viel sich löst)<br><b>Fachwendungen:</b> „Mit der Regel konnten wir … vorhersagen.“ · „Die Regel stößt an eine Grenze, wenn … .“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>„Die Regel hat uns geholfen, weil wir …… vorhersagen konnten, ohne es auszuprobieren. Sie stößt an Grenzen, wenn Moleküle einen …… und einen …… Teil haben, wie …… . Außerdem sagt sie nichts darüber, …… .“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+</div>
+
+<h2>Übungen</h2>
+<section class="v-karte" id="uebung1">
+  <div class="v-kopf"><div class="v-nr">1</div><h3>Polar, unpolar oder beides?</h3><span class="punkte" id="u1-punkte"></span></div>
+  <div class="v-inhalt">
+    <p>Neue Stoffe, die nicht auf den Arbeitsblättern stehen. Wie ist das Molekül gebaut? EN: C 2,6 · H 2,2 · O 3,4.</p>
+    <p id="u1-frage" style="font-size:19px;font-weight:600;margin:10px 0"></p>
+    <div class="knoepfe" id="u1-wahl"></div>
+    <div class="rueck" id="u1-rueck" aria-live="polite"></div>
+    <div class="knoepfe"><button type="button" class="knopf haupt" id="u1-weiter">Nächste Frage →</button></div>
+  </div>
+</section><section class="v-karte" id="uebung2">
+  <div class="v-kopf"><div class="v-nr">2</div><h3>Ist das eine gute Hypothese?</h3><span class="punkte" id="u2-punkte"></span></div>
+  <div class="v-inhalt">
+    <p>Prüfe jede Aussage mit den drei Kriterien: Aussage? Auf der Teilchenebene begründet? Mit einem Experiment überprüfbar?</p>
+    <p id="u2-frage" style="font-size:19px;font-weight:600;margin:10px 0"></p>
+    <div class="knoepfe" id="u2-wahl"></div>
+    <div class="rueck" id="u2-rueck" aria-live="polite"></div>
+    <div class="knoepfe"><button type="button" class="knopf haupt" id="u2-weiter">Nächste Frage →</button></div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">Chemie · Klasse 10 · Ein eigenes Parfum · Noto La Diega · Hilfen ohne Lösungen</div></footer>
+<script>
+document.querySelectorAll('.hk').forEach(function(k){
+  var st = k.querySelectorAll('.stufe'), btn = k.querySelector('button'), z = k.querySelector('.zaehler'), n = 0;
+  z.textContent = '0 / ' + st.length;
+  btn.addEventListener('click', function(){
+    if (n < st.length) { st[n].classList.add('offen'); n++; }
+    z.textContent = n + ' / ' + st.length;
+    if (n >= st.length) { btn.textContent = 'alle Stufen offen'; btn.disabled = true; } else btn.textContent = 'Stufe ' + (n + 1) + ' aufdecken';
+  });
+});
+
+function uebung(nr, optionen, fragen){
+  var $ = function(x){ return document.getElementById('u' + nr + '-' + x); };
+  var i = 0, gut = 0, versuche = 0, fertig = false;
+  optionen.forEach(function(o, k){
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'knopf'; b.textContent = o;
+    b.onclick = function(){
+      if (fertig) return;
+      versuche++;
+      var r = $('rueck'), f = fragen[i];
+      if (k === f[1]) { gut++; fertig = true; r.className = 'rueck gut'; r.textContent = 'Richtig. ' + f[2]; }
+      else { r.className = 'rueck nein'; r.textContent = 'Noch nicht. ' + f[3]; }
+      $('punkte').textContent = gut + ' richtig bei ' + versuche + ' Versuchen';
+    };
+    $('wahl').appendChild(b);
+  });
+  function zeige(){ $('frage').innerHTML = (i + 1) + '/' + fragen.length + ': ' + fragen[i][0]; $('rueck').className = 'rueck'; fertig = false; }
+  $('weiter').onclick = function(){ i = (i + 1) % fragen.length; zeige(); };
+  zeige();
+}
+uebung(1, ['polar', 'unpolar', 'polarer und unpolarer Teil'], [
+  ['Hexan, CH<sub>3</sub>–CH<sub>2</sub>–CH<sub>2</sub>–CH<sub>2</sub>–CH<sub>2</sub>–CH<sub>3</sub>', 1, 'Nur C–H- und C–C-Bindungen: unpolar.', 'Gibt es überhaupt ein O-Atom im Molekül?'],
+  ['Wasserstoffperoxid, H–O–O–H', 0, 'Beide H-Atome sitzen in polaren O–H-Bindungen, und es gibt keinen Bereich aus C- und H-Atomen: polar.', 'Gibt es einen Bereich nur aus C- und H-Atomen?'],
+  ['Butan-1-ol, CH<sub>3</sub>–CH<sub>2</sub>–CH<sub>2</sub>–CH<sub>2</sub>–OH', 2, 'Die Hydroxygruppe ist polar, die Kette aus C- und H-Atomen unpolar.', 'Schau dir beide Enden des Moleküls getrennt an.'],
+  ['Methan, CH<sub>4</sub>', 1, 'Nur C–H-Bindungen (ΔEN = 0,4): unpolar.', 'Berechne ΔEN für C–H.'],
+  ['Octansäure, CH<sub>3</sub>–(CH<sub>2</sub>)<sub>6</sub>–COOH', 2, 'Die Carboxygruppe ist polar, die lange Kette unpolar.', 'Gibt es O-Atome? Und gibt es einen Bereich nur aus C und H?'],
+  ['Methanol, CH<sub>3</sub>–OH', 2, 'Kleiner unpolarer Teil (CH<sub>3</sub>) und polare Hydroxygruppe. Weil der unpolare Teil sehr klein ist, verhält sich Methanol fast wie ein polarer Stoff.', 'Gibt es neben der OH-Gruppe noch C–H-Bindungen?']
+]);
+uebung(2, ['gute Hypothese', 'Kriterium nicht erfüllt'], [
+  ['„Löst sich Zucker in Wasser?“', 1, 'Das ist eine Frage, keine Aussage.', 'Ist das ein Aussagesatz?'],
+  ['„Iod löst sich in Heptan, weil Iod-Moleküle und Heptan-Moleküle unpolar sind. Wenn das stimmt, entsteht beim Schütteln eine klare violette Lösung ohne Bodensatz.“', 0, 'Aussage, Begründung mit Molekülen und überprüfbare Folgerung.', 'Prüfe alle drei Kriterien noch einmal.'],
+  ['„Olivenöl löst sich nicht in Wasser, weil Öl fettig ist.“', 1, 'Die Begründung liegt auf der Stoffebene („fettig“), nicht auf der Teilchenebene.', 'Ist mit Molekülen oder Bindungen begründet?'],
+  ['„Kochsalz löst sich in Wasser, weil es sich eben löst.“', 1, 'Das ist keine Begründung, sondern eine Wiederholung der Behauptung.', 'Steht da ein Grund auf der Teilchenebene?'],
+  ['„Ethanol mischt sich mit Wasser, weil Ethanol-Moleküle eine polare Hydroxygruppe haben, die mit Wasser-Molekülen Wasserstoffbrücken bilden kann. Wenn das stimmt, entsteht beim Mischen nur eine Schicht.“', 0, 'Alle drei Kriterien sind erfüllt.', 'Prüfe alle drei Kriterien noch einmal.']
+]);
+
+</script>
+</body>
+</html>
