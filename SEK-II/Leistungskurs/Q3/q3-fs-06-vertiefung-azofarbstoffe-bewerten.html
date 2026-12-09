@@ -1,0 +1,199 @@
+<!doctype html>
+    <html lang="de">
+    <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Azofarbstoffe bewerten – Vertiefung und Hilfen</title>
+    <!-- Chemie · Leistungskurs · Q3 · Farbstoffe · Stunde 06. Erzeugt von quellen/web/bauen.py. Ohne Lösungen (Repo öffentlich). URL steht in den QR-Codes: nicht umbenennen. -->
+    <style>
+:root{
+  --gruen:#2e7d4f; --gruen-d:#1f5e3a; --gruen-hell:#e6f3eb; --blau:#2a7ab8; --tblau:#156e9d; --blau-hell:#e6f0f8;
+  --orange:#d9822b; --orange-hell:#fdf1e4; --violett:#6c2a8c; --violett-hell:#f1e8f6;
+  --grau:#6f7a85; --linie:#d5dde5; --bg:#f6f8fa; --karte:#fff; --text:#222; --betroffen:#0f4c6e;
+  --sans:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.5}
+a{color:var(--tblau)}
+button,select{font:inherit;cursor:pointer}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(135deg,#1f5e3a 0%,#2e7d4f 55%,#3f9a63 100%);color:#fff;padding:28px 0 22px}
+header .kurs{font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+header h1{margin:4px 0 6px;font-size:clamp(24px,4.5vw,34px);font-weight:600;line-height:1.2}
+header p{margin:0;opacity:.92;max-width:680px}
+nav{position:sticky;top:0;z-index:10;background:rgba(246,248,250,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--linie)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav a{flex:none;text-decoration:none;color:var(--gruen-d);border:1px solid var(--linie);background:#fff;border-radius:16px;padding:3px 12px;font-size:14px;font-weight:600}
+nav a.v{color:var(--orange)}
+h2{font-size:21px;color:var(--gruen-d);margin:32px 0 4px;scroll-margin-top:56px}
+h3.teil{font-size:16px;color:var(--grau);text-transform:uppercase;letter-spacing:.05em;margin:22px 0 8px}
+.hinweis{color:var(--grau);font-size:14px;margin:0 0 14px}
+.hilfen{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.hk{background:var(--karte);border:1.5px dashed #b9c4cf;border-radius:10px;padding:14px 16px}
+.hk h4{margin:0 0 2px;font-size:16px;color:var(--gruen)}
+.hk .zu{font-size:13px;color:var(--grau);margin-bottom:8px}
+.stufe{display:none;margin:8px 0 0;padding:8px 10px;background:var(--gruen-hell);border-radius:6px;font-size:15px}
+.stufe.offen{display:block;animation:auf .25s ease}
+@keyframes auf{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.hk button{margin-top:10px;border:1px solid var(--gruen);background:#fff;color:var(--gruen);border-radius:6px;padding:4px 12px;font-size:14px}
+.hk button:hover{background:var(--gruen-hell)}
+.hk button[disabled]{opacity:.4;cursor:default}
+.hk .zaehler{font-size:12px;color:var(--grau);margin-left:8px}
+.v-karte{background:var(--karte);border:1px solid var(--linie);border-radius:12px;margin:14px 0;overflow:hidden;scroll-margin-top:56px}
+.v-kopf{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--linie);background:#fbfcfd}
+.v-nr{flex:none;width:42px;height:42px;border-radius:50%;background:var(--orange);color:#fff;font-weight:700;display:grid;place-items:center}
+.v-kopf h3{margin:0;font-size:18px}
+.v-inhalt{padding:14px 16px 16px}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media (max-width:720px){.zwei{grid-template-columns:1fr}}
+svg{max-width:100%;height:auto;display:block}
+.knopf{border:1px solid var(--linie);background:#fff;border-radius:6px;padding:4px 12px;font-size:14px}
+.knopf.haupt{border-color:var(--gruen);color:var(--gruen);font-weight:600}
+.knopf.an{background:var(--gruen);border-color:var(--gruen);color:#fff}
+.knoepfe{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.rueck{font-size:14px;border-radius:6px;padding:8px 10px;margin-top:8px;display:none}
+.rueck.gut{display:block;background:#e3f4ea;border-left:3px solid var(--gruen)}
+.rueck.nein{display:block;background:#fbe6e3;border-left:3px solid #d0574a}
+.fall{font-size:13px;color:var(--grau)}
+.punkte{font-size:14px;color:var(--grau);margin-left:auto}
+.pedi{background:#fff;border:1px solid var(--linie);border-radius:8px;padding:8px}
+.wahl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-size:15px;margin:6px 0 10px}
+.wahl select{border:1px solid var(--linie);border-radius:6px;padding:3px 8px;background:#fff}
+table.ps{border-collapse:collapse;margin:8px 0}
+table.ps td,table.ps th{border:1px solid var(--linie);width:76px;height:52px;text-align:center;font-size:18px}
+table.ps th{background:var(--blau-hell);color:var(--betroffen)}
+table.ps td.betr{background:var(--orange-hell);color:var(--orange);font-weight:700}
+table.ps .ecke{background:#f4f6f8;font-size:12px;color:var(--grau);font-weight:400}
+.ausgabe{font-variant-numeric:tabular-nums;font-size:15px;background:#f2f5f8;border-radius:6px;padding:8px 12px;margin-top:6px}
+.leiste{display:grid;grid-template-columns:120px 1fr 56px;gap:6px 10px;align-items:center;font-size:14px;margin-top:4px}
+.leiste .spur{background:#eef2f6;border-radius:4px;height:16px;overflow:hidden}
+.leiste .fuell{height:100%;background:var(--orange);width:0;transition:width .5s ease}
+canvas{max-width:100%;height:auto;border-radius:50%;display:block;margin:0 auto}
+.sim{filter:url(#deutan)}
+.klein{font-size:13px;color:var(--grau)}
+footer{margin:36px 0 0;border-top:1px solid var(--linie);padding:16px 0 28px;font-size:12.5px;color:var(--grau)}
+sup{font-size:.7em}
+.schritte{counter-reset:s;list-style:none;padding:0;margin:8px 0}
+.schritte li{counter-increment:s;position:relative;padding:6px 0 6px 40px}
+.schritte li::before{content:counter(s);position:absolute;left:0;top:4px;width:28px;height:28px;border-radius:50%;background:var(--gruen);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+</style>
+    </head>
+    <body>
+    <header>
+      <div class="wrap">
+        <div class="kurs">Chemie · Leistungskurs · Q3 · Farbstoffe · Stunde 06</div>
+        <h1>Azofarbstoffe bewerten: Vertiefung und Hilfen</h1>
+        <p>Hilfen zu den Aufgaben, nur bei Bedarf und stufenweise aufdecken. Dazu eine digitale Entscheidungsmatrix, die die Summen berechnet, und ein Rechner zur duldbaren täglichen Aufnahme (ADI).</p>
+      </div>
+    </header>
+    <nav><div class="wrap"><a href="#fs06">Hilfen Stunde 06</a><a class="v" href="#v1">V1 Digitale Entscheidungsmatrix</a><a class="v" href="#v2">V2 ADI-Rechner</a></div></nav>
+    <main class="wrap">
+    <h2 id="fs06">Hilfen zu Farbstoffe 06</h2>
+<p class="hinweis">Erst selbst probieren. Jede Karte hat drei Stufen: <b>Denkanstoß</b>, <b>Fachbegriffe</b> (Wörter und Wendungen für Ihre Antwort) und <b>Lösungsgerüst</b> (Ihre Antwort mit Lücken). Decken Sie so wenig wie möglich auf. Die Karten H1, H2 … entsprechen den Papierkarten am Pult.</p>
+<div class="hilfen">
+  <div class="hk"><h4>Hilfe H1</h4><div class="zu">Aufgabe 1a</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Trennen Sie die N=N-Bindung in Gedanken auf. Jedes der beiden N-Atome wird zu einer –NH<sub>2</sub>-Gruppe am jeweiligen Ring. Alle anderen Gruppen (–N(CH<sub>3</sub>)<sub>2</sub>, –SO<sub>3</sub><sup>−</sup>, –COOH) bleiben, wo sie sind.</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> reduktive Spaltung · Azogruppe · Azoreduktase · aromatisches Amin · N,N-Dimethyl-p-phenylendiamin · Sulfanilsäure (4-Aminobenzolsulfonsäure) · Anthranilsäure (2-Aminobenzoesäure)</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>Methylorange + 4 [H] → (CH<sub>3</sub>)<sub>2</sub>N–C<sub>6</sub>H<sub>4</sub>–NH<sub>2</sub> + H<sub>2</sub>N–C<sub>6</sub>H<sub>4</sub>–…… (……säure)<br>Methylrot + 4 [H] → (CH<sub>3</sub>)<sub>2</sub>N–C<sub>6</sub>H<sub>4</sub>–NH<sub>2</sub> + H<sub>2</sub>N–C<sub>6</sub>H<sub>4</sub>–…… (ortho-Stellung, ……säure)</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe zu 1b</h4><div class="zu">Spaltprodukte vergleichen</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Welches Spaltprodukt haben alle drei Farbstoffe gemeinsam? Worin unterscheiden sich die jeweils zweiten Amine? Welche Gruppe macht einen Stoff gut wasserlöslich?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> N,N-Dimethyl-p-phenylendiamin · Anilin · Sulfanilsäure · Anthranilsäure · lipophil · hydrophil · Sulfonat-Gruppe · Resorption · Ausscheidung</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>Alle drei liefern …… . Buttergelb ist selbst ……, wird gut aufgenommen und liefert zusätzlich …… . Methylorange trägt eine ……-Gruppe: Es ist gut ……, wird kaum …… und Sulfanilsäure wird schnell …… .</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H2</h4><div class="zu">Aufgabe 2a</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Gehen Sie Zeile für Zeile vor. Fragen Sie: Wie gut erfüllt jede Option dieses Kriterium? +2 = sehr gut, 0 = neutral, −2 = sehr schlecht. Multiplizieren Sie jede Bewertung mit dem Gewicht der Zeile und addieren Sie spaltenweise.</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Option · Kriterium · Gewichtung · ADI (duldbare tägliche Aufnahme) · Vorsorgeprinzip · Datenlage · Wahlfreiheit · Farbstabilität<br><b>Beispiel (nicht aus der Matrix):</b> Kriterium „Kosten“ mit Gewicht 2, Option bewertet mit −1 → Beitrag −2.</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>Gesundheitsschutz: Ein Verbot schützt ……, die heutige Regelung begrenzt die Aufnahme durch …… und informiert durch …… .<br>Wissenschaft: Die Studie zeigt einen …… Effekt, der sich …… zuordnen lässt; ein Verbot ginge also …… die Datenlage hinaus.<br>Verbraucher: Der Warnhinweis ermöglicht …… .<br>Technologie: Alternativen sind ……, …… und …… .</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe zu 2b</h4><div class="zu">Bewertung begründen</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Nehmen Sie die zwei Zeilen Ihrer Matrix mit dem größten Gewicht. Welcher Fakt aus M2 oder Aufgabe 1 steckt hinter jeder Ihrer Bewertungen?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachwendungen:</b> „Option A erhält bei … die Bewertung …, weil laut M2 …“ · „Das Kriterium … gewichte ich mit 3, weil …“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>Kriterium ……, Gewicht ……: Option A bewerte ich mit ……, weil …… . Option B mit ……, weil …… . Option C mit ……, weil …… .</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H3</h4><div class="zu">Aufgabe 3a</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Ein Urteil hat drei Teile: Ihre Position, Ihre wichtigsten Gründe (mit Fakten), ein Gegenargument mit Ihrer Antwort darauf. Zum Schluss: Was wissen wir nicht sicher, und was hängt von Ihrer persönlichen Gewichtung ab?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachwendungen:</b> „Ich halte … für (nicht) gerechtfertigt, weil …“ · „Entscheidend ist für mich das Kriterium …, denn …“ · „Dagegen spricht zwar …, jedoch …“ · „Mein Urteil ist begrenzt, weil …“ · „Unter der Bedingung, dass …, würde ich anders entscheiden.“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>„Ich halte ein vollständiges Verbot für …, weil …… . Am wichtigsten ist für mich das Kriterium ……: Laut M2 …… . Außerdem …… . Dagegen spricht zwar, dass …… ; jedoch …… . Mein Urteil ist begrenzt, weil die Datenlage …… und meine Gewichtung …… ist.“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe zu 3b ★</h4><div class="zu">Regelung wie bei Textilien?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Was genau ist bei Textilien verboten, und welches Risiko soll damit verhindert werden? Ist das dasselbe Risiko, um das es beim Warnhinweis für Lebensmittel geht?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> strukturbasierte Regelung · Spaltprodukte · krebserzeugende Amine · Exposition (Haut / Verzehr) · Verhaltenseffekte · Vorsorgeprinzip</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>Für eine solche Regelung spricht, dass …… . Dagegen spricht, dass der Warnhinweis nicht …… betrifft, sondern …… ; außerdem ist die Aufnahme bei Lebensmitteln …… .</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+</div>
+
+    <h2>Vertiefungen für Schnelle</h2>
+    
+<section class="v-karte" id="v1">
+  <div class="v-kopf"><div class="v-nr">V1</div><h3>Digitale Entscheidungsmatrix</h3><span class="punkte" id="v1-erg"></span></div>
+  <div class="v-inhalt">
+    <p>Gewicht 1 bis 3, Bewertung −2 bis +2. Die Summen werden sofort berechnet. Probieren Sie aus: Wie stark hängt das Ergebnis von der Gewichtung ab?</p>
+    <div style="overflow-x:auto"><table id="v1-tab" style="border-collapse:collapse;font-size:15px"></table></div>
+  </div>
+</section>
+
+<section class="v-karte" id="v2">
+  <div class="v-kopf"><div class="v-nr">V2</div><h3>ADI-Rechner</h3><span class="punkte" id="v2-wert"></span></div>
+  <div class="v-inhalt">
+    <p>Die duldbare tägliche Aufnahme (ADI) gibt an, wie viel eines Stoffs man lebenslang täglich aufnehmen kann, ohne dass ein gesundheitliches Risiko zu erwarten ist. Wie viel eines gefärbten Getränks entspricht dem ADI-Wert?</p>
+    <div class="wahl"><label>Farbstoff: <select id="v2-f"><option value="7.5">Tartrazin (ADI 7,5 mg/kg)</option><option value="4">Gelborange S (ADI 4 mg/kg)</option><option value="7">Allurarot (ADI 7 mg/kg)</option><option value="0.7">Cochenillerot A (ADI 0,7 mg/kg)</option></select></label></div>
+    <div class="wahl"><label>Körpermasse in kg: <input type="number" id="v2-m" value="30" min="10" max="120" style="width:70px"></label></div>
+    <div class="wahl"><label>Farbstoffgehalt des Getränks in mg/L: <input type="number" id="v2-c" value="50" min="1" max="500" style="width:70px"></label> <span class="klein">(Annahme; der tatsächliche Gehalt steht nicht auf dem Etikett)</span></div>
+    <div class="ausgabe" id="v2-aus"></div>
+  </div>
+</section>
+
+    </main>
+    <footer><div class="wrap">Chemie · Leistungskurs · Q3 · Farbstoffe · Hilfen zu Stunde 06. Ohne Lösungen.</div></footer>
+    <script>
+    // Gestufte Hilfekarten
+    (function(){
+      document.querySelectorAll('.hk').forEach(function(k){
+        var st = k.querySelectorAll('.stufe'), btn = k.querySelector('button'), z = k.querySelector('.zaehler'), n = 0;
+        z.textContent = '0 / ' + st.length;
+        btn.addEventListener('click', function(){
+          if (n < st.length) { st[n].classList.add('offen'); n++; }
+          z.textContent = n + ' / ' + st.length;
+          if (n >= st.length) { btn.textContent = 'alle Stufen offen'; btn.disabled = true; } else btn.textContent = 'Stufe ' + (n + 1) + ' aufdecken';
+        });
+      });
+    })();
+    
+(function(){
+  var $ = function(x){ return document.getElementById(x); };
+  var K = ['Gesundheitsschutz, besonders von Kindern', 'Stand der wissenschaftlichen Erkenntnisse', 'Information und Wahlfreiheit', 'Haltbarkeit, Farbstabilität, Kosten', 'eigenes Kriterium'];
+  var O = ['(A) Verbot', '(B) heutige Regelung', '(C) ohne Hinweis'];
+  var tab = $('v1-tab'), st = 'border:1px solid #c9d3dc;padding:5px 8px;';
+  var kopf = '<tr><th style="' + st + '">Kriterium</th><th style="' + st + '">Gewicht</th>' + O.map(function(o){ return '<th style="' + st + '">' + o + '</th>'; }).join('') + '</tr>';
+  var zeilen = K.map(function(k, i){
+    var name = i == 4 ? '<input id="v1-k4" placeholder="eigenes Kriterium" style="width:170px">' : k;
+    return '<tr><td style="' + st + '">' + name + '</td><td style="' + st + '"><input type="number" min="1" max="3" value="2" id="v1-g' + i + '" style="width:50px"></td>' +
+      O.map(function(o, j){ return '<td style="' + st + '"><input type="number" min="-2" max="2" value="0" id="v1-b' + i + j + '" style="width:50px"></td>'; }).join('') + '</tr>';
+  }).join('');
+  tab.innerHTML = kopf + zeilen + '<tr><td style="' + st + '"><b>Summe</b></td><td style="' + st + '"></td>' + O.map(function(o, j){ return '<td style="' + st + '"><b id="v1-s' + j + '">0</b></td>'; }).join('') + '</tr>';
+  function neu(){
+    var s = [0, 0, 0];
+    K.forEach(function(k, i){ var g = Math.max(1, Math.min(3, +$('v1-g' + i).value || 1));
+      O.forEach(function(o, j){ s[j] += g * Math.max(-2, Math.min(2, +$('v1-b' + i + j).value || 0)); }); });
+    s.forEach(function(v, j){ $('v1-s' + j).textContent = v; });
+    var m = Math.max.apply(null, s), beste = O.filter(function(o, j){ return s[j] == m; });
+    $('v1-erg').textContent = 'höchste Summe: ' + beste.join(', ');
+  }
+  tab.querySelectorAll('input').forEach(function(e){ e.oninput = neu; }); neu();
+})();
+(function(){
+  var $ = function(x){ return document.getElementById(x); };
+  function neu(){
+    var adi = +$('v2-f').value, m = +$('v2-m').value || 1, c = +$('v2-c').value || 1;
+    var mg = adi * m, l = mg / c;
+    $('v2-aus').innerHTML = 'ADI für diese Person: <b>' + mg.toFixed(0) + ' mg</b> Farbstoff pro Tag · das entspricht etwa <b>' + l.toFixed(1).replace('.', ',') + ' L</b> Getränk pro Tag.';
+    $('v2-wert').textContent = l.toFixed(1).replace('.', ',') + ' L';
+  }
+  ['v2-f', 'v2-m', 'v2-c'].forEach(function(i){ $(i).oninput = neu; $(i).onchange = neu; }); neu();
+})();
+
+    </script>
+    </body>
+    </html>
+    

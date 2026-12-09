@@ -1,0 +1,217 @@
+<!doctype html>
+    <html lang="de">
+    <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Elektrophile Substitution und Azokupplung – Vertiefung und Hilfen</title>
+    <!-- Chemie · Leistungskurs · Q3 · Farbstoffe · Stunde 05. Erzeugt von quellen/web/bauen.py. Ohne Lösungen (Repo öffentlich). URL steht in den QR-Codes: nicht umbenennen. -->
+    <style>
+:root{
+  --gruen:#2e7d4f; --gruen-d:#1f5e3a; --gruen-hell:#e6f3eb; --blau:#2a7ab8; --tblau:#156e9d; --blau-hell:#e6f0f8;
+  --orange:#d9822b; --orange-hell:#fdf1e4; --violett:#6c2a8c; --violett-hell:#f1e8f6;
+  --grau:#6f7a85; --linie:#d5dde5; --bg:#f6f8fa; --karte:#fff; --text:#222; --betroffen:#0f4c6e;
+  --sans:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.5}
+a{color:var(--tblau)}
+button,select{font:inherit;cursor:pointer}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(135deg,#1f5e3a 0%,#2e7d4f 55%,#3f9a63 100%);color:#fff;padding:28px 0 22px}
+header .kurs{font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+header h1{margin:4px 0 6px;font-size:clamp(24px,4.5vw,34px);font-weight:600;line-height:1.2}
+header p{margin:0;opacity:.92;max-width:680px}
+nav{position:sticky;top:0;z-index:10;background:rgba(246,248,250,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--linie)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav a{flex:none;text-decoration:none;color:var(--gruen-d);border:1px solid var(--linie);background:#fff;border-radius:16px;padding:3px 12px;font-size:14px;font-weight:600}
+nav a.v{color:var(--orange)}
+h2{font-size:21px;color:var(--gruen-d);margin:32px 0 4px;scroll-margin-top:56px}
+h3.teil{font-size:16px;color:var(--grau);text-transform:uppercase;letter-spacing:.05em;margin:22px 0 8px}
+.hinweis{color:var(--grau);font-size:14px;margin:0 0 14px}
+.hilfen{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.hk{background:var(--karte);border:1.5px dashed #b9c4cf;border-radius:10px;padding:14px 16px}
+.hk h4{margin:0 0 2px;font-size:16px;color:var(--gruen)}
+.hk .zu{font-size:13px;color:var(--grau);margin-bottom:8px}
+.stufe{display:none;margin:8px 0 0;padding:8px 10px;background:var(--gruen-hell);border-radius:6px;font-size:15px}
+.stufe.offen{display:block;animation:auf .25s ease}
+@keyframes auf{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.hk button{margin-top:10px;border:1px solid var(--gruen);background:#fff;color:var(--gruen);border-radius:6px;padding:4px 12px;font-size:14px}
+.hk button:hover{background:var(--gruen-hell)}
+.hk button[disabled]{opacity:.4;cursor:default}
+.hk .zaehler{font-size:12px;color:var(--grau);margin-left:8px}
+.v-karte{background:var(--karte);border:1px solid var(--linie);border-radius:12px;margin:14px 0;overflow:hidden;scroll-margin-top:56px}
+.v-kopf{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--linie);background:#fbfcfd}
+.v-nr{flex:none;width:42px;height:42px;border-radius:50%;background:var(--orange);color:#fff;font-weight:700;display:grid;place-items:center}
+.v-kopf h3{margin:0;font-size:18px}
+.v-inhalt{padding:14px 16px 16px}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media (max-width:720px){.zwei{grid-template-columns:1fr}}
+svg{max-width:100%;height:auto;display:block}
+.knopf{border:1px solid var(--linie);background:#fff;border-radius:6px;padding:4px 12px;font-size:14px}
+.knopf.haupt{border-color:var(--gruen);color:var(--gruen);font-weight:600}
+.knopf.an{background:var(--gruen);border-color:var(--gruen);color:#fff}
+.knoepfe{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.rueck{font-size:14px;border-radius:6px;padding:8px 10px;margin-top:8px;display:none}
+.rueck.gut{display:block;background:#e3f4ea;border-left:3px solid var(--gruen)}
+.rueck.nein{display:block;background:#fbe6e3;border-left:3px solid #d0574a}
+.fall{font-size:13px;color:var(--grau)}
+.punkte{font-size:14px;color:var(--grau);margin-left:auto}
+.pedi{background:#fff;border:1px solid var(--linie);border-radius:8px;padding:8px}
+.wahl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-size:15px;margin:6px 0 10px}
+.wahl select{border:1px solid var(--linie);border-radius:6px;padding:3px 8px;background:#fff}
+table.ps{border-collapse:collapse;margin:8px 0}
+table.ps td,table.ps th{border:1px solid var(--linie);width:76px;height:52px;text-align:center;font-size:18px}
+table.ps th{background:var(--blau-hell);color:var(--betroffen)}
+table.ps td.betr{background:var(--orange-hell);color:var(--orange);font-weight:700}
+table.ps .ecke{background:#f4f6f8;font-size:12px;color:var(--grau);font-weight:400}
+.ausgabe{font-variant-numeric:tabular-nums;font-size:15px;background:#f2f5f8;border-radius:6px;padding:8px 12px;margin-top:6px}
+.leiste{display:grid;grid-template-columns:120px 1fr 56px;gap:6px 10px;align-items:center;font-size:14px;margin-top:4px}
+.leiste .spur{background:#eef2f6;border-radius:4px;height:16px;overflow:hidden}
+.leiste .fuell{height:100%;background:var(--orange);width:0;transition:width .5s ease}
+canvas{max-width:100%;height:auto;border-radius:50%;display:block;margin:0 auto}
+.sim{filter:url(#deutan)}
+.klein{font-size:13px;color:var(--grau)}
+footer{margin:36px 0 0;border-top:1px solid var(--linie);padding:16px 0 28px;font-size:12.5px;color:var(--grau)}
+sup{font-size:.7em}
+.schritte{counter-reset:s;list-style:none;padding:0;margin:8px 0}
+.schritte li{counter-increment:s;position:relative;padding:6px 0 6px 40px}
+.schritte li::before{content:counter(s);position:absolute;left:0;top:4px;width:28px;height:28px;border-radius:50%;background:var(--gruen);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+</style>
+    </head>
+    <body>
+    <header>
+      <div class="wrap">
+        <div class="kurs">Chemie · Leistungskurs · Q3 · Farbstoffe · Stunde 05</div>
+        <h1>Elektrophile Substitution und Azokupplung: Vertiefung und Hilfen</h1>
+        <p>Hilfen zu den Aufgaben, nur bei Bedarf und stufenweise aufdecken. Zum Üben: die Schritte der elektrophilen Substitution ordnen und ein Training „Kuppelt das?“.</p>
+      </div>
+    </header>
+    <nav><div class="wrap"><a href="#fs05">Hilfen Stunde 05</a><a class="v" href="#v1">V1 Schritte ordnen</a><a class="v" href="#v2">V2 Kuppelt das?</a></div></nav>
+    <main class="wrap">
+    <h2 id="fs05">Hilfen zu Farbstoffe 05</h2>
+<p class="hinweis">Erst selbst probieren. Jede Karte hat drei Stufen: <b>Denkanstoß</b>, <b>Fachbegriffe</b> (Wörter und Wendungen für Ihre Antwort) und <b>Lösungsgerüst</b> (Ihre Antwort mit Lücken). Decken Sie so wenig wie möglich auf. Die Karten H1, H2 … entsprechen den Papierkarten am Pult.</p>
+<div class="hilfen">
+  <div class="hk"><h4>Hilfe H1</h4><div class="zu">Aufgabe 1a</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Das C-Atom mit H und Br hat vier Einfachbindungen und gehört nicht zum π-System. Verschieben Sie in Gedanken eine Doppelbindung neben der positiven Ladung zur Ladung hin: Wohin wandert die Ladung? Wiederholen Sie das.<br>Was hat der σ-Komplex nicht mehr, was Benzol hatte (Stunde 01)?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> σ-Komplex · Carbo-Kation · Grenzformel · ortho / para · delokalisiert · aromatisches System · Mesomerieenergie · Aktivierungsenergie · geschwindigkeitsbestimmender Schritt<br><b>Fachwendung:</b> „Die Ladung ist über fünf C-Atome delokalisiert, aber das aromatische System ist unterbrochen.“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br><b>Grenzformeln:</b> drei Sechsringe mit dem sp<sup>3</sup>-C-Atom oben; die positive Ladung steht einmal am rechten ……-C-Atom, einmal am ……-C-Atom unten, einmal am linken ……-C-Atom; jeweils zwei …… im Ring.<br>„Im σ-Komplex ist das …… System unterbrochen; die …… von etwa 150 kJ/mol geht verloren. Deshalb ist die Aktivierungsenergie …… und dieser Schritt der …… .“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H2</h4><div class="zu">Aufgabe 1b</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Vergleichen Sie in Abb. 3 die beiden Wege ab dem σ-Komplex: Welches Produkt liegt tiefer? Welcher Übergangszustand liegt tiefer? Welches Produkt hat wieder einen aromatischen Ring?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Substitution · Addition · Rearomatisierung · aromatische Stabilisierung · Übergangszustand · Aktivierungsenergie · energieärmer · thermodynamisch / kinetisch begünstigt</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>„Bei der Substitution entsteht durch Abgabe von …… wieder ein …… System. Das Produkt ist um die …… energieärmer als das Additionsprodukt, und auch der …… liegt niedriger. Bei der Addition bliebe das aromatische System …… . Deshalb ist die Substitution …… und …… begünstigt.“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe zu 1c ★</h4><div class="zu">Cyclohexen und Benzol</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Was geht beim Angriff eines Elektrophils am Cyclohexen verloren, was am Benzol? Wie stark muss das Elektrophil deshalb jeweils sein? Was macht FeBr<sub>3</sub> mit dem Brom-Molekül?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> lokalisierte π-Bindung · aromatisches System · Aktivierungsenergie · Lewis-Säure · Polarisierung · starkes Elektrophil · Katalysator</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>Beim Cyclohexen geht nur eine …… verloren; die Aktivierungsenergie ist …… . Beim Benzol muss das …… aufgegeben werden; dazu braucht man ein …… Elektrophil. FeBr<sub>3</sub> ist eine ……: Es …… das Brom-Molekül, sodass ein Br-Atom fast als …… wirkt. FeBr<sub>3</sub> wird ……, es ist ein Katalysator.</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H3</h4><div class="zu">Aufgabe 2a</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Zeichnen Sie zuerst N,N-Dimethylanilin. Das para-C-Atom bekommt die Bindung zum Diazonium-Ion und behält sein H-Atom. Die positive Ladung kann über den Ring wandern – bis zu welchem Atom außerhalb des Rings, wenn das N-Atom sein freies Elektronenpaar einbringt?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> aktivierter Aromat · Elektronendonator · +M-Effekt · freies Elektronenpaar · chinoid · Oktett · σ-Komplex stabilisiert · Aktivierungsenergie · schwaches Elektrophil<br><b>Fachwendung:</b> „Im σ-Komplex gibt es eine zusätzliche Grenzformel, in der jedes Atom ein Elektronenoktett hat.“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br><b>Gerüst:</b> (CH<sub>3</sub>)<sub>2</sub>N<sup>+</sup>= …… (chinoider Ring) …… C(H)(–N=N–C<sub>6</sub>H<sub>5</sub>)<br>„Der Donator …… schiebt Elektronen in den Ring; der Ring wird …… . Im σ-Komplex kann die positive Ladung bis zum …… wandern; diese Grenzformel ist besonders günstig, weil …… . Der σ-Komplex ist ……, die Aktivierungsenergie …… . Benzol hat keinen ……; für das …… Diazonium-Ion ist die Aktivierungsenergie zu hoch.“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H4</h4><div class="zu">Aufgabe 2b</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Gehen Sie vor wie bei Buttergelb in der Einführung, aber mit Sulfanilsäure statt Anilin. Welche Gruppe wird diazotiert, welche bleibt unverändert? An welchem C-Atom des N,N-Dimethylanilins kuppelt das Diazonium-Ion?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Diazotierung · Natriumnitrit · Salzsäure · 0 bis 5 °C · Diazonium-Ion · Kupplung · Kupplungskomponente · para-Stellung · Abgabe von H<sup>+</sup></div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>Diazotierung: H<sub>2</sub>N–C<sub>6</sub>H<sub>4</sub>–SO<sub>3</sub><sup>−</sup> + NO<sub>2</sub><sup>−</sup> + 2 H<sub>3</sub>O<sup>+</sup> → …… + 4 H<sub>2</sub>O<br>Kupplung: …… + C<sub>6</sub>H<sub>5</sub>–N(CH<sub>3</sub>)<sub>2</sub> → (CH<sub>3</sub>)<sub>2</sub>N–C<sub>6</sub>H<sub>4</sub>–N=N–…… + H<sup>+</sup></div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H5</h4><div class="zu">Aufgabe 2c</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Was passiert in stark saurer Lösung mit dem freien Elektronenpaar der Dimethylaminogruppe? Erinnern Sie sich an 4-Nitroanilin in Salzsäure (Stunde 04). Ist der Ring danach noch aktiviert?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Protonierung · freies Elektronenpaar · Donator · +M-Effekt · aktivierter Aromat · schwaches Elektrophil · Gleichgewicht freies Amin / Ammonium-Ion</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>„Bei pH 1 wird das freie Elektronenpaar der Dimethylaminogruppe ……; es entsteht …… . Diese Gruppe ist kein …… mehr; der Ring ist nicht mehr …… und reagiert nicht mit dem …… Diazonium-Ion. In schwach saurer Lösung liegt dagegen genug …… vor.“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe zu 2d ★</h4><div class="zu">Edukte von Methylrot</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Trennen Sie die Azogruppe in Gedanken: Welcher Ring trägt den Donator (Kupplungskomponente), welcher stammt aus dem diazotierten Amin? Wo saß beim Amin die –NH<sub>2</sub>-Gruppe?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Diazokomponente · Kupplungskomponente · Diazotierung · 2-Aminobenzoesäure (Anthranilsäure) · N,N-Dimethylanilin · para-Stellung</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>Die Diazokomponente ist ……, die vorher diazotiert wird; die Kupplungskomponente ist ……, die in ……-Stellung zum Donator angegriffen wird.</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+</div>
+
+    <h2>Vertiefungen für Schnelle</h2>
+    
+<section class="v-karte" id="v1">
+  <div class="v-kopf"><div class="v-nr">V1</div><h3>Schritte der elektrophilen Substitution ordnen</h3><span class="punkte" id="v1-punkte"></span></div>
+  <div class="v-inhalt">
+    <p>Klicken Sie die Schritte in der richtigen Reihenfolge an.</p>
+    <div class="knoepfe" id="v1-wahl"></div>
+    <ol id="v1-liste"></ol>
+    <div class="rueck" id="v1-rueck"></div>
+    <div class="knoepfe"><button class="knopf haupt" id="v1-neu">Neu mischen</button></div>
+  </div>
+</section>
+
+<section class="v-karte" id="v2">
+  <div class="v-kopf"><div class="v-nr">V2</div><h3>Kuppelt das?</h3><span class="punkte" id="v2-punkte"></span></div>
+  <div class="v-inhalt">
+    <p>Reagiert ein Benzoldiazonium-Ion mit diesem Aromaten unter Azokupplung?</p>
+    <p class="fall" id="v2-fall" style="font-size:17px;color:var(--text)"></p>
+    <div class="knoepfe"><button class="knopf" data-a="j">kuppelt</button><button class="knopf" data-a="n">kuppelt kaum</button></div>
+    <div class="rueck" id="v2-rueck"></div>
+    <div class="knoepfe"><button class="knopf haupt" id="v2-weiter">Nächstes Beispiel →</button></div>
+  </div>
+</section>
+
+    </main>
+    <footer><div class="wrap">Chemie · Leistungskurs · Q3 · Farbstoffe · Hilfen zu Stunde 05. Ohne Lösungen.</div></footer>
+    <script>
+    // Gestufte Hilfekarten
+    (function(){
+      document.querySelectorAll('.hk').forEach(function(k){
+        var st = k.querySelectorAll('.stufe'), btn = k.querySelector('button'), z = k.querySelector('.zaehler'), n = 0;
+        z.textContent = '0 / ' + st.length;
+        btn.addEventListener('click', function(){
+          if (n < st.length) { st[n].classList.add('offen'); n++; }
+          z.textContent = n + ' / ' + st.length;
+          if (n >= st.length) { btn.textContent = 'alle Stufen offen'; btn.disabled = true; } else btn.textContent = 'Stufe ' + (n + 1) + ' aufdecken';
+        });
+      });
+    })();
+    
+(function(){
+  var $ = function(x){ return document.getElementById(x); };
+  var S = ['Ein Katalysator (Lewis-Säure) polarisiert das Reagenz: Es entsteht ein starkes Elektrophil.',
+           'Zwei π-Elektronen des Rings bilden eine Bindung zum Elektrophil.',
+           'Es entsteht der σ-Komplex: Carbo-Kation, aromatisches System unterbrochen.',
+           'Das C-Atom mit dem neuen Substituenten gibt ein Proton ab.',
+           'Das aromatische System ist wiederhergestellt (Rearomatisierung).'];
+  var pos, fehler;
+  function neu(){
+    pos = 0; fehler = 0; $('v1-wahl').innerHTML = ''; $('v1-liste').innerHTML = ''; $('v1-rueck').className = 'rueck'; $('v1-punkte').textContent = '';
+    S.map(function(t, i){ return [Math.random(), i]; }).sort().forEach(function(x){
+      var i = x[1], b = document.createElement('button'); b.className = 'knopf'; b.textContent = S[i]; b.style.textAlign = 'left';
+      b.onclick = function(){
+        if (i == pos) { var li = document.createElement('li'); li.textContent = S[i]; $('v1-liste').appendChild(li); b.remove(); pos++;
+          if (pos == S.length) { $('v1-rueck').className = 'rueck gut'; $('v1-rueck').textContent = 'Geschafft' + (fehler ? ' (' + fehler + ' Fehlversuche).' : ' ohne Fehler!'); } }
+        else { fehler++; $('v1-rueck').className = 'rueck nein'; $('v1-rueck').textContent = 'Noch nicht: Welcher Schritt muss vorher passieren?'; }
+      };
+      $('v1-wahl').appendChild(b);
+    });
+  }
+  $('v1-neu').onclick = neu; neu();
+})();
+(function(){
+  var $ = function(x){ return document.getElementById(x); };
+  var F = [
+    ['Phenol in schwach alkalischer Lösung (Phenolat-Ion)', 'j', '–O⁻ ist ein sehr starker Donator; der Ring ist stark aktiviert.'],
+    ['Benzol', 'n', 'Kein Donator: Für das schwache Elektrophil ist die Aktivierungsenergie zu hoch.'],
+    ['N,N-Dimethylanilin in schwach saurer Lösung', 'j', '–N(CH₃)₂ ist ein starker Donator (+M).'],
+    ['N,N-Dimethylanilin in stark saurer Lösung (pH 1)', 'n', 'Die Aminogruppe ist protoniert und kein Donator mehr.'],
+    ['Nitrobenzol', 'n', '–NO₂ ist ein Akzeptor; der Ring ist sogar desaktiviert.'],
+    ['2-Naphthol in Natronlauge', 'j', 'Das Naphtholat-Ion ist stark aktiviert; so entstehen viele rote Azofarbstoffe.'],
+    ['Benzoesäure', 'n', '–COOH ist ein Akzeptor (−M).'],
+    ['Anilin in schwach saurer Lösung', 'j', '–NH₂ ist ein Donator; neben der Kupplung am Ring kann allerdings auch die Aminogruppe selbst reagieren.']
+  ];
+  var akt = 0, gut = 0, n = 0, fertig = false;
+  document.querySelectorAll('#v2 .knopf[data-a]').forEach(function(b){ b.onclick = function(){ if (fertig) return; fertig = true; n++;
+    var f = F[akt], r = $('v2-rueck');
+    if (b.dataset.a == f[1]) { gut++; r.className = 'rueck gut'; r.textContent = 'Richtig. ' + f[2]; } else { r.className = 'rueck nein'; r.textContent = 'Nicht ganz. ' + f[2]; }
+    $('v2-punkte').textContent = gut + ' von ' + n + ' richtig'; }; });
+  function zeige(){ akt = Math.floor(Math.random() * F.length); $('v2-fall').textContent = F[akt][0]; $('v2-rueck').className = 'rueck'; fertig = false; }
+  $('v2-weiter').onclick = zeige; zeige();
+})();
+
+    </script>
+    </body>
+    </html>
+    
