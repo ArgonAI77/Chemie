@@ -1,0 +1,249 @@
+<!doctype html>
+    <html lang="de">
+    <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Elektrochemische Doppelschicht – Vertiefung und Hilfen</title>
+    <!-- Chemie · Leistungskurs · Q4 · Elektrochemie · Stunde 01. Erzeugt von quellen/web/bauen.py. Ohne Lösungen (Repo öffentlich). URL steht in den QR-Codes: nicht umbenennen. -->
+    <style>
+:root{
+  --gruen:#2e7d4f; --gruen-d:#1f5e3a; --gruen-hell:#e6f3eb; --blau:#2a7ab8; --tblau:#156e9d; --blau-hell:#e6f0f8;
+  --orange:#d9822b; --orange-hell:#fdf1e4; --violett:#6c2a8c; --violett-hell:#f1e8f6;
+  --grau:#6f7a85; --linie:#d5dde5; --bg:#f6f8fa; --karte:#fff; --text:#222; --betroffen:#0f4c6e;
+  --sans:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.5}
+a{color:var(--tblau)}
+button,select{font:inherit;cursor:pointer}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(135deg,#1f5e3a 0%,#2e7d4f 55%,#3f9a63 100%);color:#fff;padding:28px 0 22px}
+header .kurs{font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+header h1{margin:4px 0 6px;font-size:clamp(24px,4.5vw,34px);font-weight:600;line-height:1.2}
+header p{margin:0;opacity:.92;max-width:680px}
+nav{position:sticky;top:0;z-index:10;background:rgba(246,248,250,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--linie)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav a{flex:none;text-decoration:none;color:var(--gruen-d);border:1px solid var(--linie);background:#fff;border-radius:16px;padding:3px 12px;font-size:14px;font-weight:600}
+nav a.v{color:var(--orange)}
+h2{font-size:21px;color:var(--gruen-d);margin:32px 0 4px;scroll-margin-top:56px}
+h3.teil{font-size:16px;color:var(--grau);text-transform:uppercase;letter-spacing:.05em;margin:22px 0 8px}
+.hinweis{color:var(--grau);font-size:14px;margin:0 0 14px}
+.hilfen{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.hk{background:var(--karte);border:1.5px dashed #b9c4cf;border-radius:10px;padding:14px 16px}
+.hk h4{margin:0 0 2px;font-size:16px;color:var(--gruen)}
+.hk .zu{font-size:13px;color:var(--grau);margin-bottom:8px}
+.stufe{display:none;margin:8px 0 0;padding:8px 10px;background:var(--gruen-hell);border-radius:6px;font-size:15px}
+.stufe.offen{display:block;animation:auf .25s ease}
+@keyframes auf{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.hk button{margin-top:10px;border:1px solid var(--gruen);background:#fff;color:var(--gruen);border-radius:6px;padding:4px 12px;font-size:14px}
+.hk button:hover{background:var(--gruen-hell)}
+.hk button[disabled]{opacity:.4;cursor:default}
+.hk .zaehler{font-size:12px;color:var(--grau);margin-left:8px}
+.v-karte{background:var(--karte);border:1px solid var(--linie);border-radius:12px;margin:14px 0;overflow:hidden;scroll-margin-top:56px}
+.v-kopf{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--linie);background:#fbfcfd}
+.v-nr{flex:none;width:42px;height:42px;border-radius:50%;background:var(--orange);color:#fff;font-weight:700;display:grid;place-items:center}
+.v-kopf h3{margin:0;font-size:18px}
+.v-inhalt{padding:14px 16px 16px}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media (max-width:720px){.zwei{grid-template-columns:1fr}}
+svg{max-width:100%;height:auto;display:block}
+.knopf{border:1px solid var(--linie);background:#fff;border-radius:6px;padding:4px 12px;font-size:14px}
+.knopf.haupt{border-color:var(--gruen);color:var(--gruen);font-weight:600}
+.knopf.an{background:var(--gruen);border-color:var(--gruen);color:#fff}
+.knoepfe{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.rueck{font-size:14px;border-radius:6px;padding:8px 10px;margin-top:8px;display:none}
+.rueck.gut{display:block;background:#e3f4ea;border-left:3px solid var(--gruen)}
+.rueck.nein{display:block;background:#fbe6e3;border-left:3px solid #d0574a}
+.fall{font-size:13px;color:var(--grau)}
+.punkte{font-size:14px;color:var(--grau);margin-left:auto}
+.pedi{background:#fff;border:1px solid var(--linie);border-radius:8px;padding:8px}
+.wahl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-size:15px;margin:6px 0 10px}
+.wahl select{border:1px solid var(--linie);border-radius:6px;padding:3px 8px;background:#fff}
+table.ps{border-collapse:collapse;margin:8px 0}
+table.ps td,table.ps th{border:1px solid var(--linie);width:76px;height:52px;text-align:center;font-size:18px}
+table.ps th{background:var(--blau-hell);color:var(--betroffen)}
+table.ps td.betr{background:var(--orange-hell);color:var(--orange);font-weight:700}
+table.ps .ecke{background:#f4f6f8;font-size:12px;color:var(--grau);font-weight:400}
+.ausgabe{font-variant-numeric:tabular-nums;font-size:15px;background:#f2f5f8;border-radius:6px;padding:8px 12px;margin-top:6px}
+.leiste{display:grid;grid-template-columns:120px 1fr 56px;gap:6px 10px;align-items:center;font-size:14px;margin-top:4px}
+.leiste .spur{background:#eef2f6;border-radius:4px;height:16px;overflow:hidden}
+.leiste .fuell{height:100%;background:var(--orange);width:0;transition:width .5s ease}
+canvas{max-width:100%;height:auto;border-radius:50%;display:block;margin:0 auto}
+.sim{filter:url(#deutan)}
+.klein{font-size:13px;color:var(--grau)}
+footer{margin:36px 0 0;border-top:1px solid var(--linie);padding:16px 0 28px;font-size:12.5px;color:var(--grau)}
+sup{font-size:.7em}
+.schritte{counter-reset:s;list-style:none;padding:0;margin:8px 0}
+.schritte li{counter-increment:s;position:relative;padding:6px 0 6px 40px}
+.schritte li::before{content:counter(s);position:absolute;left:0;top:4px;width:28px;height:28px;border-radius:50%;background:var(--gruen);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+</style>
+    </head>
+    <body>
+    <header>
+      <div class="wrap">
+        <div class="kurs">Chemie · Leistungskurs · Q4 · Elektrochemie · Stunde 01</div>
+        <h1>Elektrochemische Doppelschicht: Vertiefung und Hilfen</h1>
+        <p>Hilfen zu den Aufgaben, nur bei Bedarf und stufenweise aufdecken. Zum Üben: in einer Modellsimulation beobachten, wie sich an einer Elektrode das Gleichgewicht einstellt und was ein angeschlossener Draht verändert; dazu ein Quiz zu typischen Fehlvorstellungen.</p>
+      </div>
+    </header>
+    <nav><div class="wrap"><a href="#ec01">Hilfen Stunde 01</a><a class="v" href="#v1">V1 Simulation Gleichgewicht</a><a class="v" href="#v2">V2 Stimmt das?</a></div></nav>
+    <main class="wrap">
+    <h2 id="ec01">Hilfen zu Elektrochemie 01</h2>
+<p class="hinweis">Erst selbst probieren. Jede Karte hat drei Stufen: <b>Denkanstoß</b>, <b>Fachbegriffe</b> (Wörter und Wendungen für Ihre Antwort) und <b>Lösungsgerüst</b> (Ihre Antwort mit Lücken). Decken Sie so wenig wie möglich auf. Die Karten H1, H2 … entsprechen den Papierkarten am Pult.</p>
+<div class="hilfen">
+  <div class="hk"><h4>Hilfe H1</h4><div class="zu">Aufgabe 1a</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Gehen Sie in Abb. 1 von links nach rechts: Was passiert mit einem Zink-Ion, das sich aus dem Gitter löst? Was bleibt im Metall zurück?<br>Warum löst sich nicht das ganze Blech auf?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Atomrumpf (Zink-Ion im Gitter) · Elektronen im Metall · Lösungstendenz · Abscheidungstendenz · negativ geladen · Anziehung · dynamisches Gleichgewicht · Doppelschicht<br><b>Fachwendungen:</b> „Zunächst überwiegt …“ · „Dadurch wird … langsamer und … schneller.“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>„Zink-Ionen gehen aus dem …… in die Lösung, die …… bleiben im Metall zurück. Zunächst überwiegt die ……tendenz. Das Metall lädt sich …… auf und zieht die Zink-Ionen an. Dadurch wird das Lösen …… und das Abscheiden …… . Sobald beide gleich schnell ablaufen, ist ein dynamisches …… erreicht. Elektronenüberschuss im Metall und angelagerte …… bilden die Doppelschicht.“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H2</h4><div class="zu">Aufgabe 1b</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Überwiegt das Abscheiden, werden Kupfer-Ionen aus der Lösung zu Kupfer-Atomen. Woher bekommen sie ihre Elektronen? Was bleibt im Metall dann zu wenig?<br>Welche Ionen der Lösung werden von dieser Oberfläche angezogen?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Abscheidungstendenz · Elektronenmangel · positiv geladene Oberfläche · Anionen · Sulfat-Ionen SO<sub>4</sub><sup>2−</sup> · Elektrodenpotenzial<br><b>Fachwendungen:</b> „Weil Kupfer edler ist als Zink, …“ · „An der Oberfläche lagern sich … an.“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>Gleichgewicht: Cu(s) ⇌ …… + …… e<sup>−</sup><br>„Bei Kupfer überwiegt zunächst das …… . Die Kupfer-Ionen entziehen dem Metall …… , die Oberfläche lädt sich …… auf. Dort lagern sich ……-Ionen an. Das Elektrodenpotenzial von Kupfer ist deshalb …… als das von Zink.“<br>Zeichnung: an der Metalloberfläche ……-Zeichen, davor ……-Ionen.</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H3</h4><div class="zu">Aufgabe 2a</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Was misst ein Spannungsmessgerät: das Potenzial einer Elektrode oder einen Unterschied? Wie unterscheiden sich zwei gleiche Kupfer-Halbzellen?<br>Vergleichen Sie dann Zink und Kupfer mit Abb. 2.</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Elektrodenpotenzial E · Potenzialdifferenz ΔE · Zellspannung U · Lösungstendenz · Elektronenüberschuss · unedel · edel<br><b>Fachwendungen:</b> „Beide Elektroden haben dasselbe …, deshalb …“ · „Zink ist unedler, daher …“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>„Zwei gleiche Kupfer-Halbzellen haben gleiche …… und damit gleiche …… ; ΔE = …… , also U = …… V.<br>Zink hat eine …… Lösungstendenz als Kupfer, im Zinkblech bleiben …… Elektronen zurück. Das Elektrodenpotenzial von Zink ist …… als das von Kupfer. Die Zellspannung ist die …… der beiden Potenziale, etwa 1,1 V.“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H4</h4><div class="zu">Aufgabe 2b</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Wohin fließen die Elektronen, wenn beide Bleche verbunden sind? Was fehlt dann an der Zinkelektrode, was kommt an der Kupferelektrode hinzu?<br>Wie reagiert jedes Gleichgewicht darauf?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Elektronenfluss im Draht · Gleichgewicht wird gestört · Oxidation · Reduktion · Lösen · Abscheiden · geschlossener Stromkreis<br><b>Fachwendungen:</b> „Weil an der Zinkelektrode Elektronen abfließen, …“ · „Das Gleichgewicht stellt sich nicht mehr ein, weil …“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>„Die Elektronen fließen vom …… zum …… . An der Zinkelektrode fehlen nun Elektronen, deshalb gehen weitere ……-Ionen in Lösung (……). An der Kupferelektrode kommen Elektronen hinzu, deshalb werden weitere ……-Ionen abgeschieden (……). Weil der Elektronenfluss beide Gleichgewichte ständig ……, läuft die Reaktion weiter, bis …… .“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H5</h4><div class="zu">Aufgabe 3a</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Nutzen Sie die Redoxreihe der Metalle. Je unedler ein Metall, desto … sein Elektrodenpotenzial.<br>Die größte Spannung liefert die Kombination, deren Potenziale am weitesten auseinanderliegen.</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Redoxreihe · unedel · edel · Elektrodenpotenzial · steigend · Potenzialdifferenz<br><b>Fachwendungen:</b> „… hat das negativste Elektrodenpotenzial.“ · „Die größte Differenz liegt zwischen … und …“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>Reihenfolge (negativstes zuerst): …… &lt; Zn | Zn<sup>2+</sup> &lt; …… &lt; Cu | Cu<sup>2+</sup> &lt; ……<br>Größte Zellspannung: ……-……-Zelle</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H6</h4><div class="zu">Aufgabe 3b</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Was passiert an dem Kupferdraht, der in die Zinksulfat-Lösung taucht? Bildet sich dort ebenfalls eine Doppelschicht?<br>Was misst das Gerät also tatsächlich? Wie könnte man trotzdem viele Elektroden fair miteinander vergleichen?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> zweite Elektrode · Doppelschicht · Potenzialdifferenz · Bezugselektrode · festgelegtes Potenzial (Nullpunkt) · vergleichbar<br><b>Fachwendungen:</b> „Das Vorgehen ist nicht geeignet, weil …“ · „Ich schlage vor, alle Elektroden gegen … zu messen.“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>„Das Vorgehen ist nicht geeignet: Der Kupferdraht in der Lösung bildet selbst eine …… mit eigener …… . Gemessen wird deshalb wieder eine …… zwischen zwei Elektroden, nicht das Potenzial der Zinkelektrode allein.<br>Vorschlag: Man misst alle Elektroden gegen dieselbe …… , deren Potenzial man …… festlegt. So erhält man eine Rangliste mit …… .“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe zu 3c ★</h4><div class="zu">Konzentrationszelle</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Stellen Sie sich die Kupferoberfläche in beiden Lösungen vor: In welcher Lösung treffen pro Sekunde mehr Kupfer-Ionen auf das Metall? Was bedeutet das für die Abscheidungstendenz und damit für das Elektrodenpotenzial?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Konzentration · Abscheidungstendenz · Lösungstendenz · Elektrodenpotenzial positiver bzw. negativer · Potenzialdifferenz · Minuspol (Anode)<br><b>Fachwendungen:</b> „In der konzentrierteren Lösung …“ · „Die Halbzelle mit dem negativeren Potenzial ist …“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>„In der Lösung mit c = …… mol/L treffen mehr Kupfer-Ionen auf die Oberfläche; die ……tendenz ist größer, das Elektrodenpotenzial ist …… . In der verdünnten Lösung ist das Potenzial …… . Weil ΔE …… 0 ist, liefert die Zelle eine Spannung. Der Minuspol ist die Elektrode in der …… Lösung.“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+</div>
+
+    <h2>Vertiefungen für Schnelle</h2>
+    
+<section class="v-karte" id="v1">
+  <div class="v-kopf"><div class="v-nr">V1</div><h3>Simulation: Das Gleichgewicht an der Elektrode</h3><span class="punkte" id="v1-status"></span></div>
+  <div class="v-inhalt">
+    <p>Ein Metallblech wird in eine Lösung seiner Ionen getaucht. Die Balken zeigen, wie viele Metall-Ionen pro Zeitschritt <b>in Lösung gehen</b> und wie viele <b>abgeschieden</b> werden. Die Zahl darunter gibt die Ladung der Metalloberfläche an (Modell, willkürliche Einheiten).</p>
+    <div class="wahl">
+      <label><input type="radio" name="v1-m" value="zn" checked> Zink in Zinksulfat-Lösung</label>
+      <label><input type="radio" name="v1-m" value="cu"> Kupfer in Kupfersulfat-Lösung</label>
+    </div>
+    <div style="margin:10px 0">
+      <div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="width:110px">Lösen</span><div id="v1-l" style="height:22px;background:#2a7ab8;border-radius:4px"></div><span id="v1-lz" class="klein"></span></div>
+      <div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="width:110px">Abscheiden</span><div id="v1-a" style="height:22px;background:#d9822b;border-radius:4px"></div><span id="v1-az" class="klein"></span></div>
+    </div>
+    <div class="fall" id="v1-ladung" style="font-size:16px;color:var(--text)"></div>
+    <div class="knoepfe">
+      <button class="knopf haupt" id="v1-start">Eintauchen (neu starten)</button>
+      <button class="knopf" id="v1-draht">Draht anschließen: Elektronen ableiten</button>
+    </div>
+    <p class="klein">Beobachtungsaufträge: (1) Was überwiegt bei Zink am Anfang, was bei Kupfer? (2) Woran erkennen Sie, dass das Gleichgewicht erreicht ist? Hört dann jede Bewegung auf? (3) Leiten Sie bei Zink Elektronen über den Draht ab: Was geschieht mit dem Lösen? Vergleichen Sie mit der Zinkelektrode im Daniell-Element.</p>
+  </div>
+</section>
+
+<section class="v-karte" id="v2">
+  <div class="v-kopf"><div class="v-nr">V2</div><h3>Stimmt das? Doppelschicht und Elektrodenpotenzial</h3><span class="punkte" id="v2-punkte"></span></div>
+  <div class="v-inhalt">
+    <p>Entscheiden Sie bei jeder Aussage: richtig oder falsch? Überlegen Sie zuerst eine Begründung, dann klicken Sie.</p>
+    <div class="fall" id="v2-aufgabe" style="font-size:17px;color:var(--text);margin:8px 0"></div>
+    <div class="knoepfe"><button class="knopf" id="v2-ja">richtig</button><button class="knopf" id="v2-nein">falsch</button></div>
+    <div class="rueck" id="v2-rueck"></div>
+    <div class="knoepfe"><button class="knopf haupt" id="v2-weiter">Nächste Aussage →</button></div>
+  </div>
+</section>
+
+    </main>
+    <footer><div class="wrap">Chemie · Leistungskurs · Q4 · Elektrochemie · Hilfen zu Stunde 01. Ohne Lösungen.</div></footer>
+    <script>
+    // Gestufte Hilfekarten
+    (function(){
+      document.querySelectorAll('.hk').forEach(function(k){
+        var st = k.querySelectorAll('.stufe'), btn = k.querySelector('button'), z = k.querySelector('.zaehler'), n = 0;
+        z.textContent = '0 / ' + st.length;
+        btn.addEventListener('click', function(){
+          if (n < st.length) { st[n].classList.add('offen'); n++; }
+          z.textContent = n + ' / ' + st.length;
+          if (n >= st.length) { btn.textContent = 'alle Stufen offen'; btn.disabled = true; } else btn.textContent = 'Stufe ' + (n + 1) + ' aufdecken';
+        });
+      });
+    })();
+    
+// V1 Simulation: Lösen- und Abscheidungsgeschwindigkeit hängen von der Oberflächenladung q ab (Modell, willkürliche Einheiten)
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var P = { zn: {k1: 9, k2: 1}, cu: {k1: 1, k2: 7} };
+  var m = 'zn', q = 0, draht = false, uhr = null, schritt = 0;
+  function raten(){
+    var p = P[m];
+    var l = Math.max(0, p.k1 - 0.5 * q), a = Math.max(0, p.k2 + 0.5 * q);
+    return [l, a];
+  }
+  function zeige(l, a){
+    $('v1-l').style.width = Math.round(l * 26 + 2) + 'px'; $('v1-a').style.width = Math.round(a * 26 + 2) + 'px';
+    $('v1-lz').textContent = l.toFixed(1); $('v1-az').textContent = a.toFixed(1);
+    var art = q > 0.3 ? 'negativ (Elektronenüberschuss)' : (q < -0.3 ? 'positiv (Elektronenmangel)' : 'nahezu ungeladen');
+    $('v1-ladung').textContent = 'Zeitschritt ' + schritt + ' · Ladung der Metalloberfläche: ' + art + ' (' + (q > 0 ? '−' : (q < 0 ? '+' : '')) + Math.abs(q).toFixed(1) + ')';
+    var d = Math.abs(l - a);
+    $('v1-status').textContent = draht ? 'Draht angeschlossen' : (d < 0.15 ? 'Gleichgewicht' : (l > a ? 'Lösen überwiegt' : 'Abscheiden überwiegt'));
+  }
+  function tick(){
+    var r = raten(), l = r[0], a = r[1];
+    q += 0.12 * (l - a) - (draht ? 0.35 : 0);
+    schritt++; zeige(l, a);
+  }
+  function start(){
+    m = document.querySelector('input[name="v1-m"]:checked').value; q = 0; schritt = 0; draht = false;
+    $('v1-draht').textContent = 'Draht anschließen: Elektronen ableiten';
+    if (uhr) clearInterval(uhr); uhr = setInterval(tick, 250); var r = raten(); zeige(r[0], r[1]);
+  }
+  $('v1-start').onclick = start;
+  document.querySelectorAll('input[name="v1-m"]').forEach(function(e){ e.onchange = start; });
+  $('v1-draht').onclick = function(){ draht = !draht; this.textContent = draht ? 'Draht trennen' : 'Draht anschließen: Elektronen ableiten'; };
+  start();
+})();
+
+// V2 Stimmt das?
+(function(){
+  var A = [
+    ['In der Doppelschicht an einer Zinkelektrode befinden sich freie Elektronen in der Lösung.', false, 'Die Elektronen bleiben im Metall. In der Lösung lagern sich Ionen an; Elektronen gibt es in Lösungen nicht frei.'],
+    ['Je unedler ein Metall ist, desto negativer ist sein Elektrodenpotenzial.', true, 'Unedle Metalle haben eine große Lösungstendenz; es bleiben viele Elektronen im Metall zurück.'],
+    ['Bis sich die Doppelschicht aufgebaut hat, löst sich eine wägbare Menge Zink auf.', false, 'Die Stoffmenge ist winzig und nicht wägbar. Schon wenige gelöste Ionen laden das Metall so stark auf, dass sich das Gleichgewicht einstellt.'],
+    ['Mit einem Multimeter kann man das Elektrodenpotenzial einer einzelnen Elektrode direkt messen.', false, 'Jedes Messgerät braucht einen zweiten Kontakt zur Lösung, und der bildet selbst eine Elektrode. Messbar ist nur eine Potenzialdifferenz.'],
+    ['Werden einer Zinkelektrode über einen Draht Elektronen entzogen, gehen weitere Zink-Ionen in Lösung.', true, 'Das Gleichgewicht ist gestört: Die Oberfläche ist weniger negativ, das Lösen überwiegt wieder. Genau das passiert an der Anode des Daniell-Elements.'],
+    ['Eine Zelle aus zwei Kupfer-Halbzellen liefert immer 0 V, ganz gleich, wie konzentriert die Lösungen sind.', false, 'Nur bei gleichen Konzentrationen sind die Doppelschichten gleich. Unterscheiden sich die Konzentrationen, unterscheiden sich auch die Elektrodenpotenziale ein wenig.'],
+    ['An einer Metallelektrode stellt sich das Gleichgewicht in Bruchteilen einer Sekunde ein.', true, 'Weil schon sehr wenige Ionen genügen, um die Oberfläche aufzuladen, geht es sehr schnell.'],
+    ['Kupfer hat kein Elektrodenpotenzial, weil es sich in Kupfersulfat-Lösung praktisch nicht auflöst.', false, 'Auch bei Kupfer stellt sich ein Gleichgewicht ein; hier überwiegt das Abscheiden. Auch daraus entsteht eine Doppelschicht mit einem Elektrodenpotenzial.'],
+    ['Im Gleichgewicht an der Elektrode gehen genauso viele Ionen in Lösung, wie abgeschieden werden.', true, 'Das ist ein dynamisches Gleichgewicht wie bei der Protolyse einer schwachen Säure: Beide Vorgänge laufen weiter, gleich schnell.'],
+  ];
+  var $ = function(id){ return document.getElementById(id); };
+  var rest = [], akt, gut = 0, versuche = 0, fertig = false;
+  function zeige(){
+    if (!rest.length) rest = A.map(function(_, i){ return i; }).sort(function(){ return Math.random() - .5; });
+    akt = A[rest.pop()]; $('v2-aufgabe').textContent = '„' + akt[0] + '“'; $('v2-rueck').className = 'rueck'; fertig = false;
+  }
+  function antwort(w){
+    if (fertig) return; fertig = true; versuche++;
+    var r = $('v2-rueck');
+    if (w === akt[1]) { gut++; r.className = 'rueck gut'; r.textContent = 'Richtig erkannt. ' + akt[2]; }
+    else { r.className = 'rueck nein'; r.textContent = 'Nicht ganz. ' + akt[2]; }
+    $('v2-punkte').textContent = gut + ' von ' + versuche + ' richtig';
+  }
+  $('v2-ja').onclick = function(){ antwort(true); };
+  $('v2-nein').onclick = function(){ antwort(false); };
+  $('v2-weiter').onclick = zeige; zeige();
+})();
+
+    </script>
+    </body>
+    </html>
+    
