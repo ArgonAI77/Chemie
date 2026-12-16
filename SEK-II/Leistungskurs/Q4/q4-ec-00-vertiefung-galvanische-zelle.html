@@ -1,0 +1,248 @@
+<!doctype html>
+    <html lang="de">
+    <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Galvanische Zelle – Vertiefung und Hilfen</title>
+    <!-- Chemie · Leistungskurs · Q4 · Elektrochemie · Stunde 00. Erzeugt von quellen/web/bauen.py. Ohne Lösungen (Repo öffentlich). URL steht in den QR-Codes: nicht umbenennen. -->
+    <style>
+:root{
+  --gruen:#2e7d4f; --gruen-d:#1f5e3a; --gruen-hell:#e6f3eb; --blau:#2a7ab8; --tblau:#156e9d; --blau-hell:#e6f0f8;
+  --orange:#d9822b; --orange-hell:#fdf1e4; --violett:#6c2a8c; --violett-hell:#f1e8f6;
+  --grau:#6f7a85; --linie:#d5dde5; --bg:#f6f8fa; --karte:#fff; --text:#222; --betroffen:#0f4c6e;
+  --sans:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.5}
+a{color:var(--tblau)}
+button,select{font:inherit;cursor:pointer}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(135deg,#1f5e3a 0%,#2e7d4f 55%,#3f9a63 100%);color:#fff;padding:28px 0 22px}
+header .kurs{font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+header h1{margin:4px 0 6px;font-size:clamp(24px,4.5vw,34px);font-weight:600;line-height:1.2}
+header p{margin:0;opacity:.92;max-width:680px}
+nav{position:sticky;top:0;z-index:10;background:rgba(246,248,250,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--linie)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav a{flex:none;text-decoration:none;color:var(--gruen-d);border:1px solid var(--linie);background:#fff;border-radius:16px;padding:3px 12px;font-size:14px;font-weight:600}
+nav a.v{color:var(--orange)}
+h2{font-size:21px;color:var(--gruen-d);margin:32px 0 4px;scroll-margin-top:56px}
+h3.teil{font-size:16px;color:var(--grau);text-transform:uppercase;letter-spacing:.05em;margin:22px 0 8px}
+.hinweis{color:var(--grau);font-size:14px;margin:0 0 14px}
+.hilfen{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.hk{background:var(--karte);border:1.5px dashed #b9c4cf;border-radius:10px;padding:14px 16px}
+.hk h4{margin:0 0 2px;font-size:16px;color:var(--gruen)}
+.hk .zu{font-size:13px;color:var(--grau);margin-bottom:8px}
+.stufe{display:none;margin:8px 0 0;padding:8px 10px;background:var(--gruen-hell);border-radius:6px;font-size:15px}
+.stufe.offen{display:block;animation:auf .25s ease}
+@keyframes auf{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.hk button{margin-top:10px;border:1px solid var(--gruen);background:#fff;color:var(--gruen);border-radius:6px;padding:4px 12px;font-size:14px}
+.hk button:hover{background:var(--gruen-hell)}
+.hk button[disabled]{opacity:.4;cursor:default}
+.hk .zaehler{font-size:12px;color:var(--grau);margin-left:8px}
+.v-karte{background:var(--karte);border:1px solid var(--linie);border-radius:12px;margin:14px 0;overflow:hidden;scroll-margin-top:56px}
+.v-kopf{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--linie);background:#fbfcfd}
+.v-nr{flex:none;width:42px;height:42px;border-radius:50%;background:var(--orange);color:#fff;font-weight:700;display:grid;place-items:center}
+.v-kopf h3{margin:0;font-size:18px}
+.v-inhalt{padding:14px 16px 16px}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media (max-width:720px){.zwei{grid-template-columns:1fr}}
+svg{max-width:100%;height:auto;display:block}
+.knopf{border:1px solid var(--linie);background:#fff;border-radius:6px;padding:4px 12px;font-size:14px}
+.knopf.haupt{border-color:var(--gruen);color:var(--gruen);font-weight:600}
+.knopf.an{background:var(--gruen);border-color:var(--gruen);color:#fff}
+.knoepfe{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.rueck{font-size:14px;border-radius:6px;padding:8px 10px;margin-top:8px;display:none}
+.rueck.gut{display:block;background:#e3f4ea;border-left:3px solid var(--gruen)}
+.rueck.nein{display:block;background:#fbe6e3;border-left:3px solid #d0574a}
+.fall{font-size:13px;color:var(--grau)}
+.punkte{font-size:14px;color:var(--grau);margin-left:auto}
+.pedi{background:#fff;border:1px solid var(--linie);border-radius:8px;padding:8px}
+.wahl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-size:15px;margin:6px 0 10px}
+.wahl select{border:1px solid var(--linie);border-radius:6px;padding:3px 8px;background:#fff}
+table.ps{border-collapse:collapse;margin:8px 0}
+table.ps td,table.ps th{border:1px solid var(--linie);width:76px;height:52px;text-align:center;font-size:18px}
+table.ps th{background:var(--blau-hell);color:var(--betroffen)}
+table.ps td.betr{background:var(--orange-hell);color:var(--orange);font-weight:700}
+table.ps .ecke{background:#f4f6f8;font-size:12px;color:var(--grau);font-weight:400}
+.ausgabe{font-variant-numeric:tabular-nums;font-size:15px;background:#f2f5f8;border-radius:6px;padding:8px 12px;margin-top:6px}
+.leiste{display:grid;grid-template-columns:120px 1fr 56px;gap:6px 10px;align-items:center;font-size:14px;margin-top:4px}
+.leiste .spur{background:#eef2f6;border-radius:4px;height:16px;overflow:hidden}
+.leiste .fuell{height:100%;background:var(--orange);width:0;transition:width .5s ease}
+canvas{max-width:100%;height:auto;border-radius:50%;display:block;margin:0 auto}
+.sim{filter:url(#deutan)}
+.klein{font-size:13px;color:var(--grau)}
+footer{margin:36px 0 0;border-top:1px solid var(--linie);padding:16px 0 28px;font-size:12.5px;color:var(--grau)}
+sup{font-size:.7em}
+.schritte{counter-reset:s;list-style:none;padding:0;margin:8px 0}
+.schritte li{counter-increment:s;position:relative;padding:6px 0 6px 40px}
+.schritte li::before{content:counter(s);position:absolute;left:0;top:4px;width:28px;height:28px;border-radius:50%;background:var(--gruen);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+</style>
+    </head>
+    <body>
+    <header>
+      <div class="wrap">
+        <div class="kurs">Chemie · Leistungskurs · Q4 · Elektrochemie · Stunde 00</div>
+        <h1>Galvanische Zelle: Vertiefung und Hilfen</h1>
+        <p>Hilfen zu den Aufgaben, nur bei Bedarf und stufenweise aufdecken. Zum Üben: bei beliebigen Metallpaaren die Anode bestimmen und typische Fehlvorstellungen zur galvanischen Zelle erkennen.</p>
+      </div>
+    </header>
+    <nav><div class="wrap"><a href="#ec00">Hilfen Stunde 00</a><a class="v" href="#v1">V1 Wo ist die Anode?</a><a class="v" href="#v2">V2 Stimmt das?</a></div></nav>
+    <main class="wrap">
+    <h2 id="ec00">Hilfen zu Elektrochemie 00</h2>
+<p class="hinweis">Erst selbst probieren. Jede Karte hat drei Stufen: <b>Denkanstoß</b>, <b>Fachbegriffe</b> (Wörter und Wendungen für Ihre Antwort) und <b>Lösungsgerüst</b> (Ihre Antwort mit Lücken). Decken Sie so wenig wie möglich auf. Die Karten H1, H2 … entsprechen den Papierkarten am Pult.</p>
+<div class="hilfen">
+  <div class="hk"><h4>Hilfe zu 1a</h4><div class="zu">Messwerte notieren</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Notieren Sie Zahl, Einheit und Vorzeichen. Achten Sie bei V1 darauf, ob sich der Wert nach 2 Minuten ändert, und bei V2, auf welchen Wert die Anzeige fällt.</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Zellspannung U · Volt (V) · Vorzeichen · Messbereich · Gleichspannung</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>V1: U = …… V (sofort), …… V (nach 2 min)<br>V2: U = …… V<br>V3: U = …… V, also gleicher …… , anderes ……</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H1</h4><div class="zu">Aufgabe 1b</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Bei welcher Kabelanordnung war die Anzeige positiv? Laut Einführungstext liegt dann die Buchse „V“ am Pluspol.<br>Schauen Sie in die Redoxreihe der Metalle (Mg, Zn, Fe, Cu): Welches der beiden Metalle gibt leichter Elektronen ab? Wo findet also die Oxidation statt?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Pluspol · Minuspol · Donator-Halbzelle · Akzeptor-Halbzelle · Anode (Oxidation) · Kathode (Reduktion) · Redoxreihe · unedel · edel · Elektronenabgabe · Elektronenaufnahme<br><b>Fachwendungen:</b> „Zink steht in der Redoxreihe weiter oben als …“ · „… gibt leichter Elektronen ab als …“ · „Die Elektronen fließen im Draht von … zu …“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>„Die Anzeige ist positiv, wenn „V“ am ……blech liegt. Also ist …… der Pluspol und …… der Minuspol.<br>Zink ist …… als Kupfer und gibt leichter Elektronen ab. Die Zink-Halbzelle ist deshalb die ……-Halbzelle, das Zinkblech die …… (Ort der ……). Kupfer-Ionen nehmen Elektronen auf; die Kupfer-Halbzelle ist die ……-Halbzelle, das Kupferblech die …… (Ort der ……).“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H2</h4><div class="zu">Aufgabe 1c</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Welche Teilchen werden an der Anode gebildet, welche an der Kathode verbraucht? Schreiben Sie für jede Elektrode eine Gleichung mit Elektronen e<sup>−</sup>.<br>Prüfen Sie zum Schluss: Werden gleich viele Elektronen abgegeben wie aufgenommen?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Teilgleichung · Oxidation (Elektronenabgabe) · Reduktion (Elektronenaufnahme) · Gesamtgleichung · Zink-Atom Zn · Zink-Ion Zn<sup>2+</sup> · Kupfer-Ion Cu<sup>2+</sup> · Kupfer-Atom Cu<br><b>Fachwendungen:</b> „An der Anode wird … oxidiert.“ · „Die Elektronen kürzen sich in der Gesamtgleichung heraus.“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>Anode (……): Zn → …… + …… e<sup>−</sup><br>Kathode (……): …… + 2 e<sup>−</sup> → Cu<br>Gesamtgleichung: Zn + …… → …… + Cu</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H3</h4><div class="zu">Aufgabe 1d</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Stellen Sie sich vor, die Reaktion liefe ohne Salzbrücke weiter: Welche Ionen kämen in der Zink-Halbzelle hinzu, welche Ionen verschwänden in der Kupfer-Halbzelle? Welche Ladung hätte dann jede Lösung insgesamt?<br>Wozu braucht ein Stromkreis eine geschlossene Verbindung?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> geschlossener Stromkreis · Ionenleitung · Elektronenleitung · Ladungsausgleich · Überschuss positiver bzw. negativer Ladung · Sulfat-Ionen · Kalium-Ionen · Nitrat-Ionen · elektrisch neutral<br><b>Fachwendungen:</b> „In der Salzbrücke wandern … zur …-Halbzelle.“ · „Ohne Salzbrücke ist der Stromkreis …“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>„Ohne Salzbrücke ist der Stromkreis ……, es fließt kein Strom und die Anzeige fällt auf …… V. In der Zink-Halbzelle entstünden weitere ……-Ionen, die Lösung wäre …… geladen. In der Kupfer-Halbzelle würden ……-Ionen abgeschieden, zurück blieben ……-Ionen, die Lösung wäre …… geladen. In der Salzbrücke wandern ……-Ionen zur Zink-Halbzelle und ……-Ionen zur Kupfer-Halbzelle; so bleiben beide Lösungen …… .“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H4</h4><div class="zu">Aufgabe 2a</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Übertragen Sie Ihre Ergebnisse aus 1b in die Kästen. Für die Pfeile: Wo werden Elektronen frei, wo werden sie gebraucht?<br>Für die Salzbrücke: In welche Lösung müssen positive Ionen wandern, damit sie neutral bleibt, in welche negative?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Minuspol · Pluspol · Anode · Kathode · Donator-Halbzelle · Akzeptor-Halbzelle · Elektronenfluss im Draht · Kationen (K<sup>+</sup>) · Anionen (NO<sub>3</sub><sup>−</sup>)<br><b>Fachwendungen:</b> „Kationen wandern zur Kathode, Anionen zur Anode.“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>Zink-Seite: Pol ……, Elektrode ……, Halbzelle …… · Kupfer-Seite: Pol ……, Elektrode ……, Halbzelle ……<br>Elektronenpfeile: vom …… zum …… .<br>Salzbrücke: K<sup>+</sup> wandern zur ……-Halbzelle, NO<sub>3</sub><sup>−</sup> zur ……-Halbzelle.</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe zu 2b</h4><div class="zu">Zelldiagramm</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Schauen Sie in den Einführungstext: Welche Halbzelle steht links? Welches Zeichen steht für die Grenze Elektrode/Lösung, welches für die Salzbrücke?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Donator-Halbzelle (links) · Akzeptor-Halbzelle (rechts) · | Phasengrenze · ‖ Salzbrücke · Konzentration c</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>…… | ……<sup>2+</sup> (c = …… mol/L) ‖ ……<sup>2+</sup> (c = …… mol/L) | ……</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H5</h4><div class="zu">Aufgabe 3a</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Gehen Sie vor wie beim Daniell-Element: Welches der beiden Metalle Zink und Eisen steht in der Redoxreihe weiter oben und gibt leichter Elektronen ab?<br>Die Donator-Halbzelle steht im Zelldiagramm links.</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Redoxreihe · Donator-Halbzelle · Akzeptor-Halbzelle · Anode · Kathode · Minuspol · Pluspol · Eisen(II)-Ion Fe<sup>2+</sup> · Zelldiagramm<br><b>Fachwendungen:</b> „… ist unedler als … und bildet deshalb die …“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>„Zink ist …… als Eisen. Das Zinkblech ist die …… und der ……pol, das Eisenblech die …… und der ……pol.“<br>Anode: Zn → …… + 2 e<sup>−</sup> · Kathode: …… + 2 e<sup>−</sup> → Fe<br>Zelldiagramm: …… | …… ‖ …… | ……</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H6</h4><div class="zu">Aufgabe 3b</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Zeichnen Sie die Redoxreihe als senkrechte Linie mit den vier Metallen und markieren Sie für jede Zelle die Strecke zwischen ihren beiden Metallen.<br>Welche Strecken liegen vollständig in einer anderen? Wissen Sie, wie groß die Abstände zwischen den Metallen sind?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Rangfolge · Abstand · Teilstrecke · Hypothese · Messwert · Spannungsreihe<br><b>Fachwendungen:</b> „Aus der Rangfolge folgt sicher, dass …“ · „Nicht entscheiden lässt sich, ob …, weil …“ · „Dazu bräuchte man …“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>„Die größte Spannung erwarte ich für ……, weil …… und …… in der Redoxreihe am weitesten auseinanderstehen. Zn/Cu ist sicher größer als …… und …… , denn diese Strecken liegen innerhalb der Strecke von …… bis …… .<br>Nicht entscheiden lässt sich, ob …… oder …… die größere Spannung hat, weil die Redoxreihe nur eine …… angibt, aber keine …… . Dazu bräuchte man …… .“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe zu 3c ★</h4><div class="zu">Die Volta-Säule</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Vergleichen Sie eine Einheit der Säule mit Ihrem Daniell-Element: Was entspricht den Lösungen und der Salzbrücke? Wie sind die Einheiten miteinander verbunden? Welche Teilchen sind an der Kupferscheibe vorhanden, wenn es keine Kupfer-Ionen gibt?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Elektrolyt · Ionenleiter · Reihenschaltung · Spannungen addieren sich · Wasser-Moleküle · Oxonium-Ionen · Wasserstoff · Reduktion</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Lösungsgerüst</span><br>„Die Pappe mit Salzwasser ist …… und leitet …… ; sie ersetzt …… und …… . Jede Einheit ist eine …… . Weil Kupfer- und Zinkscheibe der nächsten Einheit direkt aufeinanderliegen, sind die Zellen in …… geschaltet, die Spannungen …… . An den Kupferscheiben nehmen …… Elektronen auf; es entsteht …… .“</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+</div>
+
+    <h2>Vertiefungen für Schnelle</h2>
+    
+<section class="v-karte" id="v1">
+  <div class="v-kopf"><div class="v-nr">V1</div><h3>Training: Wo ist die Anode?</h3><span class="punkte" id="v1-punkte"></span></div>
+  <div class="v-inhalt">
+    <p>Aus zwei Metallen und ihren Salzlösungen wird eine galvanische Zelle gebaut. Welches Blech ist die <b>Anode</b> (Donator-Halbzelle, Minuspol)? Nutzen Sie die Redoxreihe:</p>
+    <p class="klein">Redoxreihe (oben unedel, gibt leicht Elektronen ab): Mg · Zn · Fe · Pb · Cu · Ag</p>
+    <div class="fall" id="v1-aufgabe" style="font-size:17px;color:var(--text);margin:8px 0"></div>
+    <div class="knoepfe" id="v1-wahl"></div>
+    <div class="rueck" id="v1-rueck"></div>
+    <div class="knoepfe"><button class="knopf haupt" id="v1-weiter">Nächste Zelle →</button></div>
+  </div>
+</section>
+
+<section class="v-karte" id="v2">
+  <div class="v-kopf"><div class="v-nr">V2</div><h3>Stimmt das? Typische Fehlvorstellungen</h3><span class="punkte" id="v2-punkte"></span></div>
+  <div class="v-inhalt">
+    <p>Entscheiden Sie bei jeder Aussage: richtig oder falsch? Überlegen Sie zuerst eine Begründung, dann klicken Sie.</p>
+    <div class="fall" id="v2-aufgabe" style="font-size:17px;color:var(--text);margin:8px 0"></div>
+    <div class="knoepfe"><button class="knopf" id="v2-ja">richtig</button><button class="knopf" id="v2-nein">falsch</button></div>
+    <div class="rueck" id="v2-rueck"></div>
+    <div class="knoepfe"><button class="knopf haupt" id="v2-weiter">Nächste Aussage →</button></div>
+  </div>
+</section>
+
+    </main>
+    <footer><div class="wrap">Chemie · Leistungskurs · Q4 · Elektrochemie · Hilfen zu Stunde 00. Ohne Lösungen.</div></footer>
+    <script>
+    // Gestufte Hilfekarten
+    (function(){
+      document.querySelectorAll('.hk').forEach(function(k){
+        var st = k.querySelectorAll('.stufe'), btn = k.querySelector('button'), z = k.querySelector('.zaehler'), n = 0;
+        z.textContent = '0 / ' + st.length;
+        btn.addEventListener('click', function(){
+          if (n < st.length) { st[n].classList.add('offen'); n++; }
+          z.textContent = n + ' / ' + st.length;
+          if (n >= st.length) { btn.textContent = 'alle Stufen offen'; btn.disabled = true; } else btn.textContent = 'Stufe ' + (n + 1) + ' aufdecken';
+        });
+      });
+    })();
+    
+// V1 Wo ist die Anode? (Paare aus dem Arbeitsblatt und dem Exit-Ticket ausgenommen)
+(function(){
+  var M = [['Mg','Magnesium',2], ['Zn','Zink',2], ['Fe','Eisen',2], ['Pb','Blei',2], ['Cu','Kupfer',2], ['Ag','Silber',1]];
+  var aus = {'Zn-Cu':1, 'Zn-Fe':1, 'Mg-Cu':1};
+  var P = [];
+  for (var i = 0; i < M.length; i++) for (var j = i + 1; j < M.length; j++) if (!aus[M[i][0] + '-' + M[j][0]]) P.push([i, j]);
+  var $ = function(id){ return document.getElementById(id); };
+  var akt, gut = 0, versuche = 0, fertig = false;
+  function ion(m){ return m[0] + '<sup>' + (m[2] === 1 ? '' : m[2]) + '+</sup>'; }
+  function zeige(){
+    akt = P[Math.floor(Math.random() * P.length)];
+    var a = M[akt[0]], b = M[akt[1]], erst = Math.random() < .5;
+    var l = erst ? a : b, r = erst ? b : a;
+    $('v1-aufgabe').innerHTML = l[1] + 'blech in ' + l[1] + 'salz-Lösung (' + ion(l) + ') &nbsp;und&nbsp; ' + r[1] + 'blech in ' + r[1] + 'salz-Lösung (' + ion(r) + ')';
+    var w = $('v1-wahl'); w.innerHTML = '';
+    [l, r].forEach(function(m){
+      var k = document.createElement('button'); k.className = 'knopf'; k.textContent = m[1] + 'blech';
+      k.onclick = function(){
+        if (fertig) return; fertig = true; versuche++;
+        var an = M[akt[0]], ka = M[akt[1]], rr = $('v1-rueck');
+        if (m === an) { gut++; rr.className = 'rueck gut';
+          rr.innerHTML = 'Richtig. ' + an[1] + ' steht in der Redoxreihe über ' + ka[1] + ' und wird oxidiert: ' + an[0] + ' → ' + ion(an) + ' + ' + an[2] + ' e<sup>−</sup>. Zelldiagramm: ' + an[0] + ' | ' + ion(an) + ' ‖ ' + ion(ka) + ' | ' + ka[0]; }
+        else { rr.className = 'rueck nein'; rr.textContent = 'Noch nicht. An der Anode wird oxidiert: Welches Metall gibt leichter Elektronen ab, steht also in der Redoxreihe weiter oben?'; }
+        $('v1-punkte').textContent = gut + ' von ' + versuche + ' richtig';
+      };
+      w.appendChild(k);
+    });
+    $('v1-rueck').className = 'rueck'; fertig = false;
+  }
+  $('v1-weiter').onclick = zeige; zeige();
+})();
+
+// V2 Stimmt das?
+(function(){
+  var A = [
+    ['Eine Kupfersulfat-Lösung leitet den Strom, weil sich darin freie Elektronen bewegen.', false, 'In Lösungen gibt es keine freien Elektronen. Lösungen leiten durch wandernde Ionen; Elektronen fließen nur in Metallen und Drähten.'],
+    ['Die Anode ist der Ort der Oxidation.', true, 'Das ist die Definition. Sie gilt für jede elektrochemische Zelle.'],
+    ['In jeder elektrochemischen Zelle ist die Anode der Pluspol.', false, 'In der galvanischen Zelle ist die Anode der Minuspol. Bei der Elektrolyse (später in der Reihe) ist es umgekehrt. Deshalb Anode und Kathode immer über Oxidation und Reduktion festlegen.'],
+    ['Eisen ist in jeder galvanischen Zelle die Donator-Halbzelle.', false, 'Das hängt vom Partner ab: Gegenüber Kupfer gibt Eisen Elektronen ab, gegenüber Zink nimmt die Eisen-Halbzelle Elektronen auf.'],
+    ['Liegt die Buchse „V“ am Minuspol, zeigt das Messgerät eine negative Spannung.', true, 'Das Vorzeichen verrät die Polung: positiv, wenn „V“ am Pluspol liegt, negativ bei vertauschten Kabeln.'],
+    ['Zwei gleiche Kupfer-Halbzellen mit gleicher Konzentration liefern eine Spannung von etwa 0,34 V.', false, 'Sind beide Halbzellen gleich, gibt es keinen Unterschied, der Elektronen „antreibt“: Die Spannung ist 0 V.'],
+    ['Kationen wandern in der Salzbrücke zur Kathode, Anionen zur Anode.', true, 'An der Kathode werden Kationen verbraucht, an der Anode entstehen welche: Die wandernden Ionen gleichen die Ladung aus. Daher kommen auch die Namen (Kat-Ion, Kat-hode).'],
+    ['Ohne Salzbrücke läuft die Reaktion weiter, nur das Messgerät zeigt nichts an.', false, 'Ohne Ionenleitung ist der Stromkreis unterbrochen. Schon wenige übertragene Elektronen würden die Lösungen aufladen; die Reaktion kommt sofort zum Stillstand.'],
+    ['Die Zellspannung hängt davon ab, welche beiden Metalle man kombiniert.', true, 'Je unterschiedlicher die Metalle in der Redoxreihe, desto größer ist meist die Spannung. Genaue Werte liefert die Spannungsreihe.'],
+  ];
+  var $ = function(id){ return document.getElementById(id); };
+  var rest = [], akt, gut = 0, versuche = 0, fertig = false;
+  function zeige(){
+    if (!rest.length) rest = A.map(function(_, i){ return i; }).sort(function(){ return Math.random() - .5; });
+    akt = A[rest.pop()]; $('v2-aufgabe').textContent = '„' + akt[0] + '“'; $('v2-rueck').className = 'rueck'; fertig = false;
+  }
+  function antwort(w){
+    if (fertig) return; fertig = true; versuche++;
+    var r = $('v2-rueck');
+    if (w === akt[1]) { gut++; r.className = 'rueck gut'; r.textContent = 'Richtig erkannt. ' + akt[2]; }
+    else { r.className = 'rueck nein'; r.textContent = 'Nicht ganz. ' + akt[2]; }
+    $('v2-punkte').textContent = gut + ' von ' + versuche + ' richtig';
+  }
+  $('v2-ja').onclick = function(){ antwort(true); };
+  $('v2-nein').onclick = function(){ antwort(false); };
+  $('v2-weiter').onclick = zeige; zeige();
+})();
+
+    </script>
+    </body>
+    </html>
+    
