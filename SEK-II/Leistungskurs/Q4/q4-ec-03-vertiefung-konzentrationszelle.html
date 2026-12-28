@@ -1,0 +1,236 @@
+<!doctype html>
+    <html lang="de">
+    <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Konzentrationszelle – Vertiefung und Hilfen</title>
+    <!-- Chemie · Leistungskurs · Q4 · Elektrochemie · Stunde 03. Erzeugt von quellen/web/bauen.py. Ohne Lösungen (Repo öffentlich). URL steht in den QR-Codes: nicht umbenennen. -->
+    <style>
+:root{
+  --gruen:#2e7d4f; --gruen-d:#1f5e3a; --gruen-hell:#e6f3eb; --blau:#2a7ab8; --tblau:#156e9d; --blau-hell:#e6f0f8;
+  --orange:#d9822b; --orange-hell:#fdf1e4; --violett:#6c2a8c; --violett-hell:#f1e8f6;
+  --grau:#6f7a85; --linie:#d5dde5; --bg:#f6f8fa; --karte:#fff; --text:#222; --betroffen:#0f4c6e;
+  --sans:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.5}
+a{color:var(--tblau)}
+button,select{font:inherit;cursor:pointer}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(135deg,#1f5e3a 0%,#2e7d4f 55%,#3f9a63 100%);color:#fff;padding:28px 0 22px}
+header .kurs{font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+header h1{margin:4px 0 6px;font-size:clamp(24px,4.5vw,34px);font-weight:600;line-height:1.2}
+header p{margin:0;opacity:.92;max-width:680px}
+nav{position:sticky;top:0;z-index:10;background:rgba(246,248,250,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--linie)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav a{flex:none;text-decoration:none;color:var(--gruen-d);border:1px solid var(--linie);background:#fff;border-radius:16px;padding:3px 12px;font-size:14px;font-weight:600}
+nav a.v{color:var(--orange)}
+h2{font-size:21px;color:var(--gruen-d);margin:32px 0 4px;scroll-margin-top:56px}
+h3.teil{font-size:16px;color:var(--grau);text-transform:uppercase;letter-spacing:.05em;margin:22px 0 8px}
+.hinweis{color:var(--grau);font-size:14px;margin:0 0 14px}
+.hilfen{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.hk{background:var(--karte);border:1.5px dashed #b9c4cf;border-radius:10px;padding:14px 16px}
+.hk h4{margin:0 0 2px;font-size:16px;color:var(--gruen)}
+.hk .zu{font-size:13px;color:var(--grau);margin-bottom:8px}
+.stufe{display:none;margin:8px 0 0;padding:8px 10px;background:var(--gruen-hell);border-radius:6px;font-size:15px}
+.stufe.offen{display:block;animation:auf .25s ease}
+@keyframes auf{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.hk button{margin-top:10px;border:1px solid var(--gruen);background:#fff;color:var(--gruen);border-radius:6px;padding:4px 12px;font-size:14px}
+.hk button:hover{background:var(--gruen-hell)}
+.hk button[disabled]{opacity:.4;cursor:default}
+.hk .zaehler{font-size:12px;color:var(--grau);margin-left:8px}
+.v-karte{background:var(--karte);border:1px solid var(--linie);border-radius:12px;margin:14px 0;overflow:hidden;scroll-margin-top:56px}
+.v-kopf{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--linie);background:#fbfcfd}
+.v-nr{flex:none;width:42px;height:42px;border-radius:50%;background:var(--orange);color:#fff;font-weight:700;display:grid;place-items:center}
+.v-kopf h3{margin:0;font-size:18px}
+.v-inhalt{padding:14px 16px 16px}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media (max-width:720px){.zwei{grid-template-columns:1fr}}
+svg{max-width:100%;height:auto;display:block}
+.knopf{border:1px solid var(--linie);background:#fff;border-radius:6px;padding:4px 12px;font-size:14px}
+.knopf.haupt{border-color:var(--gruen);color:var(--gruen);font-weight:600}
+.knopf.an{background:var(--gruen);border-color:var(--gruen);color:#fff}
+.knoepfe{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.rueck{font-size:14px;border-radius:6px;padding:8px 10px;margin-top:8px;display:none}
+.rueck.gut{display:block;background:#e3f4ea;border-left:3px solid var(--gruen)}
+.rueck.nein{display:block;background:#fbe6e3;border-left:3px solid #d0574a}
+.fall{font-size:13px;color:var(--grau)}
+.punkte{font-size:14px;color:var(--grau);margin-left:auto}
+.pedi{background:#fff;border:1px solid var(--linie);border-radius:8px;padding:8px}
+.wahl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-size:15px;margin:6px 0 10px}
+.wahl select{border:1px solid var(--linie);border-radius:6px;padding:3px 8px;background:#fff}
+table.ps{border-collapse:collapse;margin:8px 0}
+table.ps td,table.ps th{border:1px solid var(--linie);width:76px;height:52px;text-align:center;font-size:18px}
+table.ps th{background:var(--blau-hell);color:var(--betroffen)}
+table.ps td.betr{background:var(--orange-hell);color:var(--orange);font-weight:700}
+table.ps .ecke{background:#f4f6f8;font-size:12px;color:var(--grau);font-weight:400}
+.ausgabe{font-variant-numeric:tabular-nums;font-size:15px;background:#f2f5f8;border-radius:6px;padding:8px 12px;margin-top:6px}
+.leiste{display:grid;grid-template-columns:120px 1fr 56px;gap:6px 10px;align-items:center;font-size:14px;margin-top:4px}
+.leiste .spur{background:#eef2f6;border-radius:4px;height:16px;overflow:hidden}
+.leiste .fuell{height:100%;background:var(--orange);width:0;transition:width .5s ease}
+canvas{max-width:100%;height:auto;border-radius:50%;display:block;margin:0 auto}
+.sim{filter:url(#deutan)}
+.klein{font-size:13px;color:var(--grau)}
+footer{margin:36px 0 0;border-top:1px solid var(--linie);padding:16px 0 28px;font-size:12.5px;color:var(--grau)}
+sup{font-size:.7em}
+.schritte{counter-reset:s;list-style:none;padding:0;margin:8px 0}
+.schritte li{counter-increment:s;position:relative;padding:6px 0 6px 40px}
+.schritte li::before{content:counter(s);position:absolute;left:0;top:4px;width:28px;height:28px;border-radius:50%;background:var(--gruen);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+</style>
+    </head>
+    <body>
+    <header>
+      <div class="wrap">
+        <div class="kurs">Chemie · Leistungskurs · Q4 · Elektrochemie · Stunde 03</div>
+        <h1>Konzentrationszelle: Vertiefung und Hilfen</h1>
+        <p>Hilfen zu den Aufgaben, nur bei Bedarf und stufenweise aufdecken. Zum Üben: Verdünnungen berechnen und prüfen, ob ein Experiment fair geplant ist.</p>
+      </div>
+    </header>
+    <nav><div class="wrap"><a href="#ec03">Hilfen Stunde 03</a><a class="v" href="#v1">V1 Verdünnungs-Training</a><a class="v" href="#v2">V2 Ist das fair geplant?</a></div></nav>
+    <main class="wrap">
+    <h2 id="ec03">Hilfen zu Elektrochemie 03</h2>
+<p class="hinweis">Erst selbst probieren. Jede Karte hat drei Stufen: <b>Denkanstoß</b>, <b>Fachbegriffe</b> (Wörter und Wendungen für Ihre Antwort) und <b>Erklärung</b> (ausführliche Erklärung des Lösungswegs, oft an einem verwandten Beispiel; formulieren Sie Ihre Antwort selbst). Decken Sie so wenig wie möglich auf. Die Karten H1, H2 … entsprechen den Papierkarten am Pult.</p>
+<div class="hilfen">
+  <div class="hk"><h4>Hilfe zu 1a</h4><div class="zu">Minuspol und Teilgleichungen</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Woran erkennen Sie am Vorzeichen der Anzeige, welcher Anschluss am Minuspol liegt? An welcher Elektrode werden Elektronen abgegeben?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Minuspol · Anode · Oxidation · Kathode · Reduktion · COM-Buchse · positives Vorzeichen</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Erklärung</span><br>Ein Multimeter zeigt ein positives Vorzeichen, wenn an der V-Buchse das positivere Potenzial liegt als an COM. Prüfen Sie in M1, an welcher Halbzelle die V-Buchse angeschlossen ist; die andere Halbzelle ist dann der Minuspol. Am Minuspol entstehen die Elektronen, dort findet also die Oxidation statt. In einer Konzentrationszelle laufen an beiden Elektroden dieselbe Reaktion und ihre Umkehrung ab: An der einen Seite gehen Metall-Atome als Ionen in Lösung, an der anderen scheiden sich Ionen als Metall ab. Zum Vergleich ein Fall mit anderen Stoffen: In einer Silber-Konzentrationszelle wäre die Anodenreaktion Ag → Ag<sup>+</sup> + e<sup>−</sup>. Formulieren Sie die beiden Teilgleichungen für Kupfer entsprechend und achten Sie auf die Ladung des Kupfer-Ions.</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H1</h4><div class="zu">Aufgabe 1b</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Erinnern Sie sich an Stunde 01: Wovon hängt ab, wie stark Lösen oder Abscheiden überwiegt? Was ändert sich an der Oberfläche, wenn in der Lösung viel mehr Kupfer-Ionen vorhanden sind?<br>Was geschieht mit den Konzentrationen, wenn lange Strom fließt?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Lösungstendenz · Abscheidungstendenz · Doppelschicht · Elektrodenpotenzial positiver bzw. negativer · Konzentrationsausgleich · Anode · Kathode<br><b>Fachwendungen:</b> „Je größer c(Cu<sup>2+</sup>), desto …“ · „Die Zelle liefert Spannung, bis …“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Erklärung</span><br>Das Modell aus Stunde 01 hat zwei Gegenspieler: das Lösen der Metall-Ionen aus dem Gitter und das Abscheiden von Ionen aus der Lösung. Das Abscheiden hängt davon ab, wie oft Ionen auf die Oberfläche treffen, und das wiederum davon, wie viele Ionen in der Lösung sind.<br>Übertragen Sie das auf ein verwandtes Beispiel: Stehen zwei Silberbleche in Silbernitrat-Lösungen unterschiedlicher Konzentration, dann ist in der konzentrierteren Lösung das Abscheiden stärker; diese Elektrode ist weniger negativ bzw. positiver geladen. Der Unterschied der beiden Doppelschichten ist die Zellspannung.<br>Für die Farben: Überlegen Sie, an welcher Elektrode Kupfer-Ionen entstehen und an welcher sie verbraucht werden. Was passiert mit dem Unterschied der Konzentrationen und damit mit der Spannung, wenn das lange so weitergeht?</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H2</h4><div class="zu">Aufgabe 1c</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Rechnen Sie für beide Hypothesen mit dem Messwert aus M1 als Bezug: Bei (A) zählt die Differenz der Konzentrationen in mol/L, bei (B) die Zahl der Zehnerpotenzen zwischen beiden Konzentrationen.</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Hypothese · proportional · Konzentrationsunterschied Δc · Zehnerpotenz · Verdünnungsfaktor · Vorhersage · entscheidendes Experiment<br><b>Fachwendungen:</b> „Wenn Hypothese … stimmt, erwarte ich …“ · „Die Messung … unterscheidet zwischen …“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Erklärung</span><br>Eine Hypothese ist nur dann nützlich, wenn sie eine prüfbare Vorhersage macht. Zwei Hypothesen lassen sich unterscheiden, wenn sie für denselben Versuch verschiedene Werte vorhersagen.<br>Beispiel mit ausgedachten Zahlen: Angenommen, 1 gegen 0,001 mol/L ergäbe 0,09 V. Nach „proportional zum Unterschied“ (Unterschied 0,999 mol/L) gehört zu jedem 0,1 mol/L Unterschied etwa 0,009 V. Nach „gleicher Betrag je Zehnerpotenz“ (drei Zehnerpotenzen) gehört zu jeder Zehnerpotenz 0,03 V.<br>Gehen Sie mit den echten Werten aus M1 genauso vor: Wie groß ist der Unterschied in mol/L, wie viele Zehnerpotenzen liegen zwischen 1 und 0,01 mol/L? Rechnen Sie daraus für 1 gegen 0,1 mol/L zwei Vorhersagen aus und prüfen Sie, ob sie sich deutlich genug unterscheiden, um sie mit dem Multimeter zu trennen.</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H3</h4><div class="zu">Aufgabe 2a</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Welche Größe wollen Sie absichtlich verändern? Welche Größe lesen Sie am Messgerät ab? Was könnte die Anzeige sonst noch beeinflussen, obwohl Sie es nicht untersuchen wollen?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> unabhängige Variable · abhängige Variable · Kontrollvariablen (konstant halten) · Bezugshalbzelle · Temperatur · Elektrodenoberfläche · Eintauchtiefe · Salzbrücke · Polung<br><b>Fachwendungen:</b> „Ich verändere nur …“ · „Damit nur … die Messwerte beeinflusst, halte ich … konstant.“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Erklärung</span><br>Denken Sie an einen fairen Vergleich aus dem Alltag: Wer wissen will, ob Dünger das Wachstum fördert, gibt nur einer Pflanzengruppe Dünger (unabhängige Variable), misst die Höhe (abhängige Variable) und sorgt dafür, dass Licht, Wasser, Topfgröße und Sorte gleich sind (Kontrollvariablen). Ändert sich mehr als eine Größe, weiß man am Ende nicht, welche die Wirkung verursacht hat.<br>Übertragen Sie diese drei Rollen auf die Zelle. Für die Kontrollvariablen hilft ein gedanklicher Gang durch den Aufbau von links nach rechts: Bezugshalbzelle, Bleche (Oberfläche, Zustand), Lösungen (Volumen, Temperatur), Salzbrücke, Kabel und Messgerät (Polung, Messbereich), Zeitpunkt des Ablesens. Prüfen Sie bei jeder Station: Könnte eine Änderung hier die Anzeige verändern?</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H4</h4><div class="zu">Aufgabe 2b</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Was misst das Gerät immer: ein einzelnes Potenzial oder eine Differenz? Was wäre, wenn sich beide Seiten gleichzeitig ändern?<br>Was bleibt an einem Kupferblech und in einer Salzbrücke hängen, wenn man sie aus einer Lösung herausnimmt?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Bezugshalbzelle · Vergleichbarkeit · Potenzialdifferenz · Verschleppung · Verunreinigung · Konzentration verfälschen<br><b>Fachwendungen:</b> „Nur wenn …, lassen sich die Werte vergleichen.“ · „Ein Tropfen der konzentrierten Lösung würde …“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Erklärung</span><br>Zur Bezugshalbzelle: Ein Messwert ist immer eine Differenz zweier Potenziale. Ändert man von Messung zu Messung beide Halbzellen, kann man nicht sagen, welche Seite für die Änderung verantwortlich ist. Das ist wie beim Messen der Körpergröße mit einem Maßband, dessen Nullpunkt jedes Mal woanders liegt.<br>Zur Reihenfolge: Überlegen Sie mit Zahlen, wie stark ein Tropfen (etwa 0,05 mL) einer Lösung mit 1 mol/L die Konzentration in 30 mL einer Lösung mit 0,001 mol/L erhöhen würde, und vergleichen Sie das mit dem umgekehrten Fall, wenn ein Tropfen der verdünnten Lösung in die konzentrierte gelangt. Welche Reihenfolge ist deshalb weniger empfindlich?</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H5</h4><div class="zu">Aufgabe 3a</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Rechnen Sie in zwei Schritten: zuerst die Stoffmenge aus Konzentration und Volumen, dann die Masse aus Stoffmenge und molarer Masse. Achten Sie darauf, mL in L umzurechnen.</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Stoffmenge n · Stoffmengenkonzentration c · Volumen V · molare Masse M · Pentahydrat (Kristallwasser zählt mit)<br><b>Formeln:</b> n = c · V · m = n · M</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Erklärung</span><br>Ein Beispiel mit anderen Zahlen und einem anderen Stoff: Für 250 mL Natriumchlorid-Lösung mit c = 0,2 mol/L braucht man n = 0,2 mol/L · 0,25 L = 0,05 mol. Mit M(NaCl) = 58,4 g/mol ergibt sich m = 0,05 mol · 58,4 g/mol = 2,92 g.<br>Beim Kupfersulfat gibt die Aufgabe die molare Masse des Pentahydrats an, also einschließlich der fünf Wasser-Moleküle im Kristall. Diese Masse müssen Sie abwiegen, denn genau dieses blaue Salz steht im Chemikalienschrank. Prüfen Sie Ihr Ergebnis auf Plausibilität: Es sollte eine Masse sein, die man mit einem Spatel bequem abwiegen kann.</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H6</h4><div class="zu">Aufgabe 3b</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Um welchen Faktor ist jede Lösung verdünnter als die vorige? Welchen Anteil der vorigen Lösung brauchen Sie dann in 100 mL der neuen?<br>Mit welchen Geräten misst man Volumina genau ab?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Verdünnungsfaktor 1 : 10 · Stammlösung · Vollpipette · Messkolben · bis zur Eichmarke auffüllen · c<sub>1</sub> · V<sub>1</sub> = c<sub>2</sub> · V<sub>2</sub><br><b>Fachwendungen:</b> „Ich entnehme … mL der Lösung mit … und fülle auf … mL auf.“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Erklärung</span><br>Die Stoffmenge, die man mit der Pipette entnimmt, bleibt beim Auffüllen gleich; sie verteilt sich nur auf ein größeres Volumen. Daraus folgt c<sub>1</sub> · V<sub>1</sub> = c<sub>2</sub> · V<sub>2</sub>.<br>Beispiel mit anderen Zahlen: Aus einer Lösung mit 0,5 mol/L sollen 250 mL mit 0,05 mol/L werden. Gesucht ist V<sub>1</sub> = c<sub>2</sub> · V<sub>2</sub> / c<sub>1</sub> = 0,05 · 250 mL / 0,5 = 25 mL. Diese 25 mL kommen in einen 250-mL-Messkolben, dann wird mit destilliertem Wasser bis zur Marke aufgefüllt, nicht etwa 250 mL Wasser dazugegeben.<br>Bei einer Verdünnungsreihe wiederholt man diesen Schritt mit der jeweils gerade hergestellten Lösung. Überlegen Sie, wie oft Sie das tun müssen, um von 1 mol/L auf 0,001 mol/L zu kommen, und beschreiben Sie einen Schritt vollständig mit Gerät und Volumen.</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe zu 3c ★</h4><div class="zu">Einwaage für 0,001 mol/L</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Berechnen Sie die Masse für 100 mL wie in 3a. Vergleichen Sie das Ergebnis mit der Anzeigegenauigkeit einer Schulwaage.</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Einwaage · Waagengenauigkeit (Ablesegenauigkeit) · relativer Fehler · Verdünnungsreihe · Vollpipette · Messkolben</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Erklärung</span><br>Ein absoluter Fehler ist nur im Verhältnis zur Messgröße wichtig. Beispiel aus einem anderen Bereich: Wer mit einem Lineal mit Millimeterteilung eine Strecke von 1 m misst, macht etwa 0,1 % Fehler; bei einer Strecke von 2 mm wären es etwa 50 %. Übertragen Sie das: Teilen Sie die Ablesegenauigkeit der Waage durch die berechnete Masse und geben Sie den relativen Fehler in Prozent an. Vergleichen Sie dann mit der Verdünnungsreihe: Dort wiegt man nur die große Masse der Stammlösung ein, und Pipetten und Messkolben haben Fehler von deutlich unter 1 %.</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+</div>
+
+    <h2>Vertiefungen für Schnelle</h2>
+    
+<section class="v-karte" id="v1">
+  <div class="v-kopf"><div class="v-nr">V1</div><h3>Training: Verdünnung berechnen</h3><span class="punkte" id="v1-punkte"></span></div>
+  <div class="v-inhalt">
+    <p>Wie viel Milliliter der Ausgangslösung müssen in den Messkolben, bevor bis zur Marke aufgefüllt wird? Es gilt c<sub>1</sub> · V<sub>1</sub> = c<sub>2</sub> · V<sub>2</sub>.</p>
+    <div class="fall" id="v1-aufgabe" style="font-size:17px;color:var(--text);margin:8px 0"></div>
+    <div class="wahl"><label>V<sub>1</sub> = <input type="text" id="v1-v" inputmode="decimal" style="width:80px"> mL</label> <button class="knopf" id="v1-pruefen">prüfen</button></div>
+    <div class="rueck" id="v1-rueck"></div>
+    <div class="knoepfe"><button class="knopf haupt" id="v1-weiter">Nächste Aufgabe →</button></div>
+  </div>
+</section>
+
+<section class="v-karte" id="v2">
+  <div class="v-kopf"><div class="v-nr">V2</div><h3>Ist der Versuch fair geplant?</h3><span class="punkte" id="v2-punkte"></span></div>
+  <div class="v-inhalt">
+    <p>Eine Gruppe möchte untersuchen, wie die Zellspannung einer Kupfer-Konzentrationszelle von der Konzentration abhängt. Ist die beschriebene Planung fair, also wird nur eine Variable verändert?</p>
+    <div class="fall" id="v2-aufgabe" style="font-size:17px;color:var(--text);margin:8px 0"></div>
+    <div class="knoepfe"><button class="knopf" id="v2-ja">fair</button><button class="knopf" id="v2-nein">nicht fair</button></div>
+    <div class="rueck" id="v2-rueck"></div>
+    <div class="knoepfe"><button class="knopf haupt" id="v2-weiter">Nächster Fall →</button></div>
+  </div>
+</section>
+
+    </main>
+    <footer><div class="wrap">Chemie · Leistungskurs · Q4 · Elektrochemie · Hilfen zu Stunde 03. Ohne Lösungen.</div></footer>
+    <script>
+    // Gestufte Hilfekarten
+    (function(){
+      document.querySelectorAll('.hk').forEach(function(k){
+        var st = k.querySelectorAll('.stufe'), btn = k.querySelector('button'), z = k.querySelector('.zaehler'), n = 0;
+        z.textContent = '0 / ' + st.length;
+        btn.addEventListener('click', function(){
+          if (n < st.length) { st[n].classList.add('offen'); n++; }
+          z.textContent = n + ' / ' + st.length;
+          if (n >= st.length) { btn.textContent = 'alle Stufen offen'; btn.disabled = true; } else btn.textContent = 'Stufe ' + (n + 1) + ' aufdecken';
+        });
+      });
+    })();
+    
+// V1 Verdünnungs-Training (zufällige Zahlen, nicht die Werte aus Aufgabe 3 und Exit-Ticket)
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var K = [50, 100, 250, 500], F = [2, 4, 5, 10, 20, 25, 50], C = [2, 1, 0.5, 0.2, 0.1, 0.05];
+  var akt, gut = 0, versuche = 0, fertig = false;
+  function z(x){ return String(+x.toPrecision(3)).replace('.', ','); }
+  function zeige(){
+    var v2, f, c1;
+    do { v2 = K[Math.floor(Math.random()*K.length)]; f = F[Math.floor(Math.random()*F.length)]; c1 = C[Math.floor(Math.random()*C.length)]; }
+    while ((v2 === 100 && f === 10) || (v2 === 50 && f === 10) || (v2 / f) % 1 !== 0);
+    akt = {v2: v2, c1: c1, c2: c1 / f, v1: v2 / f};
+    $('v1-aufgabe').innerHTML = 'Aus einer Lösung mit c<sub>1</sub> = ' + z(c1) + ' mol/L sollen ' + v2 + ' mL mit c<sub>2</sub> = ' + z(akt.c2) + ' mol/L hergestellt werden.';
+    $('v1-v').value = ''; $('v1-rueck').className = 'rueck'; fertig = false;
+  }
+  $('v1-pruefen').onclick = function(){
+    if (fertig) return;
+    var v = parseFloat($('v1-v').value.replace(',', '.')), r = $('v1-rueck');
+    if (isNaN(v)) { r.className = 'rueck nein'; r.textContent = 'Bitte eine Zahl eingeben.'; return; }
+    fertig = true; versuche++;
+    if (Math.abs(v - akt.v1) < 0.01 * akt.v1 + 1e-9) { gut++; r.className = 'rueck gut'; r.textContent = 'Richtig: ' + z(akt.v1) + ' mL der Ausgangslösung in einen ' + akt.v2 + '-mL-Messkolben, dann bis zur Marke auffüllen.'; }
+    else if (Math.abs(v - (akt.v2 - akt.v1)) < 0.01) { r.className = 'rueck nein'; r.textContent = 'Das ist die Wassermenge, nicht V₁. Gesucht ist das Volumen der Ausgangslösung; aufgefüllt wird bis zur Marke.'; }
+    else { r.className = 'rueck nein'; r.textContent = 'Noch nicht. Stellen Sie um: V₁ = c₂ · V₂ / c₁. Prüfen Sie, ob V₁ kleiner als V₂ ist.'; }
+    $('v1-punkte').textContent = gut + ' von ' + versuche + ' richtig';
+  };
+  $('v1-weiter').onclick = zeige; zeige();
+})();
+
+// V2 Ist der Versuch fair geplant?
+(function(){
+  var F = [
+    ['Die Gruppe misst jede Konzentration gegen dieselbe Bezugshalbzelle, alle Lösungen bei Raumtemperatur, gleiche Bleche, gleiche Eintauchtiefe.', true, 'Nur die Konzentration in der Messhalbzelle ändert sich; alle anderen Bedingungen bleiben gleich.'],
+    ['Für jede Messung baut die Gruppe eine neue Bezugshalbzelle mit frisch angesetzter Lösung „ungefähr 1 mol/L“.', false, 'Die Bezugshalbzelle verändert sich mit: Unterschiede in der Anzeige lassen sich nicht mehr eindeutig der Messhalbzelle zuordnen.'],
+    ['Die Lösung mit 1 mol/L wird mit heißem Wasser angesetzt und sofort gemessen, die anderen Lösungen sind kalt.', false, 'Die Temperatur ist eine zweite veränderte Größe. Sie muss konstant gehalten werden.'],
+    ['Für die verdünnten Lösungen nimmt die Gruppe ein dünnes Kupferdraht-Stück, für die konzentrierten ein großes Blech.', false, 'Die Elektroden unterscheiden sich (Oberfläche, Zustand). Gleiche Bleche verwenden.'],
+    ['Die Gruppe misst von der verdünntesten zur konzentriertesten Lösung, spült die Elektrode jeweils mit destilliertem Wasser ab und liest nach 30 s ab.', true, 'Reihenfolge, Spülen und gleicher Ablesezeitpunkt verringern Fehler, ohne eine weitere Variable zu verändern.'],
+    ['Bei zwei Messungen vertauscht die Gruppe die Kabel an COM und V, weil die Anzeige sonst negativ wäre.', false, 'Die Polung ist eine Kontrollvariable. Wer sie wechselt, muss das Vorzeichen berücksichtigen; besser immer gleich anschließen.'],
+    ['Die Gruppe verwendet für jede Messung eine andere Salzbrücke (Kaliumnitrat, Natriumsulfat, Kaliumchlorid).', false, 'Der Elektrolyt der Salzbrücke ist eine weitere veränderte Größe. Eine Salzbrücke für alle Messungen verwenden.'],
+    ['Die Gruppe wiederholt jede Messung dreimal und bildet den Mittelwert.', true, 'Wiederholungen machen das Ergebnis verlässlicher und verändern keine Variable.'],
+  ];
+  var $ = function(id){ return document.getElementById(id); };
+  var rest = [], akt, gut = 0, versuche = 0, fertig = false;
+  function zeige(){
+    if (!rest.length) rest = F.map(function(_, i){ return i; }).sort(function(){ return Math.random() - .5; });
+    akt = F[rest.pop()]; $('v2-aufgabe').textContent = akt[0]; $('v2-rueck').className = 'rueck'; fertig = false;
+  }
+  function antwort(w){
+    if (fertig) return; fertig = true; versuche++;
+    var r = $('v2-rueck');
+    if (w === akt[1]) { gut++; r.className = 'rueck gut'; r.textContent = 'Richtig. ' + akt[2]; }
+    else { r.className = 'rueck nein'; r.textContent = 'Nicht ganz. ' + akt[2]; }
+    $('v2-punkte').textContent = gut + ' von ' + versuche + ' richtig';
+  }
+  $('v2-ja').onclick = function(){ antwort(true); };
+  $('v2-nein').onclick = function(){ antwort(false); };
+  $('v2-weiter').onclick = zeige; zeige();
+})();
+
+    </script>
+    </body>
+    </html>
+    
