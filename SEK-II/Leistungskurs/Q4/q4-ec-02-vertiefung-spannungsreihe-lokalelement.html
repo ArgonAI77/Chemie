@@ -1,0 +1,259 @@
+<!doctype html>
+    <html lang="de">
+    <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Spannungsreihe und Lokalelement – Vertiefung und Hilfen</title>
+    <!-- Chemie · Leistungskurs · Q4 · Elektrochemie · Stunde 02. Erzeugt von quellen/web/bauen.py. Ohne Lösungen (Repo öffentlich). URL steht in den QR-Codes: nicht umbenennen. -->
+    <style>
+:root{
+  --gruen:#2e7d4f; --gruen-d:#1f5e3a; --gruen-hell:#e6f3eb; --blau:#2a7ab8; --tblau:#156e9d; --blau-hell:#e6f0f8;
+  --orange:#d9822b; --orange-hell:#fdf1e4; --violett:#6c2a8c; --violett-hell:#f1e8f6;
+  --grau:#6f7a85; --linie:#d5dde5; --bg:#f6f8fa; --karte:#fff; --text:#222; --betroffen:#0f4c6e;
+  --sans:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.5}
+a{color:var(--tblau)}
+button,select{font:inherit;cursor:pointer}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(135deg,#1f5e3a 0%,#2e7d4f 55%,#3f9a63 100%);color:#fff;padding:28px 0 22px}
+header .kurs{font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+header h1{margin:4px 0 6px;font-size:clamp(24px,4.5vw,34px);font-weight:600;line-height:1.2}
+header p{margin:0;opacity:.92;max-width:680px}
+nav{position:sticky;top:0;z-index:10;background:rgba(246,248,250,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--linie)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav a{flex:none;text-decoration:none;color:var(--gruen-d);border:1px solid var(--linie);background:#fff;border-radius:16px;padding:3px 12px;font-size:14px;font-weight:600}
+nav a.v{color:var(--orange)}
+h2{font-size:21px;color:var(--gruen-d);margin:32px 0 4px;scroll-margin-top:56px}
+h3.teil{font-size:16px;color:var(--grau);text-transform:uppercase;letter-spacing:.05em;margin:22px 0 8px}
+.hinweis{color:var(--grau);font-size:14px;margin:0 0 14px}
+.hilfen{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.hk{background:var(--karte);border:1.5px dashed #b9c4cf;border-radius:10px;padding:14px 16px}
+.hk h4{margin:0 0 2px;font-size:16px;color:var(--gruen)}
+.hk .zu{font-size:13px;color:var(--grau);margin-bottom:8px}
+.stufe{display:none;margin:8px 0 0;padding:8px 10px;background:var(--gruen-hell);border-radius:6px;font-size:15px}
+.stufe.offen{display:block;animation:auf .25s ease}
+@keyframes auf{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.hk button{margin-top:10px;border:1px solid var(--gruen);background:#fff;color:var(--gruen);border-radius:6px;padding:4px 12px;font-size:14px}
+.hk button:hover{background:var(--gruen-hell)}
+.hk button[disabled]{opacity:.4;cursor:default}
+.hk .zaehler{font-size:12px;color:var(--grau);margin-left:8px}
+.v-karte{background:var(--karte);border:1px solid var(--linie);border-radius:12px;margin:14px 0;overflow:hidden;scroll-margin-top:56px}
+.v-kopf{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--linie);background:#fbfcfd}
+.v-nr{flex:none;width:42px;height:42px;border-radius:50%;background:var(--orange);color:#fff;font-weight:700;display:grid;place-items:center}
+.v-kopf h3{margin:0;font-size:18px}
+.v-inhalt{padding:14px 16px 16px}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media (max-width:720px){.zwei{grid-template-columns:1fr}}
+svg{max-width:100%;height:auto;display:block}
+.knopf{border:1px solid var(--linie);background:#fff;border-radius:6px;padding:4px 12px;font-size:14px}
+.knopf.haupt{border-color:var(--gruen);color:var(--gruen);font-weight:600}
+.knopf.an{background:var(--gruen);border-color:var(--gruen);color:#fff}
+.knoepfe{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.rueck{font-size:14px;border-radius:6px;padding:8px 10px;margin-top:8px;display:none}
+.rueck.gut{display:block;background:#e3f4ea;border-left:3px solid var(--gruen)}
+.rueck.nein{display:block;background:#fbe6e3;border-left:3px solid #d0574a}
+.fall{font-size:13px;color:var(--grau)}
+.punkte{font-size:14px;color:var(--grau);margin-left:auto}
+.pedi{background:#fff;border:1px solid var(--linie);border-radius:8px;padding:8px}
+.wahl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-size:15px;margin:6px 0 10px}
+.wahl select{border:1px solid var(--linie);border-radius:6px;padding:3px 8px;background:#fff}
+table.ps{border-collapse:collapse;margin:8px 0}
+table.ps td,table.ps th{border:1px solid var(--linie);width:76px;height:52px;text-align:center;font-size:18px}
+table.ps th{background:var(--blau-hell);color:var(--betroffen)}
+table.ps td.betr{background:var(--orange-hell);color:var(--orange);font-weight:700}
+table.ps .ecke{background:#f4f6f8;font-size:12px;color:var(--grau);font-weight:400}
+.ausgabe{font-variant-numeric:tabular-nums;font-size:15px;background:#f2f5f8;border-radius:6px;padding:8px 12px;margin-top:6px}
+.leiste{display:grid;grid-template-columns:120px 1fr 56px;gap:6px 10px;align-items:center;font-size:14px;margin-top:4px}
+.leiste .spur{background:#eef2f6;border-radius:4px;height:16px;overflow:hidden}
+.leiste .fuell{height:100%;background:var(--orange);width:0;transition:width .5s ease}
+canvas{max-width:100%;height:auto;border-radius:50%;display:block;margin:0 auto}
+.sim{filter:url(#deutan)}
+.klein{font-size:13px;color:var(--grau)}
+footer{margin:36px 0 0;border-top:1px solid var(--linie);padding:16px 0 28px;font-size:12.5px;color:var(--grau)}
+sup{font-size:.7em}
+.schritte{counter-reset:s;list-style:none;padding:0;margin:8px 0}
+.schritte li{counter-increment:s;position:relative;padding:6px 0 6px 40px}
+.schritte li::before{content:counter(s);position:absolute;left:0;top:4px;width:28px;height:28px;border-radius:50%;background:var(--gruen);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+</style>
+    </head>
+    <body>
+    <header>
+      <div class="wrap">
+        <div class="kurs">Chemie · Leistungskurs · Q4 · Elektrochemie · Stunde 02</div>
+        <h1>Spannungsreihe und Lokalelement: Vertiefung und Hilfen</h1>
+        <p>Hilfen zu den Aufgaben, nur bei Bedarf und stufenweise aufdecken. Zum Üben: Zellspannungen mit der Spannungsreihe berechnen und entscheiden, ob eine Redoxreaktion freiwillig abläuft.</p>
+      </div>
+    </header>
+    <nav><div class="wrap"><a href="#ec02">Hilfen Stunde 02</a><a class="v" href="#v1">V1 Zellspannungs-Training</a><a class="v" href="#v2">V2 Läuft das freiwillig?</a></div></nav>
+    <main class="wrap">
+    <h2 id="ec02">Hilfen zu Elektrochemie 02</h2>
+<p class="hinweis">Erst selbst probieren. Jede Karte hat drei Stufen: <b>Denkanstoß</b>, <b>Fachbegriffe</b> (Wörter und Wendungen für Ihre Antwort) und <b>Erklärung</b> (ausführliche Erklärung des Lösungswegs, oft an einem verwandten Beispiel; formulieren Sie Ihre Antwort selbst). Decken Sie so wenig wie möglich auf. Die Karten H1, H2 … entsprechen den Papierkarten am Pult.</p>
+<div class="hilfen">
+  <div class="hk"><h4>Hilfe zu 1a</h4><div class="zu">Beobachtungen</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Vergleichen Sie Farbe und Glanz des Löffels vorher und nachher. Achten Sie auch auf die Alufolie, den Geruch und darauf, was in V2 (ohne Berührung) anders ist.</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> schwarzer Belag · silbrig glänzend · Geruch nach faulen Eiern · Alufolie matt bzw. angegriffen · keine Veränderung</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Erklärung</span><br>Eine Beobachtung beschreibt nur, was man sieht, riecht oder misst, ohne Deutung. „Das Silbersulfid wird reduziert“ ist schon eine Deutung und gehört in Aufgabe 4. Gute Beobachtungen nennen den Gegenstand, die Eigenschaft und die Veränderung, zum Beispiel bei einem ganz anderen Versuch: „Der Eisennagel überzieht sich nach zwei Minuten mit einer rotbraunen Schicht; die blaue Lösung wird heller.“ Notieren Sie für V1 und V2 jeweils, was mit dem Löffel, mit der Folie und mit dem Geruch geschieht. Wenn in V2 nichts passiert, ist das ebenfalls eine wichtige Beobachtung.</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe zu 2a</h4><div class="zu">Standardwasserstoffelektrode</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Gehen Sie Abb. 1 von unten nach oben durch: Woraus besteht die Elektrode, in welcher Lösung steht sie, welches Gas wird eingeleitet? Welches Redoxpaar liegt vor?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> platiniertes Platin · Salzsäure c(H<sub>3</sub>O<sup>+</sup>) = 1 mol/L · Wasserstoff p = 1013 hPa · Redoxpaar H<sub>2</sub>/H<sub>3</sub>O<sup>+</sup> · Katalysator · Bezugselektrode · E<sup>0</sup> = 0 V festgelegt · Potenzialdifferenz</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Erklärung</span><br>Jede Halbzelle braucht einen Elektronenleiter und ein Redoxpaar. Bei Wasserstoff ist das Problem, dass ein Gas keinen Strom leitet. Deshalb nimmt man ein Metall, das selbst nicht reagiert und an dessen Oberfläche sich das Gleichgewicht zwischen Wasserstoff-Molekülen und Oxonium-Ionen schnell einstellt: Platin, mit fein verteiltem Platin überzogen, damit die Oberfläche groß ist. Für die Erklärung der Anzeige denken Sie an Stunde 01: Ein Messgerät zeigt immer die Differenz zweier Potenziale. Wenn eines der beiden per Festlegung null ist, steht in der Anzeige nur noch das andere, mit seinem Vorzeichen.</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H1</h4><div class="zu">Aufgabe 2b</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Die Kupfer-Halbzelle ist bei dieser Messung der Bezugspunkt. Wo liegt sie selbst auf der Skala der Standardwasserstoffelektrode?<br>Zeichnen Sie eine senkrechte Zahlengerade und tragen Sie zuerst 0 V und Kupfer ein. Was bedeutet ein negativer Messwert gegen Kupfer?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Bezugselektrode · Standardwasserstoffelektrode (0 V) · Standardpotenzial E<sup>0</sup> · Potenzialdifferenz · Vorzeichen · Verschiebung des Nullpunkts<br><b>Fachwendungen:</b> „Die Kupfer-Halbzelle liegt … V über der Wasserstoffelektrode.“ · „Gegen Kupfer gemessen liegt Zink … V tiefer, also …“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Erklärung</span><br>Stellen Sie sich zwei Thermometer vor, deren Skalen unterschiedliche Nullpunkte haben. Wer den Abstand der Nullpunkte kennt, kann jeden Wert umrechnen. Genauso hier: Die Messwerte geben an, wie weit eine Halbzelle über oder unter der <b>Kupfer</b>-Halbzelle liegt. Kupfer selbst liegt 0,34 V über dem festgelegten Nullpunkt der Wasserstoffelektrode.<br>Rechenbeispiel mit einem anderen Metall: Eine Nickel-Halbzelle zeigt gegen Kupfer −0,57 V. Nickel liegt also 0,57 V <b>unter</b> Kupfer. Von +0,34 V aus 0,57 V nach unten ergibt −0,23 V; das ist E<sup>0</sup> von Nickel. Als Rechenregel: Wert gegen die Wasserstoffelektrode = Wert gegen Kupfer + 0,34 V.<br>Wenden Sie diese Überlegung auf jedes Metall der Aufgabe an und prüfen Sie jedes Ergebnis an M2. Stimmt ein Wert nicht, haben Sie vermutlich das Vorzeichen verwechselt.</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H2</h4><div class="zu">Aufgabe 3a</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Welche Halbzelle ist jeweils der Donator (Minuspol)? Das ist die mit dem negativeren E<sup>0</sup>.<br>Setzen Sie dann in U = E<sup>0</sup>(Akzeptor) − E<sup>0</sup>(Donator) ein und achten Sie auf „minus minus“.</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Zellspannung U · Standardpotenzial E<sup>0</sup> · Akzeptor-Halbzelle (Kathode) · Donator-Halbzelle (Anode) · Standardbedingungen<br><b>Fachwendungen:</b> „Akzeptor ist …, weil sein E<sup>0</sup> positiver ist.“ · „U = … − (…) = … V“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Erklärung</span><br>Die Zellspannung ist der Abstand zweier Punkte auf der Potenzialskala; sie ist bei einer galvanischen Zelle immer positiv. Deshalb zieht man das kleinere (negativere) Potenzial vom größeren ab: Der Akzeptor hat das größere E<sup>0</sup>, der Donator das kleinere.<br>Beispiel aus dem Einführungstext: Bei Magnesium und Eisen ist Eisen (−0,44 V) der Akzeptor und Magnesium (−2,37 V) der Donator. Rechnung: −0,44 V − (−2,37 V); aus „minus minus“ wird „plus“, also −0,44 V + 2,37 V = 1,93 V.<br>Tipp zur Kontrolle: Liegen beide Werte auf verschiedenen Seiten der Null, addieren sich ihre Beträge. Liegen beide auf derselben Seite, ist der Abstand die Differenz der Beträge. Vergleichen Sie Ihr Daniell-Ergebnis mit Ihrem Messwert aus Stunde 00.</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H3</h4><div class="zu">Aufgabe 3b</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Suchen Sie bei jedem Paar zuerst die beiden Teilchen, die zusammentreffen. Welches könnte Elektronen abgeben (reduzierte Form), welches aufnehmen (oxidierte Form)?<br>Schlagen Sie beide Redoxpaare in M2 nach und vergleichen Sie die E<sup>0</sup>-Werte.</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Elektronenakzeptor (Oxidationsmittel, oxidierte Form) · Elektronendonator (Reduktionsmittel, reduzierte Form) · positiveres bzw. negativeres E<sup>0</sup> · U &gt; 0 · freiwillig · Gesamtgleichung (Elektronenzahl ausgleichen)<br><b>Fachwendungen:</b> „… kann … oxidieren, weil …“ · „Die Reaktion läuft nicht ab, da …“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Erklärung</span><br>Eine Redoxreaktion läuft freiwillig, wenn die Elektronen „bergab“ fließen können: vom Donator mit dem negativeren E<sup>0</sup> zum Akzeptor mit dem positiveren E<sup>0</sup>. Prüfschema in drei Schritten: (1) Wer ist hier die oxidierte Form, also der mögliche Akzeptor? Wer ist die reduzierte Form, also der mögliche Donator? (2) Beide E<sup>0</sup> aus M2 ablesen. (3) Ist E<sup>0</sup> des Akzeptors größer als E<sup>0</sup> des Donators, ist U &gt; 0 und die Reaktion läuft.<br>Beispiel, das nicht in der Aufgabe vorkommt: Zinkblech in Bleinitrat-Lösung. Akzeptor wäre Pb<sup>2+</sup> (−0,13 V), Donator Zn (−0,76 V). −0,13 V ist größer, U = 0,63 V, also ja; es scheidet sich Blei ab. Gleichung: Teilgleichungen aufschreiben, Elektronenzahlen gleich machen, addieren.<br>Umgekehrt: Bleiblech in Zinksulfat-Lösung. Jetzt wäre Zn<sup>2+</sup> der Akzeptor; sein E<sup>0</sup> ist kleiner als das von Blei, also läuft nichts. Achten Sie bei Nichtmetallen darauf, dass Br<sub>2</sub> die oxidierte und I<sup>−</sup> die reduzierte Form ist.</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H4</h4><div class="zu">Aufgabe 3c</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Unterscheiden Sie zwei Fragen: Kann eine Reaktion ablaufen? Und: Wie schnell läuft sie ab? Welche dieser Fragen beantwortet die Spannungsreihe?<br>Was befindet sich auf der Oberfläche von Aluminium, das an der Luft lag?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Oxidschicht · Passivierung · Reaktionsgeschwindigkeit · hemmen · Chlorid-Ionen · Standardbedingungen · Aussage beurteilen (Kriterien nennen, abwägen, Urteil)<br><b>Fachwendungen:</b> „Die Spannungsreihe macht nur eine Aussage darüber, ob …“ · „Die Beobachtung lässt sich erklären, ohne dass …“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Erklärung</span><br>Ein Vergleich aus dem Alltag: Ein Ball auf einem Tisch „will“ hinunterfallen, bleibt aber liegen, solange ihn der Tischrand aufhält. Die Spannungsreihe zeigt nur das Gefälle, also <b>ob</b> eine Reaktion möglich ist. Ob sie tatsächlich abläuft und wie schnell, hängt von weiteren Bedingungen ab.<br>Bei Aluminium ist dieses „Hindernis“ eine sehr dünne, dichte Schicht aus Aluminiumoxid, die sich an der Luft sofort bildet und das Metall vom Wasser und Sauerstoff trennt. Solche Metalle nennt man passiviert. Für eine Beurteilung brauchen Sie deshalb drei Teile: was die Mitschülerin richtig beobachtet hat, warum ihr Schluss trotzdem nicht stimmt, und einen Beleg aus dem heutigen Versuch, dass Aluminium sehr wohl reagiert, wenn die Schutzschicht angegriffen wird (heiße Kochsalz-Lösung, Chlorid-Ionen).</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H5</h4><div class="zu">Aufgabe 4a</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Welche Stoffe sind in V1 beteiligt? Suchen Sie in M2 Aluminium und im Hinweis zu M1 das Silbersulfid. Welcher der beiden hat das negativere E<sup>0</sup> und gibt Elektronen ab?<br>Was wird aus dem Silber im Silbersulfid?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Anode (Oxidation) · Kathode (Reduktion) · Aluminium-Ion Al<sup>3+</sup> · Silbersulfid Ag<sub>2</sub>S · Sulfid-Ion S<sup>2−</sup> · kleinstes gemeinsames Vielfaches der Elektronenzahlen · Elektronendonator<br><b>Fachwendungen:</b> „Da E<sup>0</sup>(…) negativer ist als E<sup>0</sup>(…), …“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Erklärung</span><br>Gehen Sie wie bei jeder galvanischen Zelle vor, nur dass hier keine Metall-Ionen in einer Lösung, sondern eine feste Silberverbindung der Akzeptor ist. Das Silbersulfid enthält Silber-Ionen; nehmen sie Elektronen auf, entsteht wieder metallisches Silber, und die Sulfid-Ionen werden frei.<br>Zum Ausgleichen der Elektronen ein verwandtes Beispiel: Gibt ein Metall 3 Elektronen ab und nimmt der Partner 2 auf, ist das kleinste gemeinsame Vielfache 6. Man nimmt die Oxidation also zweimal und die Reduktion dreimal und addiert beide; die 6 Elektronen kürzen sich heraus. Prüfen Sie am Ende, ob links und rechts gleich viele Atome jeder Sorte und gleich viele Ladungen stehen.<br>Für die Begründung vergleichen Sie zwei Zahlen: das E<sup>0</sup> von Aluminium aus M2 und das E<sup>0</sup> von Silbersulfid aus dem Hinweis. Das negativere gehört zum Donator; die Differenz ist die Zellspannung.</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H6</h4><div class="zu">Aufgabe 4b</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Vergleichen Sie V1 und V2: Welcher Unterschied im Aufbau entscheidet, ob das Silber blank wird?<br>Was braucht jede galvanische Zelle, damit Strom fließt? Was übernimmt hier die Kochsalz-Lösung, was die Berührungsstelle?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> galvanische Zelle · Elektrolyt (Ionenleitung) · elektronenleitende Verbindung · Kontaktstelle · kurzgeschlossen · Lokalelement · äußerer Leiter<br><b>Fachwendungen:</b> „In V1 übernimmt die Kontaktstelle die Rolle des …“ · „In V2 fehlt …, deshalb …“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Erklärung</span><br>Erinnern Sie sich an das Daniell-Element: Strom fließt nur, wenn der Kreis geschlossen ist, nämlich durch Ionen in den Lösungen und durch Elektronen im Draht. Fehlt eine der beiden Verbindungen, steht die Reaktion still (Stunde 00, V2 ohne Salzbrücke).<br>Im Silberversuch gibt es keinen Draht und kein Messgerät. Die Ionenleitung übernimmt die Kochsalz-Lösung. Den Draht ersetzt die direkte Berührung von Alufolie und Löffel. „Kurzgeschlossen“ heißt in der Elektrotechnik: Plus- und Minuspol sind direkt verbunden, sodass der Strom ohne Umweg fließt und kein Gerät dazwischen betrieben werden kann.<br>Ordnen Sie Ihre beiden Versuche diesen Überlegungen zu: In welchem Versuch ist der Kreis geschlossen, in welchem fehlt die Elektronenleitung? Wenn Sie V3 gemacht haben: Was zeigt der Messwert über die beiden getrennten Elektroden?</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe H7</h4><div class="zu">Aufgabe 4c</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Welche drei Bestandteile einer galvanischen Zelle finden Sie im Mund? Was ist Elektrolyt, was sind die Elektroden?<br>Für die Abschätzung: Welche beiden E<sup>0</sup>-Werte aus M2 brauchen Sie?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Lokalelement · Speichel als Elektrolyt · Amalgam (Legierung) · Anode (Aluminium) · Zahnnerv · Obergrenze · Standardbedingungen<br><b>Fachwendungen:</b> „Die Spannung beträgt höchstens …, weil …“ · „Tatsächlich ist sie kleiner, da …“</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Erklärung</span><br>Übertragen Sie das Silberbeispiel auf den Mund. Dort berühren sich zwei verschiedene elektronenleitende Stoffe, und eine salzhaltige Flüssigkeit umgibt beide. Das ist derselbe Aufbau wie im Becherglas mit Löffel und Alufolie, nur dass ein Zahn mit einem Nerv direkt daneben liegt. Überlegen Sie, welcher Stoff hier der Donator ist (Vergleich der E<sup>0</sup>-Werte), und dass ein fließender Strom Nervenzellen reizen kann.<br>Zur Abschätzung: Nehmen Sie den Wert für Quecksilber als Akzeptor und den für Aluminium als Donator und rechnen Sie wie in 3a. Begründen Sie anschließend, warum das nur eine Obergrenze ist: Amalgam ist kein reines Quecksilber, Speichel enthält keine Ionen mit c = 1 mol/L, und die Temperatur ist nicht 25 °C.</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+  <div class="hk"><h4>Hilfe zu 4d ★</h4><div class="zu">Zink oder Kupfer statt Aluminium?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Denkanstoß</span><br>Welcher Wert ist hier der entscheidende Vergleichspunkt: E<sup>0</sup>(Ag<sup>+</sup>/Ag) oder E<sup>0</sup> von Silbersulfid? Was muss für das Reinigungsmetall gelten, damit U &gt; 0 ist?</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Fachbegriffe</span><br><b>Fachbegriffe:</b> Ag<sub>2</sub>S/Ag (E<sup>0</sup> = −0,69 V) · Donator · U &gt; 0 · freiwillig · Reaktionsgeschwindigkeit · kleine Potenzialdifferenz</div>
+    <div class="stufe"><span style="color:var(--orange);font-weight:700">Erklärung</span><br>Beim Reinigen ist nicht das Silber-Ion in Lösung der Akzeptor, sondern das feste Silbersulfid. Sein Standardpotenzial ist deutlich negativer als das von Ag<sup>+</sup>/Ag, weil das Sulfid das Silber fest bindet. Ein Metall kann die Schicht nur reduzieren, wenn sein E<sup>0</sup> noch negativer ist. Prüfen Sie für jedes Metall: Liegt es auf der Potenzialskala unterhalb von −0,69 V? Wenn ja, wie groß ist der Abstand? Ein sehr kleiner Abstand bedeutet, dass die Reaktion zwar möglich ist, aber kaum antreibt; zusätzlich können Oxidschichten bremsen. Liegt das Metall oberhalb, läuft die Reaktion nicht freiwillig ab.</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span></div>
+</div>
+
+    <h2>Vertiefungen für Schnelle</h2>
+    
+<section class="v-karte" id="v1">
+  <div class="v-kopf"><div class="v-nr">V1</div><h3>Training: Zellspannung berechnen</h3><span class="punkte" id="v1-punkte"></span></div>
+  <div class="v-inhalt">
+    <p>Zwei Halbzellen unter Standardbedingungen werden zu einer galvanischen Zelle verbunden. Welche Halbzelle ist die <b>Anode</b> (Donator), und wie groß ist die <b>Zellspannung</b>? Die Standardpotenziale stehen dabei.</p>
+    <div class="fall" id="v1-aufgabe" style="font-size:17px;color:var(--text);margin:8px 0"></div>
+    <div class="knoepfe" id="v1-wahl"></div>
+    <div class="wahl"><label>U = <input type="text" id="v1-u" inputmode="decimal" style="width:80px"> V</label> <button class="knopf" id="v1-pruefen">prüfen</button></div>
+    <div class="rueck" id="v1-rueck"></div>
+    <div class="knoepfe"><button class="knopf haupt" id="v1-weiter">Nächste Zelle →</button></div>
+  </div>
+</section>
+
+<section class="v-karte" id="v2">
+  <div class="v-kopf"><div class="v-nr">V2</div><h3>Läuft das freiwillig?</h3><span class="punkte" id="v2-punkte"></span></div>
+  <div class="v-inhalt">
+    <p>Ein Stoff wird in eine Lösung gegeben. Läuft unter Standardbedingungen eine Redoxreaktion freiwillig ab? Prüfen Sie zuerst, wer Elektronen abgeben und wer sie aufnehmen könnte.</p>
+    <div class="fall" id="v2-aufgabe" style="font-size:17px;color:var(--text);margin:8px 0"></div>
+    <div class="knoepfe"><button class="knopf" id="v2-ja">ja</button><button class="knopf" id="v2-nein">nein</button></div>
+    <div class="rueck" id="v2-rueck"></div>
+    <div class="knoepfe"><button class="knopf haupt" id="v2-weiter">Nächster Fall →</button></div>
+  </div>
+</section>
+
+    </main>
+    <footer><div class="wrap">Chemie · Leistungskurs · Q4 · Elektrochemie · Hilfen zu Stunde 02. Ohne Lösungen.</div></footer>
+    <script>
+    // Gestufte Hilfekarten
+    (function(){
+      document.querySelectorAll('.hk').forEach(function(k){
+        var st = k.querySelectorAll('.stufe'), btn = k.querySelector('button'), z = k.querySelector('.zaehler'), n = 0;
+        z.textContent = '0 / ' + st.length;
+        btn.addEventListener('click', function(){
+          if (n < st.length) { st[n].classList.add('offen'); n++; }
+          z.textContent = n + ' / ' + st.length;
+          if (n >= st.length) { btn.textContent = 'alle Stufen offen'; btn.disabled = true; } else btn.textContent = 'Stufe ' + (n + 1) + ' aufdecken';
+        });
+      });
+    })();
+    
+// V1 Zellspannungs-Training (Paare aus Aufgabenblatt und Exit-Ticket ausgenommen)
+(function(){
+  var H = [['Mg','Mg²⁺',-2.37,'Magnesium'],['Al','Al³⁺',-1.66,'Aluminium'],['Zn','Zn²⁺',-0.76,'Zink'],['Fe','Fe²⁺',-0.44,'Eisen'],
+           ['Ni','Ni²⁺',-0.23,'Nickel'],['Pb','Pb²⁺',-0.13,'Blei'],['Cu','Cu²⁺',0.34,'Kupfer'],['Ag','Ag⁺',0.80,'Silber'],['Au','Au³⁺',1.50,'Gold']];
+  var aus = {'Zn-Cu':1,'Mg-Ag':1,'Pb-Ag':1,'Fe-Cu':1,'Mg-Fe':1,'Ni-Cu':1};
+  var P = [];
+  for (var i = 0; i < H.length; i++) for (var j = i + 1; j < H.length; j++) if (!aus[H[i][0] + '-' + H[j][0]]) P.push([i, j]);
+  var $ = function(id){ return document.getElementById(id); };
+  var akt, anode = null, gut = 0, versuche = 0, fertig = false;
+  function f(x){ return (x > 0 ? '+' : (x < 0 ? '−' : '')) + Math.abs(x).toFixed(2).replace('.', ','); }
+  function zeige(){
+    akt = P[Math.floor(Math.random() * P.length)]; if (Math.random() < .5) akt = [akt[1], akt[0]];
+    var a = H[akt[0]], b = H[akt[1]];
+    $('v1-aufgabe').innerHTML = a[0] + ' | ' + a[1] + ' (E⁰ = ' + f(a[2]) + ' V) &nbsp;und&nbsp; ' + b[0] + ' | ' + b[1] + ' (E⁰ = ' + f(b[2]) + ' V)';
+    var w = $('v1-wahl'); w.innerHTML = ''; anode = null;
+    [a, b].forEach(function(m){
+      var k = document.createElement('button'); k.className = 'knopf'; k.textContent = 'Anode: ' + m[3];
+      k.onclick = function(){ anode = m; w.querySelectorAll('button').forEach(function(x){ x.classList.remove('haupt'); }); k.classList.add('haupt'); };
+      w.appendChild(k);
+    });
+    $('v1-u').value = ''; $('v1-rueck').className = 'rueck'; fertig = false;
+  }
+  $('v1-pruefen').onclick = function(){
+    if (fertig) return;
+    var a = H[akt[0]], b = H[akt[1]], don = a[2] < b[2] ? a : b, akz = don === a ? b : a;
+    var u = parseFloat($('v1-u').value.replace(',', '.').replace('−', '-')), soll = akz[2] - don[2], r = $('v1-rueck');
+    if (!anode || isNaN(u)) { r.className = 'rueck nein'; r.textContent = 'Bitte zuerst die Anode wählen und eine Zahl eingeben.'; return; }
+    fertig = true; versuche++;
+    var okA = anode === don, okU = Math.abs(u - soll) < 0.015;
+    if (okA && okU) { gut++; r.className = 'rueck gut'; r.textContent = 'Richtig: Anode ' + don[3] + ', U = ' + f(akz[2]) + ' V − (' + f(don[2]) + ' V) = ' + soll.toFixed(2).replace('.', ',') + ' V.'; }
+    else if (!okA) { r.className = 'rueck nein'; r.textContent = 'Die Anode ist die Halbzelle mit dem negativeren Standardpotenzial. Versuchen Sie es mit der nächsten Zelle.'; }
+    else { r.className = 'rueck nein'; r.textContent = 'Anode richtig. Prüfen Sie die Rechnung U = E⁰(Akzeptor) − E⁰(Donator) und das Vorzeichen bei „minus minus“.'; }
+    $('v1-punkte').textContent = gut + ' von ' + versuche + ' richtig';
+  };
+  $('v1-weiter').onclick = zeige; zeige();
+})();
+
+// V2 Läuft das freiwillig? (Fälle aus dem Aufgabenblatt ausgenommen)
+(function(){
+  var F = [
+    ['Zinkblech in Salzsäure', true, 'H₃O⁺ (0 V) kann Zink (−0,76 V) oxidieren: Es entsteht Wasserstoff.'],
+    ['Kupferblech in Salzsäure', false, 'H₃O⁺ (0 V) liegt unter Kupfer (+0,34 V); Kupfer wird nicht oxidiert.'],
+    ['Eisennagel in Kupfersulfat-Lösung', true, 'Cu²⁺ (+0,34 V) oxidiert Eisen (−0,44 V); Kupfer scheidet sich ab.'],
+    ['Silberblech in Kupfersulfat-Lösung', false, 'Cu²⁺ (+0,34 V) kann Silber (+0,80 V) nicht oxidieren.'],
+    ['Chlorwasser in Kaliumbromid-Lösung', true, 'Cl₂ (+1,36 V) oxidiert Br⁻ (+1,07 V) zu Brom.'],
+    ['Iodlösung in Kaliumbromid-Lösung', false, 'I₂ (+0,54 V) kann Br⁻ (+1,07 V) nicht oxidieren.'],
+    ['Magnesiumband in Zinksulfat-Lösung', true, 'Zn²⁺ (−0,76 V) oxidiert Magnesium (−2,37 V).'],
+    ['Bleiblech in Zinksulfat-Lösung', false, 'Zn²⁺ (−0,76 V) kann Blei (−0,13 V) nicht oxidieren.'],
+    ['Goldring in Silbernitrat-Lösung', false, 'Ag⁺ (+0,80 V) kann Gold (+1,50 V) nicht oxidieren.'],
+    ['Aluminium (ohne Oxidschicht) in Kupfersulfat-Lösung', true, 'Cu²⁺ (+0,34 V) oxidiert Aluminium (−1,66 V). Mit intakter Oxidschicht läuft die Reaktion aber kaum: „ob“ ist nicht „wie schnell“.'],
+  ];
+  var $ = function(id){ return document.getElementById(id); };
+  var rest = [], akt, gut = 0, versuche = 0, fertig = false;
+  function zeige(){
+    if (!rest.length) rest = F.map(function(_, i){ return i; }).sort(function(){ return Math.random() - .5; });
+    akt = F[rest.pop()]; $('v2-aufgabe').textContent = akt[0]; $('v2-rueck').className = 'rueck'; fertig = false;
+  }
+  function antwort(w){
+    if (fertig) return; fertig = true; versuche++;
+    var r = $('v2-rueck');
+    if (w === akt[1]) { gut++; r.className = 'rueck gut'; r.textContent = 'Richtig. ' + akt[2]; }
+    else { r.className = 'rueck nein'; r.textContent = 'Nicht ganz. ' + akt[2]; }
+    $('v2-punkte').textContent = gut + ' von ' + versuche + ' richtig';
+  }
+  $('v2-ja').onclick = function(){ antwort(true); };
+  $('v2-nein').onclick = function(){ antwort(false); };
+  $('v2-weiter').onclick = zeige; zeige();
+})();
+
+    </script>
+    </body>
+    </html>
+    
